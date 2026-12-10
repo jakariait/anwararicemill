@@ -1,0 +1,58 @@
+{
+  "$schema": "https://kilo.ai/kilo.schema.json",
+
+  // Project instruction files loaded into every session.
+  "instructions": [
+    "AGENTS.md",
+    "docs/PROJECT.md",
+    "docs/CODING_STANDARDS.md",
+    "docs/DEVELOPMENT_WORKFLOW.md",
+    "docs/DEBUGGING.md",
+    "docs/SECURITY.md",
+    "docs/TESTING.md"
+  ],
+
+  // Permissions are evaluated top-to-bottom; the FIRST matching rule wins.
+  // Keep the most specific (secret-protecting) rules above the broad ones.
+  "permission": {
+    // .env files are readable (values must never be printed/committed), but
+    // edits to them stay denied below to prevent accidental modification.
+    "read": {
+      "*": "allow"
+    },
+
+    // Protect secrets, lockfiles, and generated/vendored output from edits.
+    // Source edits are allowed; anything else falls through to "ask".
+    "edit": {
+      ".env": "deny",
+      ".env.*": "deny",
+      "backend/.env": "deny",
+      "backend/.env.*": "deny",
+      "frontend/.env": "deny",
+      "frontend/.env.*": "deny",
+      "**/*.pem": "deny",
+      "**/*.key": "deny",
+      "**/package-lock.json": "deny",
+      "**/node_modules/**": "deny",
+      "backend/uploads/**": "deny",
+      "frontend/dist/**": "deny",
+      "frontend/test-results/**": "deny",
+      "frontend/playwright-report/**": "deny",
+      "backend/src/**": "allow",
+      "backend/*.js": "allow",
+      "backend/tests/**": "allow",
+      "frontend/src/**": "allow",
+      "frontend/e2e/**": "allow",
+      "frontend/*.js": "allow",
+      "frontend/*.json": "allow",
+      "docs/**": "allow",
+      "*.md": "allow",
+      "*": "ask"
+    },
+
+    // Allow routine, non-destructive tooling used by this repo.
+    "bash": "allow",
+    "webfetch": "allow",
+    "external_directory": "deny"
+  }
+}
