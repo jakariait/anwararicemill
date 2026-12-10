@@ -1,10 +1,8 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { MdEmail, MdClose } from 'react-icons/md';
-import { TfiTruck } from 'react-icons/tfi';
-import { CiShoppingCart, CiHeart } from 'react-icons/ci';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { FiMenu, FiX, FiPhone, FiChevronDown } from 'react-icons/fi';
+import { CiShoppingCart, CiHeart, CiSearch } from 'react-icons/ci';
 import { IoPersonOutline } from 'react-icons/io5';
-import { GiHamburgerMenu } from 'react-icons/gi';
 import { IoIosLogOut } from 'react-icons/io';
 import Skeleton from 'react-loading-skeleton';
 
@@ -19,10 +17,13 @@ import MobileMenu from './MobileMenu';
 import Cart from './Cart';
 import HeaderSearch from './HeaderSearch.jsx';
 
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)] focus-visible:ring-offset-2';
+
 const Headers = () => {
   const navigate = useNavigate();
-  const { GeneralInfoList, GeneralInfoListLoading, GeneralInfoListError } =
-    GeneralInfoStore();
+  const location = useLocation();
+  const { GeneralInfoList, GeneralInfoListLoading } = GeneralInfoStore();
   const { cart } = useCartStore();
   const { user, logout } = useAuthUserStore();
   const { wishlist } = useWishlistStore();
@@ -30,93 +31,66 @@ const Headers = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCartMenuOpen, setIsCartMenuOpen] = useState(false);
-  const [isSticky, setIsSticky] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-  const dropdownRef = useRef(null);
-  const buttonRef = useRef(null);
-  const menuRef = useRef(null);
+  const accountRef = useRef(null);
+  const accountButtonRef = useRef(null);
   const hamburgerRef = useRef(null);
+  const mobileCloseRef = useRef(null);
   const cartButtonRef = useRef(null);
-  const cartMenuRef = useRef(null);
-  const headerMainRef = useRef(null);
+  const cartCloseRef = useRef(null);
+  const searchButtonRef = useRef(null);
+  const searchPanelRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   const prevCartCount = useRef(
     cart.reduce((total, item) => total + item.quantity, 0),
   );
 
-  const avatarClass = `
-  w-10 h-10 md:w-12 md:h-12
-  rounded-full object-cover border-2 border-white shadow-md
-  flex items-center justify-center
-  primaryBgColor accentTextColor
-  transition-all duration-300 ease-in-out hover:scale-110 hover:shadow-lg
-`;
+  const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+  const totalAmount = cart.reduce((total, item) => {
+    const price =
+      item.discountPrice > 0 ? item.discountPrice : item.originalPrice;
+    return total + price * item.quantity;
+  }, 0);
 
-  const avatarInitialClass = `
-  w-10 h-10 md:w-12 md:h-12
-  rounded-full object-cover border-2 border-white shadow-md
-  flex items-center justify-center
-  primaryBgColor accentTextColor text-lg font-semibold
-  transition-all duration-300 ease-in-out hover:scale-110 hover:shadow-lg
-`;
+  const companyName = GeneralInfoList?.CompanyName || 'Anowara Rice Mill';
+  const phoneNumber = Array.isArray(GeneralInfoList?.PhoneNumber)
+    ? GeneralInfoList.PhoneNumber[0]
+    : GeneralInfoList?.PhoneNumber;
+  const phoneHref = phoneNumber
+    ? `tel:${String(phoneNumber).replace(/[^+\d]/g, '')}`
+    : null;
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (headerMainRef.current) {
-        const headerMainTop = headerMainRef.current.offsetTop;
-        setIsSticky(window.scrollY > headerMainTop);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+  const closeMenu = useCallback((returnFocus = true) => {
+    setIsMenuOpen(false);
+    if (returnFocus) hamburgerRef.current?.focus();
   }, []);
 
+  const closeCart = useCallback((returnFocus = true) => {
+    setIsCartMenuOpen(false);
+    if (returnFocus) cartButtonRef.current?.focus();
+  }, []);
+
+  const closeDropdown = useCallback((returnFocus = false) => {
+    setIsDropdownOpen(false);
+    if (returnFocus) accountButtonRef.current?.focus();
+  }, []);
+
+  const closeSearch = useCallback((returnFocus = false) => {
+    setIsSearchOpen(false);
+    if (returnFocus) searchButtonRef.current?.focus();
+  }, []);
+
+  // Close everything on navigation (e.g. a link inside the mobile drawer)
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      // Close mobile menu
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target) &&
-        hamburgerRef.current &&
-        !hamburgerRef.current.contains(event.target)
-      ) {
-        setIsMenuOpen(false);
-      }
+    setIsMenuOpen(false);
+    setIsCartMenuOpen(false);
+    setIsDropdownOpen(false);
+    setIsSearchOpen(false);
+  }, [location.pathname]);
 
-      // Close cart menu
-      if (
-        cartMenuRef.current &&
-        !cartMenuRef.current.contains(event.target) &&
-        cartButtonRef.current &&
-        !cartButtonRef.current.contains(event.target)
-      ) {
-        setIsCartMenuOpen(false);
-      }
-
-      // Close user dropdown
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target) &&
-        buttonRef.current &&
-        !buttonRef.current.contains(event.target)
-      ) {
-        setIsDropdownOpen(false);
-      }
-    };
-
-    if (isMenuOpen || isCartMenuOpen || isDropdownOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [isMenuOpen, isCartMenuOpen, isDropdownOpen]);
-
+  // Open the cart drawer when an item is added (not on the checkout page)
   useEffect(() => {
     const currentCartCount = cart.reduce(
       (total, item) => total + item.quantity,
@@ -124,292 +98,539 @@ const Headers = () => {
     );
     if (
       currentCartCount > prevCartCount.current &&
-      !window.location.pathname.includes('/checkout')
+      !location.pathname.includes('/checkout')
     ) {
       setIsCartMenuOpen(true);
     }
     prevCartCount.current = currentCartCount;
-  }, [cart]);
+  }, [cart, location.pathname]);
 
-  const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+  // Close any open panel with Escape, returning focus to its trigger
+  useEffect(() => {
+    if (!isMenuOpen && !isCartMenuOpen && !isDropdownOpen && !isSearchOpen)
+      return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+      if (isCartMenuOpen) closeCart();
+      else if (isMenuOpen) closeMenu();
+      else if (isSearchOpen) closeSearch(true);
+      else closeDropdown(true);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [
+    isMenuOpen,
+    isCartMenuOpen,
+    isDropdownOpen,
+    isSearchOpen,
+    closeCart,
+    closeMenu,
+    closeSearch,
+    closeDropdown,
+  ]);
+
+  // Focus the search field when the panel opens
+  useEffect(() => {
+    if (!isSearchOpen) return undefined;
+    const frame = requestAnimationFrame(() => searchInputRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [isSearchOpen]);
+
+  // Close the search panel on an outside click
+  useEffect(() => {
+    if (!isSearchOpen) return undefined;
+
+    const handleClickOutside = (event) => {
+      if (
+        searchPanelRef.current?.contains(event.target) ||
+        searchButtonRef.current?.contains(event.target)
+      ) {
+        return;
+      }
+      setIsSearchOpen(false);
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isSearchOpen]);
+
+  // Move focus into a drawer when it opens
+  useEffect(() => {
+    if (isMenuOpen) mobileCloseRef.current?.focus();
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (isCartMenuOpen) cartCloseRef.current?.focus();
+  }, [isCartMenuOpen]);
+
+  // Lock page scroll while a drawer is open
+  useEffect(() => {
+    if (!isMenuOpen && !isCartMenuOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isMenuOpen, isCartMenuOpen]);
+
+  // Close the account dropdown on an outside click
+  useEffect(() => {
+    if (!isDropdownOpen) return undefined;
+
+    const handleClickOutside = (event) => {
+      if (accountRef.current && !accountRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isDropdownOpen]);
 
   const handleLogout = () => {
+    closeDropdown();
     logout();
     navigate('/login');
   };
 
-  if (GeneralInfoListError) {
-    return (
-      <div className="primaryTextColor container md:mx-auto text-center p-3">
-        <h1>Something went wrong! Please try again later.</h1>
-      </div>
+  const handleMenuLinkClick = (event) => {
+    if (event.target.closest('a')) closeMenu(false);
+  };
+
+  const renderLogo = (imgClassName) =>
+    GeneralInfoList?.PrimaryLogo ? (
+      <ImageComponent
+        imageName={GeneralInfoList.PrimaryLogo}
+        className={imgClassName}
+        altName={companyName}
+        skeletonHeight={44}
+      />
+    ) : (
+      <span className="primaryTextColor max-w-[190px] truncate text-lg font-bold tracking-tight sm:text-xl">
+        {companyName}
+      </span>
     );
-  }
 
   if (GeneralInfoListLoading) {
     return (
-      <div className="xl:container xl:mx-auto p-3">
-        <Skeleton height={40} />
-        <Skeleton height={60} />
-        <Skeleton height={40} />
+      <div className="bg-white" aria-busy="true" aria-label="Loading header">
+        <div className="xl:container xl:mx-auto flex items-center gap-3 px-3 py-2 sm:px-4">
+          <Skeleton width={140} height={36} />
+          <Skeleton height={36} className="mx-4 hidden flex-1 lg:block" />
+          <div className="ml-auto flex items-center gap-2">
+            <Skeleton width={40} height={40} circle />
+            <Skeleton width={40} height={40} circle />
+            <Skeleton width={72} height={40} className="hidden sm:block" />
+            <Skeleton width={40} height={40} circle />
+          </div>
+        </div>
       </div>
     );
   }
 
+  const cartAriaLabel =
+    totalQuantity > 0
+      ? `Cart, ${totalQuantity} ${totalQuantity === 1 ? 'item' : 'items'}, total Tk. ${totalAmount.toLocaleString()}`
+      : 'Cart, empty';
+
   return (
-    <div>
-      {/* Header Main */}
-      <div
-        ref={headerMainRef}
-        className={`border-b border-gray-200 md:px-3 bg-white ${
-          isSticky ? 'fixed top-0 left-0 right-0 z-40 ' : ''
-        }`}
-      >
-        <div className="xl:container xl:mx-auto py-3 px-3 flex gap-6 items-center justify-between">
-          <div
-            ref={hamburgerRef}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="text-2xl cursor-pointer lg:hidden"
-            role="button"
-            aria-label="Toggle menu"
-            aria-expanded={isMenuOpen}
-          >
-            <GiHamburgerMenu />
-          </div>
-
-          <Link to="/">
-            <ImageComponent
-              imageName={GeneralInfoList?.PrimaryLogo}
-              className="w-30 h-10"
-              altName={GeneralInfoList?.CompanyName}
-              skeletonHeight={'10'}
-            />
-          </Link>
-
-          <HeaderSearch />
-
-          {/* Right Icons */}
-          <div className="flex items-center justify-center gap-2 relative">
-            {/* Wishlist */}
+    <>
+      {/* Sticky compact masthead: logo, menu and actions in one row */}
+      <div className="sticky top-0 z-40 bg-white shadow-sm">
+        <div className="xl:container xl:mx-auto px-3 sm:px-4">
+          <div className="flex items-center gap-1 py-2 sm:gap-2">
             <Link
-              to="/user/wishlist"
-              className="relative flex flex-col justify-center items-center"
-              aria-label="Wishlist"
+              to="/"
+              className={`flex shrink-0 items-center rounded-lg ${focusRing}`}
+              aria-label={`${companyName} home`}
             >
-              <CiHeart className="w-7 h-7 cursor-pointer" />
-              <span className="text-sm hidden lg:block pt-1">Wishlist</span>
-              {wishlist.length > 0 && (
-                <span className="absolute top-0 right-0 -mt-2 -mr-2 md:mr-0 primaryBgColor rounded-full h-6 w-6 flex items-center justify-center text-xs accentTextColor">
-                  {wishlist.length}
-                </span>
+              {renderLogo(
+                'h-9 w-auto max-w-[130px] object-contain sm:max-w-[160px] lg:max-w-[150px] xl:max-w-[185px]',
               )}
             </Link>
 
-            {/* Cart */}
-            <div
-              ref={cartButtonRef}
-              onClick={() => setIsCartMenuOpen(!isCartMenuOpen)}
-              className="relative"
-              role="button"
-              aria-label="Shopping cart"
-              aria-expanded={isCartMenuOpen}
-            >
-              <div className={'flex flex-col justify-center items-center'}>
-                {/* Shopping Cart Icon */}
-                <CiShoppingCart className="w-7 h-7 cursor-pointer" />
-
-                {/* Text for My Cart */}
-                <span className="text-sm hidden lg:block pt-1">My Cart</span>
-              </div>
-
-              {/* Cart Quantity Badge */}
-              {totalQuantity > 0 && (
-                <span className="absolute top-0 right-0 -mt-2 -mr-2 md:mr-0 primaryBgColor rounded-full h-6 w-6 flex items-center justify-center text-xs accentTextColor">
-                  {totalQuantity}
-                </span>
-              )}
+            {/* Primary navigation, inline in the same row (desktop) */}
+            <div className="mx-1 hidden min-w-0 flex-1 lg:block xl:mx-3">
+              <MenuBar />
             </div>
 
-            {/* User / Dropdown */}
-            {user ? (
-              <div className="relative">
-                <button
-                  ref={buttonRef}
-                  onClick={() => setIsDropdownOpen((prev) => !prev)}
-                  className="flex items-center gap-2 cursor-pointer"
-                  aria-label="User menu"
-                  aria-expanded={isDropdownOpen}
+            {/* Right actions */}
+            <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+              {/* Search toggle — opens the search panel below the row */}
+              <button
+                ref={searchButtonRef}
+                type="button"
+                onClick={() => {
+                  if (!isSearchOpen) closeDropdown();
+                  setIsSearchOpen((prev) => !prev);
+                }}
+                className={`hidden h-10 w-10 items-center justify-center rounded-full text-gray-800 transition-colors hover:bg-gray-100 lg:flex ${isSearchOpen ? 'bg-gray-100' : ''} ${focusRing}`}
+                aria-label={isSearchOpen ? 'Close search' : 'Search products'}
+                aria-expanded={isSearchOpen}
+                aria-controls="header-search-panel"
+              >
+                {isSearchOpen ? (
+                  <FiX className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <CiSearch className="h-6 w-6" aria-hidden="true" />
+                )}
+              </button>
+
+              {phoneNumber && (
+                <a
+                  href={phoneHref}
+                  className={`mr-1 hidden items-center gap-2 rounded-full py-2 pl-2 pr-3 hover:bg-gray-100 xl:flex ${focusRing}`}
+                  aria-label={`Call to order at ${phoneNumber}`}
                 >
-                  {user?.userImage &&
-                  typeof user.userImage === 'string' &&
-                  user.userImage.trim() !== '' ? (
-                    <ImageComponent
-                      imageName={user.userImage}
-                      className={avatarClass}
-                    />
-                  ) : (
-                    <span className={avatarInitialClass}>
-                      {(user?.fullName &&
-                        user.fullName.trim().charAt(0).toUpperCase()) ||
-                        'U'}
+                  <span className="primaryBgColor accentTextColor flex h-8 w-8 items-center justify-center rounded-full">
+                    <FiPhone className="text-sm" aria-hidden="true" />
+                  </span>
+                  <span className="whitespace-nowrap text-[15px] font-semibold text-gray-900">
+                    {phoneNumber}
+                  </span>
+                </a>
+              )}
+
+              <Link
+                to="/user/wishlist"
+                className={`hidden h-10 items-center gap-1.5 rounded-full px-2.5 text-gray-800 transition-colors hover:bg-gray-100 lg:flex ${focusRing}`}
+                aria-label={
+                  wishlist.length > 0
+                    ? `Wishlist, ${wishlist.length} saved items`
+                    : 'Wishlist'
+                }
+              >
+                <span className="relative flex">
+                  <CiHeart className="h-6 w-6" aria-hidden="true" />
+                  {wishlist.length > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="primaryBgColor accentTextColor absolute -right-2 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold"
+                    >
+                      {wishlist.length}
                     </span>
                   )}
-                </button>
+                </span>
+                <span className="hidden text-sm font-medium xl:block">
+                  Wishlist
+                </span>
+              </Link>
 
-                {isDropdownOpen && (
-                  <div
-                    ref={dropdownRef}
-                    className="absolute z-50 top-full right-0 mt-3 bg-white shadow-xl rounded-lg p-3 min-w-[180px] animate-fadeIn"
+              {/* Cart, shown as a weigh slip: dashed tear-off edge, live total on wide screens */}
+              <button
+                ref={cartButtonRef}
+                type="button"
+                onClick={() => {
+                  setIsSearchOpen(false);
+                  closeDropdown();
+                  setIsCartMenuOpen(true);
+                }}
+                className={`primaryBgColor accentTextColor relative flex h-10 items-center gap-2 rounded-full py-2 pl-3 pr-3 transition-opacity hover:opacity-90 ${focusRing}`}
+                aria-label={cartAriaLabel}
+                aria-expanded={isCartMenuOpen}
+                aria-controls="cart-drawer"
+              >
+                <CiShoppingCart className="h-6 w-6" aria-hidden="true" />
+                <span className="hidden whitespace-nowrap border-l border-dashed border-white/40 pl-2 text-sm font-semibold tabular-nums xl:block">
+                  {totalQuantity > 0
+                    ? `Tk. ${totalAmount.toLocaleString()}`
+                    : 'Cart'}
+                </span>
+                {totalQuantity > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="secondaryBgColor accentTextColor absolute -right-1 -top-1.5 flex h-5 min-w-5 -rotate-6 items-center justify-center rounded-full px-1 text-[11px] font-bold ring-2 ring-white"
                   >
-                    <div className="flex flex-col items-center gap-2">
-                      <button className="primaryBgColor px-4 py-2 rounded-lg w-full accentTextColor cursor-pointer hover:opacity-90 transition-opacity">
-                        <Link
-                          to="/user/home"
-                          className={'flex items-center justify-center gap-2'}
-                        >
-                          <IoPersonOutline className="w-5 h-5" />
-                          <span className="text-sm">My Account</span>
-                        </Link>
-                      </button>
-                      <button
-                        onClick={handleLogout}
-                        className="bg-red-500 w-full text-white px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center gap-2 hover:bg-red-600 transition-colors"
-                        aria-label="Log out"
+                    {totalQuantity}
+                  </span>
+                )}
+              </button>
+
+              {user ? (
+                <div ref={accountRef} className="relative">
+                  <button
+                    ref={accountButtonRef}
+                    type="button"
+                    onClick={() => {
+                      if (!isDropdownOpen) setIsSearchOpen(false);
+                      setIsDropdownOpen((prev) => !prev);
+                    }}
+                    className={`flex items-center gap-0.5 rounded-full p-0.5 hover:bg-gray-100 ${focusRing}`}
+                    aria-label={`Account menu${user.fullName ? ` for ${user.fullName}` : ''}`}
+                    aria-expanded={isDropdownOpen}
+                    aria-haspopup="true"
+                  >
+                    {user?.userImage &&
+                    typeof user.userImage === 'string' &&
+                    user.userImage.trim() !== '' ? (
+                      <ImageComponent
+                        imageName={user.userImage}
+                        className="h-9 w-9 rounded-full object-cover ring-1 ring-gray-200"
+                        altName={user.fullName || 'Your account'}
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="primaryBgColor accentTextColor flex h-9 w-9 items-center justify-center rounded-full text-base font-semibold"
                       >
-                        <IoIosLogOut className="text-xl" aria-hidden="true" />
-                        <span>Log Out</span>
+                        {(user?.fullName &&
+                          user.fullName.trim().charAt(0).toUpperCase()) ||
+                          'U'}
+                      </span>
+                    )}
+                    <FiChevronDown
+                      aria-hidden="true"
+                      className={`hidden text-sm text-gray-500 motion-safe:transition-transform xl:block ${
+                        isDropdownOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {isDropdownOpen && (
+                    <div
+                      aria-label="Account"
+                      className="motion-safe:animate-fadeIn absolute right-0 top-[calc(100%+10px)] z-50 w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-xl"
+                    >
+                      {(user.fullName || user.email) && (
+                        <div className="border-b border-gray-100 px-3 py-2">
+                          {user.fullName && (
+                            <p className="truncate text-sm font-semibold text-gray-900">
+                              {user.fullName}
+                            </p>
+                          )}
+                          {user.email && (
+                            <p className="truncate text-xs text-gray-500">
+                              {user.email}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                      <Link
+                        to="/user/home"
+                        onClick={() => closeDropdown()}
+                        className={`mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50 ${focusRing}`}
+                      >
+                        <IoPersonOutline
+                          className="h-5 w-5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        My account
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-600 hover:bg-red-50 ${focusRing}`}
+                      >
+                        <IoIosLogOut
+                          className="shrink-0 text-lg"
+                          aria-hidden="true"
+                        />
+                        Log out
                       </button>
                     </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link to="/login" aria-label="Login or register">
-                <div className="flex items-center gap-2 flex-col">
-                  <IoPersonOutline className="w-6 h-6" aria-hidden="true" />
-                  <span className="text-sm hidden lg:block">
+                  )}
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  className={`hidden h-10 items-center gap-1.5 rounded-full px-2.5 text-gray-800 transition-colors hover:bg-gray-100 lg:flex ${focusRing}`}
+                  aria-label="Login or register"
+                >
+                  <IoPersonOutline className="h-6 w-6" aria-hidden="true" />
+                  <span className="hidden whitespace-nowrap text-sm font-medium xl:block">
                     Login / Register
                   </span>
-                </div>
+                </Link>
+              )}
+
+              {/* Hamburger at the far right on mobile; its drawer holds search, wishlist and login */}
+              <button
+                ref={hamburgerRef}
+                type="button"
+                onClick={() => {
+                  setIsSearchOpen(false);
+                  setIsMenuOpen(true);
+                }}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[22px] text-gray-800 transition-colors hover:bg-gray-100 lg:hidden ${focusRing}`}
+                aria-label="Open menu"
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-menu"
+              >
+                <FiMenu aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Click-to-open search panel */}
+          <div
+            ref={searchPanelRef}
+            id="header-search-panel"
+            inert={!isSearchOpen}
+            className={`overflow-hidden motion-safe:transition-[max-height,opacity] motion-safe:duration-300 ease-out ${
+              isSearchOpen ? 'max-h-24 opacity-100' : 'max-h-0 opacity-0'
+            }`}
+          >
+            <div className="mx-auto w-full max-w-2xl pb-3.5 pt-1.5">
+              <HeaderSearch inputRef={searchInputRef} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile menu drawer */}
+      <div
+        className={`fixed inset-0 z-50 lg:hidden ${
+          isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'
+        }`}
+        aria-hidden={!isMenuOpen}
+      >
+        <div
+          className={`absolute inset-0 bg-black/50 motion-safe:transition-opacity motion-safe:duration-300 ${
+            isMenuOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+          onClick={() => closeMenu()}
+        />
+        <div
+          id="mobile-menu"
+          inert={!isMenuOpen}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="absolute inset-y-0 right-0 flex w-[85vw] max-w-xs flex-col bg-white shadow-xl motion-safe:transition-transform motion-safe:duration-300"
+          style={{
+            transform: isMenuOpen ? 'translateX(0)' : 'translateX(100%)',
+          }}
+          onClick={handleMenuLinkClick}
+        >
+          <div className="flex items-center justify-between border-b border-gray-100 p-4">
+            <Link
+              to="/"
+              aria-label={`${companyName} home`}
+              className={`rounded-lg ${focusRing}`}
+            >
+              {renderLogo('h-10 w-auto max-w-[160px] object-contain')}
+            </Link>
+            <button
+              ref={mobileCloseRef}
+              type="button"
+              onClick={() => closeMenu()}
+              className={`flex h-10 w-10 items-center justify-center rounded-full text-2xl text-gray-800 hover:bg-gray-100 ${focusRing}`}
+              aria-label="Close menu"
+              tabIndex={isMenuOpen ? 0 : -1}
+            >
+              <FiX aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="border-b border-gray-100 px-4 py-3">
+            <HeaderSearch />
+          </div>
+
+          <div className="flex-1 overflow-y-auto">
+            <div className="px-4 pt-3">
+              <Link
+                to="/user/wishlist"
+                className={`flex items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 ${focusRing}`}
+                aria-label={
+                  wishlist.length > 0
+                    ? `Wishlist, ${wishlist.length} saved items`
+                    : 'Wishlist'
+                }
+              >
+                <CiHeart className="h-6 w-6 shrink-0" aria-hidden="true" />
+                Wishlist
+                {wishlist.length > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="primaryBgColor accentTextColor ml-auto flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold"
+                  >
+                    {wishlist.length}
+                  </span>
+                )}
+              </Link>
+            </div>
+            <MobileMenu />
+          </div>
+
+          <div className="border-t border-gray-100 p-4">
+            {user ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  handleLogout();
+                }}
+                className={`primaryBgColor accentTextColor flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium ${focusRing}`}
+                aria-label="Log out"
+                tabIndex={isMenuOpen ? 0 : -1}
+              >
+                <IoIosLogOut className="text-lg" aria-hidden="true" />
+                Log out
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className={`primaryBgColor accentTextColor flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium ${focusRing}`}
+                aria-label="Login or register"
+                tabIndex={isMenuOpen ? 0 : -1}
+              >
+                <IoPersonOutline className="h-5 w-5" aria-hidden="true" />
+                Login / Register
               </Link>
             )}
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Cart drawer */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-300 ${
-          isMenuOpen
-            ? 'opacity-100 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 z-50 ${
+          isCartMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
+        aria-hidden={!isCartMenuOpen}
       >
         <div
-          className="absolute inset-0 bg-opacity-50"
-          onClick={() => setIsMenuOpen(false)}
+          className={`absolute inset-0 bg-black/50 motion-safe:transition-opacity motion-safe:duration-300 ${
+            isCartMenuOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+          onClick={() => closeCart()}
         />
         <div
-          ref={menuRef}
-          className="relative bg-white w-64 h-full shadow-lg transform transition-transform"
-          style={{
-            transform: isMenuOpen ? 'translateX(0)' : 'translateX(-100%)',
-          }}
-        >
-          <div className="p-4">
-            <div className="flex items-center justify-between">
-              <Link to="/" aria-label="Home">
-                <ImageComponent
-                  imageName={GeneralInfoList?.PrimaryLogo}
-                  className="w-30"
-                  altName={GeneralInfoList?.CompanyName}
-                />
-              </Link>
-              <button
-                onClick={() => setIsMenuOpen(false)}
-                aria-label="Close menu"
-              >
-                <MdClose className="text-3xl" />
-              </button>
-            </div>
-            <div className="space-y-2">
-              <MobileMenu />
-            </div>
-            <div className="mt-4">
-              {user ? (
-                <button
-                  onClick={handleLogout}
-                  className="primaryBgColor accentTextColor px-4 py-2 rounded-lg w-full"
-                  aria-label="Log out"
-                >
-                  Log Out
-                </button>
-              ) : (
-                <Link to="/login" aria-label="Login or register">
-                  <div className="inline-flex items-center gap-3">
-                    <IoPersonOutline
-                      className="w-10 h-10 primaryBgColor rounded-full text-white p-2"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm">Login / Register</span>
-                  </div>
-                </Link>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Cart Menu */}
-      <div
-        className={`fixed inset-0 z-50 transition-opacity duration-300 ${
-          isCartMenuOpen
-            ? 'opacity-100 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        {/* Background Overlay */}
-        <div
-          className="absolute inset-0 bg-opacity-50"
-          onClick={() => setIsCartMenuOpen(false)}
-        />
-
-        {/* Slide-In Cart from Right */}
-        <div
-          ref={cartMenuRef}
-          className="fixed top-0 right-0 h-full w-[350px] bg-white shadow-lg transition-transform duration-300 ease-in-out"
+          id="cart-drawer"
+          inert={!isCartMenuOpen}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Shopping cart"
+          className="absolute inset-y-0 right-0 flex w-[92vw] max-w-[400px] flex-col bg-white shadow-xl motion-safe:transition-transform motion-safe:duration-300"
           style={{
             transform: isCartMenuOpen ? 'translateX(0)' : 'translateX(100%)',
           }}
         >
-          <div className="p-4 h-full flex flex-col">
-            <div className="flex items-center justify-between text-lg mb-4">
-              <h1>Your Cart</h1>
-              <h1>
-                {totalQuantity} {totalQuantity <= 1 ? 'item' : 'items'}
-              </h1>
-              <button
-                onClick={() => setIsCartMenuOpen(false)}
-                className={'cursor-pointer'}
-                aria-label="Close cart"
-              >
-                <MdClose className="text-2xl" />
-              </button>
-            </div>
+          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-4">
+            <h2 className="text-lg font-semibold text-gray-900">Your cart</h2>
+            <span className="text-sm text-gray-500">
+              {totalQuantity} {totalQuantity === 1 ? 'item' : 'items'}
+            </span>
+            <button
+              ref={cartCloseRef}
+              type="button"
+              onClick={() => closeCart()}
+              className={`flex h-10 w-10 items-center justify-center rounded-full text-2xl text-gray-800 hover:bg-gray-100 ${focusRing}`}
+              aria-label="Close cart"
+              tabIndex={isCartMenuOpen ? 0 : -1}
+            >
+              <FiX aria-hidden="true" />
+            </button>
+          </div>
 
-            {/* Cart Items Scrollable Section */}
-            <div className="flex-1 overflow-y-auto space-y-2">
-              <Cart onCloseCartMenu={() => setIsCartMenuOpen(false)} />
-            </div>
+          <div className="flex-1 overflow-y-auto px-3 pb-4 pt-3">
+            <Cart onCloseCartMenu={() => closeCart(false)} />
           </div>
         </div>
       </div>
-
-      {/* MenuBar (Desktop) */}
-      <div className="hidden lg:block">
-        <MenuBar />
-      </div>
-    </div>
+    </>
   );
 };
 

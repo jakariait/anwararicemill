@@ -37,96 +37,94 @@ const MenuBar = () => {
   );
 
   return (
-    <div className="lg:shadow lg:bg-white">
-      <nav className="xl:container xl:mx-auto">
-        <ul className="lg:flex items-center justify-center">
-          <MenuItem
-            label={
-              <Link to="/" className="block">
-                Home
-              </Link>
-            }
-          />
-          <MenuItem
-            label={
-              <Link to="/shop" className="block">
-                Shop
-              </Link>
-            }
-          />
+    <nav aria-label="Primary" className="min-w-0">
+      <ul className="flex items-center justify-center gap-0.5 xl:gap-1">
+        <MenuItem
+          label={
+            <Link to="/" className="block">
+              Home
+            </Link>
+          }
+        />
+        <MenuItem
+          label={
+            <Link to="/shop" className="block">
+              Shop
+            </Link>
+          }
+        />
 
-          {categories?.length ? (
-            categories
-              .filter((category) => category.showOnNavbar)
-              .map((category) => {
-                const categoryQuery = buildQueryString({
-                  category: category.name,
-                });
-                const categoryPath = `/shop?${categoryQuery}`;
-                const hasSubCategories =
-                  Array.isArray(subCategories) &&
-                  subCategories.some(
-                    (subCat) =>
-                      subCat?.category?._id === category._id && subCat.isActive,
-                  );
-
-                return (
-                  <MenuItem
-                    key={category._id}
-                    label={
-                      <Link
-                        to={categoryPath}
-                        className="grid grid-cols-2 gap-1 items-center justify-center w-full text-left"
-                        onClick={(e) => {
-                          // Prevent navigation if already on this category
-                          if (isCurrentRoute(categoryQuery)) {
-                            e.preventDefault();
-                          }
-                        }}
-                      >
-                        {category.name}
-                        {hasSubCategories && <FaAngleDown />}
-                      </Link>
-                    }
-                  >
-                    {hasSubCategories && (
-                      <SubMenu
-                        subCategories={subCategories}
-                        categoryId={category._id}
-                        childCategories={childCategories}
-                        buildQueryString={buildQueryString}
-                        isCurrentRoute={isCurrentRoute}
-                      />
-                    )}
-                  </MenuItem>
+        {categories?.length ? (
+          categories
+            .filter((category) => category.showOnNavbar)
+            .map((category) => {
+              const categoryQuery = buildQueryString({
+                category: category.name,
+              });
+              const categoryPath = `/shop?${categoryQuery}`;
+              const hasSubCategories =
+                Array.isArray(subCategories) &&
+                subCategories.some(
+                  (subCat) =>
+                    subCat?.category?._id === category._id && subCat.isActive,
                 );
-              })
-          ) : (
-            <MenuItem label={<span></span>} />
-          )}
 
-          <MenuItem
-            label={
-              <div className="flex items-center gap-1 cursor-pointer">
-                More <FaAngleDown />
-              </div>
-            }
-          >
-            <SubMenu
-              items={[
-                { name: 'About Us', path: '/about' },
-                { name: 'FAQ', path: '/faqs' },
-                { name: 'Privacy Policy', path: '/privacypolicy' },
-                { name: 'Refund Policy', path: '/refundpolicy' },
-                { name: 'Terms of Services', path: '/termofservice' },
-                { name: 'Blog', path: '/blog' },
-                { name: 'Contact', path: '/contact-us' },
-              ]}
-            />
-          </MenuItem>
-        </ul>
-      </nav>
-    </div>
+              return (
+                <MenuItem
+                  key={category._id}
+                  label={
+                    <Link
+                      to={categoryPath}
+                      className="flex items-center gap-1 whitespace-nowrap"
+                      onClick={(e) => {
+                        // Prevent navigation if already on this category
+                        if (isCurrentRoute(categoryQuery)) {
+                          e.preventDefault();
+                        }
+                      }}
+                    >
+                      {category.name}
+                      {hasSubCategories && <FaAngleDown />}
+                    </Link>
+                  }
+                >
+                  {hasSubCategories && (
+                    <SubMenu
+                      subCategories={subCategories}
+                      categoryId={category._id}
+                      childCategories={childCategories}
+                      buildQueryString={buildQueryString}
+                      isCurrentRoute={isCurrentRoute}
+                    />
+                  )}
+                </MenuItem>
+              );
+            })
+        ) : (
+          <MenuItem label={<span></span>} />
+        )}
+
+        <MenuItem
+          label={
+            <div className="flex items-center gap-1 whitespace-nowrap cursor-pointer">
+              More <FaAngleDown />
+            </div>
+          }
+        >
+          <SubMenu
+            items={[
+              { name: 'About Us', path: '/about' },
+              { name: 'FAQ', path: '/faqs' },
+              { name: 'Privacy Policy', path: '/privacypolicy' },
+              { name: 'Refund Policy', path: '/refundpolicy' },
+              { name: 'Terms of Services', path: '/termofservice' },
+              { name: 'Blog', path: '/blog' },
+              { name: 'Contact', path: '/contact-us' },
+            ]}
+          />
+        </MenuItem>
+      </ul>
+    </nav>
   );
 };
 
@@ -194,13 +192,13 @@ const MenuItem = memo(({ label, children }) => {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="px-2 py-2 text-gray-800 font-semibold cursor-pointer">
+      <div className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-medium text-gray-800 transition-colors hover:bg-gray-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]">
         {label}
       </div>
 
       {/* Use CSS transition for smoother animation */}
       <div
-        className={`absolute left-0 mt-2 bg-white shadow-lg rounded-md w-56 z-50 transition-all duration-200 ${
+        className={`absolute left-0 top-full z-50 mt-1.5 w-60 rounded-xl border border-gray-200 bg-white p-1.5 shadow-xl transition-all duration-200 ${
           isOpen
             ? 'opacity-100 visible transform translate-y-0'
             : 'opacity-0 invisible transform -translate-y-2'
@@ -231,7 +229,7 @@ const SubMenu = memo(
       : [];
 
     return (
-      <ul className="text-black p-2">
+      <ul className="text-gray-800">
         {filteredSubCategories
           .filter((subCategory) => subCategory.isActive)
           .map((subCategory) => {
@@ -241,10 +239,10 @@ const SubMenu = memo(
             const subCategoryPath = `/shop?${subCategoryQuery}`;
 
             return (
-              <li key={subCategory._id} className="px-4 py-2">
+              <li key={subCategory._id} className="px-1 py-0.5">
                 <Link
                   to={subCategoryPath}
-                  className="block w-full text-left hover:bg-gray-100 p-1 rounded transition-colors duration-150"
+                  className="block w-full rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-150 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]"
                   onClick={(e) => {
                     if (isCurrentRoute && isCurrentRoute(subCategoryQuery)) {
                       e.preventDefault();
@@ -264,10 +262,10 @@ const SubMenu = memo(
           })}
 
         {items?.map((item, index) => (
-          <li key={index} className="px-4 py-2">
+          <li key={index} className="px-1 py-0.5">
             <Link
               to={item.path}
-              className="block w-full text-left hover:bg-gray-100 p-1 rounded transition-colors duration-150"
+              className="block w-full rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-150 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]"
             >
               {item.name}
             </Link>
@@ -303,10 +301,10 @@ const ChildSubMenu = memo(
             const childCategoryPath = `/shop?${childCategoryQuery}`;
 
             return (
-              <li key={childCategory._id} className="px-4 py-2">
+              <li key={childCategory._id} className="px-1 py-0.5">
                 <Link
                   to={childCategoryPath}
-                  className="text-left w-full hover:bg-gray-100 p-1 rounded text-sm block transition-colors duration-150"
+                  className="block w-full rounded-lg px-3 py-1.5 text-left text-sm text-gray-600 transition-colors duration-150 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]"
                   onClick={(e) => {
                     if (isCurrentRoute && isCurrentRoute(childCategoryQuery)) {
                       e.preventDefault();

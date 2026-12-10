@@ -1,63 +1,54 @@
-import React, { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CiSearch } from 'react-icons/ci';
 
-const HeaderSearch = () => {
+const HeaderSearch = ({ className = '', inputRef }) => {
   const navigate = useNavigate();
+  const inputId = useId();
   const [searchParams] = useSearchParams();
   const [searchInput, setSearchInput] = useState(
     searchParams.get('search') || '',
   );
 
-  const handleSearch = () => {
+  // Keep the field in sync when the shop URL changes search behind it
+  useEffect(() => {
+    setSearchInput(searchParams.get('search') || '');
+  }, [searchParams]);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
     if (searchInput.trim()) {
-      // Navigate to products page with search parameter
       navigate(`/shop?search=${encodeURIComponent(searchInput.trim())}&page=1`);
     }
   };
 
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }
-  };
-
-  const handleInputChange = (e) => {
-    const value = e.target.value;
-    setSearchInput(value);
-
-    // Optional: Auto-search with debounce (uncomment if you want live search)
-    /*
-    if (searchTimeoutRef.current) {
-      clearTimeout(searchTimeoutRef.current);
-    }
-
-    searchTimeoutRef.current = setTimeout(() => {
-      if (value.trim()) {
-        navigate(`/products?search=${encodeURIComponent(value.trim())}&page=1`);
-      }
-    }, 1000); // 1 second debounce for auto-search
-    */
-  };
-
   return (
-    <div className="flex-1 max-w-xl hidden lg:flex">
+    <form
+      role="search"
+      aria-label="Product search"
+      onSubmit={handleSubmit}
+      className={`flex h-12 w-full items-center gap-1 rounded-xl border border-gray-300 bg-gray-50 pl-3.5 pr-1.5 transition-colors focus-within:border-[var(--primaryColor)] focus-within:bg-white focus-within:ring-2 focus-within:ring-[var(--primaryColor)]/20 ${className}`}
+    >
+      <CiSearch className="h-6 w-6 shrink-0 text-gray-500" aria-hidden="true" />
+      <label htmlFor={inputId} className="sr-only">
+        Search products
+      </label>
       <input
-        type="text"
-        placeholder="Search products..."
+        ref={inputRef}
+        id={inputId}
+        type="search"
+        placeholder="Search rice varieties and brands"
         value={searchInput}
-        onChange={handleInputChange}
-        onKeyPress={handleKeyPress}
-        className="px-3 py-2 w-full outline-none text-gray-700 border border-gray-200 rounded-l "
+        onChange={(event) => setSearchInput(event.target.value)}
+        className="min-w-0 flex-1 bg-transparent text-base text-gray-800 outline-none placeholder:text-gray-500 [&::-webkit-search-cancel-button]:hidden"
       />
       <button
-        onClick={handleSearch}
-        className="primaryBgColor p-3 rounded-r hover:opacity-90 transition-opacity"
-        aria-label="Search"
+        type="submit"
+        className="primaryBgColor accentTextColor h-10 shrink-0 rounded-lg px-4 text-[15px] font-medium transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)] focus-visible:ring-offset-2 sm:px-5"
       >
-        <CiSearch className="text-white w-5 h-5" />
+        Search
       </button>
-    </div>
+    </form>
   );
 };
 
