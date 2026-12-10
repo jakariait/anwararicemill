@@ -7,6 +7,7 @@ const generalInfoController = require('../controllers/GeneralInfoController');
 const newsletterController = require('../controllers/NewsLetterController');
 const CarouselController = require('../controllers/CarouselController');
 const featureImageController = require('../controllers/FeatureImageController');
+const trustController = require('../controllers/TrustController');
 const colorController = require('../controllers/ColorController');
 const socialMediaLinkController = require('../controllers/SocialMediaLinkController');
 const contactController = require('../controllers/ContactController');
@@ -257,6 +258,33 @@ router.delete(
   adminProtect,
   checkPermission('sliders-banners'),
   featureImageController.deleteFeatureImage
+);
+
+// Routes for Trust Badges
+router.post(
+  '/trusts/create',
+  adminProtect,
+  checkPermission('sliders-banners'),
+  trustController.createTrustBadge
+);
+router.get('/trusts', trustController.getAllTrustBadges);
+router.get(
+  '/trusts/:id',
+  adminProtect,
+  checkPermission('sliders-banners'),
+  trustController.getTrustBadgeById
+);
+router.put(
+  '/trusts/:id',
+  adminProtect,
+  checkPermission('sliders-banners'),
+  trustController.updateTrustBadge
+);
+router.delete(
+  '/trusts/:id',
+  adminProtect,
+  checkPermission('sliders-banners'),
+  trustController.deleteTrustBadge
 );
 
 // Routes for Colors
@@ -1004,8 +1032,8 @@ router.put(
 );
 router.delete(
   '/questions/:id',
-  checkPermission('product_questions'),
   adminProtect,
+  checkPermission('product_questions'),
   productQuestionController.deleteQuestion
 );
 
