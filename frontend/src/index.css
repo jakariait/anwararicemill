@@ -114,15 +114,15 @@
 
 @layer base {
   * {
-    font-family: 'Jost', sans-serif;
+    font-family: 'Fraunces','Jost', sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
   }
 }
 :root {
-  --primaryColor: #14382b;
-  --secondaryColor: #e70d39;
+  --primaryColor: #134464;
+  --secondaryColor: #089C57;
   --tertiaryColor: #000000;
   --accentColor: #faffff;
 }

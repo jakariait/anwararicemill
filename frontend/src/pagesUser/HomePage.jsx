@@ -10,6 +10,7 @@ import CustomerFeedback from '@/component/componentGeneral/CustomerFeedback.jsx'
 import Brands from '@/component/componentGeneral/Brands.jsx';
 import ShopByCategory from '@/component/componentGeneral/ShopByCategory.jsx';
 import Trust from '@/component/componentGeneral/Trust.jsx';
+import Hero from '@/component/componentGeneral/Hero.jsx';
 
 const HomePage = () => {
   const { CarouselStoreListRequest } = CarouselStore();
@@ -30,6 +31,7 @@ const HomePage = () => {
       <ProductCarousel />
       <ShopByCategory />
       {/*<Feature />*/}
+      <Hero />
       <Trust />
       <ProductByFlag />
       <CustomerFeedback />
