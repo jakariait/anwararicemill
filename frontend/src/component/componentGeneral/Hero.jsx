@@ -30,6 +30,9 @@ const stripHtml = (html) =>
         .trim()
     : '';
 const fmtPrice = (n) => num(Number(n).toLocaleString());
+const bc = (color, pct) => `color-mix(in srgb, var(--${color}) ${pct}%, white)`;
+const mix2 = (c1, p1, c2, p2) =>
+  `color-mix(in srgb, var(--${c1}) ${p1}%, var(--${c2}) ${p2}%)`;
 
 // Mirrors the price logic in ProductList.jsx: `discount` holds the discounted price.
 function priceInfo(product) {
@@ -90,7 +93,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-screen overflow-hidden text-[var(--primaryColor)]"
+      className="relative  overflow-hidden text-[var(--primaryColor)]"
       style={{
         background:
           'radial-gradient(60% 50% at 70% 40%, color-mix(in srgb, var(--secondaryColor) 16%, white) 0%, transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--primaryColor) 10%, white) 0%, color-mix(in srgb, var(--secondaryColor) 8%, white) 55%, color-mix(in srgb, var(--secondaryColor) 22%, white) 100%)',
@@ -101,11 +104,13 @@ export default function Hero() {
         @keyframes heroCard { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
         @keyframes heroFill { from { width:0 } to { width:100% } }
         @keyframes heroSpin { to { transform: rotate(360deg); } }
+        @keyframes heroSway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg); } }
         .hero-circle { animation: heroCircle .65s cubic-bezier(.2,.8,.2,1) both; }
         .hero-card { animation: heroCard .5s .18s cubic-bezier(.2,.8,.2,1) both; }
         .hero-fill { animation: heroFill ${AUTOPLAY_MS}ms linear forwards; }
         .hero-orbit { animation: heroSpin 80s linear infinite; }
-        @media (prefers-reduced-motion: reduce) { .hero-circle,.hero-card,.hero-fill,.hero-orbit { animation: none; } .hero-fill { width:100%; } }
+        .hero-sway { animation: heroSway 6s ease-in-out infinite alternate; }
+        @media (prefers-reduced-motion: reduce) { .hero-circle,.hero-card,.hero-fill,.hero-orbit,.hero-sway { animation: none; } .hero-fill { width:100%; } }
       `}</style>
 
       {/* Main */}

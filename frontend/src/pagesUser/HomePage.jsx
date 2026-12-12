@@ -28,7 +28,7 @@ const HomePage = () => {
   return (
     <>
       <h1 className="sr-only">Welcome to Our Store</h1>
-      <ProductCarousel />
+      {/*<ProductCarousel />*/}
       <ShopByCategory />
       {/*<Feature />*/}
       <Hero />
