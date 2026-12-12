@@ -33,6 +33,9 @@ import UserQuestionsPage from '#pagesUser/UserQuestionsPage.jsx';
 const LayoutAdmin = lazy(
   () => import('./component/componentAdmin/LayoutAdmin.jsx'),
 );
+const CertificatesAdminPage = lazy(
+  () => import('./pagesAdmin/CertificatesAdminPage.jsx'),
+);
 
 const GeneralInfoPage = lazy(() => import('./pagesAdmin/GeneralInfoPage.jsx'));
 const HomePage = lazy(() => import('./pagesUser/HomePage.jsx'));
@@ -382,6 +385,10 @@ function App() {
                 element={<CustomerFeedbackPage />}
               />
               <Route path="/admin/brands" element={<BrandsPage />} />
+              <Route
+                path="/admin/certificates"
+                element={<CertificatesAdminPage />}
+              />
 
               <Route
                 path="/admin/spam-order-protection"

@@ -30,9 +30,6 @@ const stripHtml = (html) =>
         .trim()
     : '';
 const fmtPrice = (n) => num(Number(n).toLocaleString());
-const bc = (color, pct) => `color-mix(in srgb, var(--${color}) ${pct}%, white)`;
-const mix2 = (c1, p1, c2, p2) =>
-  `color-mix(in srgb, var(--${c1}) ${p1}%, var(--${c2}) ${p2}%)`;
 
 // Mirrors the price logic in ProductList.jsx: `discount` holds the discounted price.
 function priceInfo(product) {
@@ -93,11 +90,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative  overflow-hidden text-[var(--primaryColor)]"
-      style={{
-        background:
-          'radial-gradient(60% 50% at 70% 40%, color-mix(in srgb, var(--secondaryColor) 16%, white) 0%, transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--primaryColor) 10%, white) 0%, color-mix(in srgb, var(--secondaryColor) 8%, white) 55%, color-mix(in srgb, var(--secondaryColor) 22%, white) 100%)',
-      }}
+      className="brandGradientBg relative overflow-hidden text-[var(--primaryColor)]"
     >
       <style>{`
         @keyframes heroCircle { from { opacity:0; transform: scale(.82) rotate(-5deg); filter: blur(8px); } to { opacity:1; transform:none; filter: blur(0); } }

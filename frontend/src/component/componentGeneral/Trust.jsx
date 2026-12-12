@@ -55,7 +55,7 @@ const Trust = () => {
   return (
     <section
       aria-labelledby="trust-heading"
-      className="bg-stone-50 py-8 sm:py-12"
+      className="brandGradientBg py-8 sm:py-12"
     >
       <div className="xl:container xl:mx-auto px-3 sm:px-4">
         <h2

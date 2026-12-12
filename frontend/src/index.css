@@ -114,7 +114,7 @@
 
 @layer base {
   * {
-    font-family: 'Fraunces','Jost', sans-serif;
+    font-family: 'Fraunces', 'Jost', sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
@@ -122,7 +122,7 @@
 }
 :root {
   --primaryColor: #134464;
-  --secondaryColor: #089C57;
+  --secondaryColor: #089c57;
   --tertiaryColor: #000000;
   --accentColor: #faffff;
 }
@@ -153,6 +153,22 @@
 }
 .accentTextColor {
   color: var(--accentColor);
+}
+
+/* Shared brand gradient background (Hero, Trust, ...) */
+.brandGradientBg {
+  background:
+    radial-gradient(
+      60% 50% at 70% 40%,
+      color-mix(in srgb, var(--secondaryColor) 16%, white) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--primaryColor) 10%, white) 0%,
+      color-mix(in srgb, var(--secondaryColor) 8%, white) 55%,
+      color-mix(in srgb, var(--secondaryColor) 22%, white) 100%
+    );
 }
 
 /* Use the custom color variable in Tailwind classes */

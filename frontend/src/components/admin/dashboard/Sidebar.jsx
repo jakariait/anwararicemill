@@ -15,6 +15,7 @@ import {
   Settings,
   LogOut,
   ChevronDown,
+  Award,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Drawer } from '@/components/ui/drawer';
@@ -72,6 +73,11 @@ const NAV_ITEMS = [
     label: 'Reviews',
     icon: MessageSquareQuote,
     path: '/admin/reviews',
+  },
+  {
+    label: 'Certificates',
+    icon: Award,
+    path: '/admin/certificates',
   },
   {
     label: 'Settings',

@@ -43,6 +43,7 @@ const pathaoConfigController = require('../controllers/pathaoConfigController');
 const productOptionController = require('../controllers/ProductOptionController');
 const customerFeedbackController = require('../controllers/customerFeedbackController');
 const brandController = require('../controllers/brandController');
+const certificatesController = require('../controllers/certificatesController');
 const productQuestionController = require('../controllers/productQuestionController');
 
 const { handleCourierCheck, getDynamicCourierStatus } = require('../controllers/courierController');
@@ -991,6 +992,30 @@ router.put(
   brandController.updateBrand
 );
 router.delete('/brands/:id', adminProtect, checkPermission('brands'), brandController.deleteBrand);
+
+// Certificate Routes
+router.post(
+  '/certificates',
+  adminProtect,
+  checkPermission('certificates'),
+  upload,
+  certificatesController.createCertificate
+);
+router.get('/certificates', certificatesController.getCertificates);
+router.get('/certificates/:id', certificatesController.getCertificateById);
+router.put(
+  '/certificates/:id',
+  adminProtect,
+  checkPermission('certificates'),
+  upload,
+  certificatesController.updateCertificate
+);
+router.delete(
+  '/certificates/:id',
+  adminProtect,
+  checkPermission('certificates'),
+  certificatesController.deleteCertificate
+);
 
 // Product Reviews
 router.get('/product-reviews/my', userProtect, productReviewController.getMyReviews);

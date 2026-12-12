@@ -44,6 +44,7 @@ const PermissionsCheckboxGroup = ({
     { value: 'pathao_api', label: 'Pathao API' },
     { value: 'customer_feedback', label: 'Customer Feedback' },
     { value: 'brands', label: 'Brands' },
+    { value: 'certificates', label: 'Certificates' },
     { value: 'spam-order-protection', label: 'Spam Order Protection' },
     { value: 'products-reviews', label: 'Products Reviews' },
     { value: 'product_questions', label: 'Product Questions' },

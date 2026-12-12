@@ -19,6 +19,7 @@ import {
   UserRound,
   MessageSquareQuote,
   Award,
+  BadgeCheck,
   Star,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -301,6 +302,13 @@ const MENU_CONFIG = [
         icon: SlidersHorizontal,
         path: '/admin/sliders-banners',
         permission: 'sliders-banners',
+      },
+      {
+        type: 'link',
+        label: 'Certificates',
+        icon: BadgeCheck,
+        path: '/admin/certificates',
+        permission: 'certificates',
       },
       {
         type: 'link',
