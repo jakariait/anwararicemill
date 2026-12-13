@@ -21,6 +21,7 @@ import {
   Award,
   BadgeCheck,
   Star,
+  Images,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
@@ -309,6 +310,13 @@ const MENU_CONFIG = [
         icon: BadgeCheck,
         path: '/admin/certificates',
         permission: 'certificates',
+      },
+      {
+        type: 'link',
+        label: 'Gallery',
+        icon: Images,
+        path: '/admin/gallery',
+        permission: 'gallery',
       },
       {
         type: 'link',

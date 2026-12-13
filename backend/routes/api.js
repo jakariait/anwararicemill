@@ -45,6 +45,7 @@ const customerFeedbackController = require('../controllers/customerFeedbackContr
 const brandController = require('../controllers/brandController');
 const certificatesController = require('../controllers/certificatesController');
 const productQuestionController = require('../controllers/productQuestionController');
+const galleryController = require('../controllers/galleryController');
 
 const { handleCourierCheck, getDynamicCourierStatus } = require('../controllers/courierController');
 const cacheMiddleware = require('../middlewares/redisCacheMiddleware');
@@ -1015,6 +1016,38 @@ router.delete(
   adminProtect,
   checkPermission('certificates'),
   certificatesController.deleteCertificate
+);
+
+// Gallery Routes
+router.post(
+  '/gallery',
+  adminProtect,
+  checkPermission('gallery'),
+  upload,
+  galleryController.createGallery
+);
+router.get('/gallery', galleryController.getAllGalleries);
+router.get('/gallery/home', galleryController.getActiveGalleriesForHome);
+router.get('/gallery/tags', galleryController.getAllTags);
+router.get('/gallery/:id', galleryController.getGalleryById);
+router.put(
+  '/gallery/:id',
+  adminProtect,
+  checkPermission('gallery'),
+  galleryController.updateGallery
+);
+router.put(
+  '/gallery/:id/image',
+  adminProtect,
+  checkPermission('gallery'),
+  upload,
+  galleryController.updateGalleryImage
+);
+router.delete(
+  '/gallery/:id',
+  adminProtect,
+  checkPermission('gallery'),
+  galleryController.deleteGallery
 );
 
 // Product Reviews

@@ -30,11 +30,15 @@ import BrandsPage from '@/pagesAdmin/BrandsPage.jsx';
 import BrandsPageUser from '@/pagesUser/BrandsPageUser.jsx';
 import AdminProductQuestionsPage from '#pagesAdmin/AdminProductQuestionsPage.jsx';
 import UserQuestionsPage from '#pagesUser/UserQuestionsPage.jsx';
+import GalleryPage from '#pagesUser/GalleryPage.jsx';
 const LayoutAdmin = lazy(
   () => import('./component/componentAdmin/LayoutAdmin.jsx'),
 );
 const CertificatesAdminPage = lazy(
   () => import('./pagesAdmin/CertificatesAdminPage.jsx'),
+);
+const GalleryAdminPage = lazy(
+  () => import('./pagesAdmin/GalleryAdminPage.jsx'),
 );
 
 const GeneralInfoPage = lazy(() => import('./pagesAdmin/GeneralInfoPage.jsx'));
@@ -267,7 +271,7 @@ function App() {
             <Route path="/forgot-password" element={<ForgetPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/brands" element={<BrandsPageUser />} />
-
+            <Route path="/gallery" element={<GalleryPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Route>
@@ -389,6 +393,7 @@ function App() {
                 path="/admin/certificates"
                 element={<CertificatesAdminPage />}
               />
+              <Route path="/admin/gallery" element={<GalleryAdminPage />} />
 
               <Route
                 path="/admin/spam-order-protection"

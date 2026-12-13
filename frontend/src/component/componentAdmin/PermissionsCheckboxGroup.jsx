@@ -45,6 +45,7 @@ const PermissionsCheckboxGroup = ({
     { value: 'customer_feedback', label: 'Customer Feedback' },
     { value: 'brands', label: 'Brands' },
     { value: 'certificates', label: 'Certificates' },
+    { value: 'gallery', label: 'Gallery' },
     { value: 'spam-order-protection', label: 'Spam Order Protection' },
     { value: 'products-reviews', label: 'Products Reviews' },
     { value: 'product_questions', label: 'Product Questions' },

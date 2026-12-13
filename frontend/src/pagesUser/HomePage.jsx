@@ -12,6 +12,7 @@ import ShopByCategory from '@/component/componentGeneral/ShopByCategory.jsx';
 import Trust from '@/component/componentGeneral/Trust.jsx';
 import Hero from '@/component/componentGeneral/Hero.jsx';
 import Certificate from '#component/componentGeneral/Certificate.jsx';
+import Gallery from '#component/componentGeneral/Gallery.jsx';
 
 const HomePage = () => {
   const { CarouselStoreListRequest } = CarouselStore();
@@ -35,6 +36,14 @@ const HomePage = () => {
       <Hero />
       <Trust />
       <ProductByFlag />
+      <Gallery
+        showOnHome
+        maxItems={6}
+        showFilter={true}
+        showTags={true}
+        viewAllUrl="/gallery"
+        viewAllText="View All Gallery"
+      />
       <Certificate />
       <CustomerFeedback />
       <Brands topBrandsOnly={true} />
