@@ -13,6 +13,7 @@ import Trust from '@/component/componentGeneral/Trust.jsx';
 import Hero from '@/component/componentGeneral/Hero.jsx';
 import Certificate from '#component/componentGeneral/Certificate.jsx';
 import Gallery from '#component/componentGeneral/Gallery.jsx';
+import WhyAnowara from '#component/componentGeneral/WhyAnowara.jsx';
 
 const HomePage = () => {
   const { CarouselStoreListRequest } = CarouselStore();
@@ -31,11 +32,12 @@ const HomePage = () => {
     <>
       <h1 className="sr-only">Welcome to Our Store</h1>
       {/*<ProductCarousel />*/}
-      <ShopByCategory />
+      {/*<ShopByCategory />*/}
       {/*<Feature />*/}
       <Hero />
       <Trust />
       <ProductByFlag />
+      <WhyAnowara />
       <Gallery
         showOnHome
         maxItems={6}
