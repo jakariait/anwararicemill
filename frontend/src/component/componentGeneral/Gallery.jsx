@@ -373,11 +373,28 @@ export default function Gallery({
                   </button>
                 </>
               )}
-              <div className="flex items-center justify-between px-5 py-3 text-sm">
-                <span className="font-semibold">{name(current)}</span>
-                <span className="text-white/60">
-                  {open + 1} / {displayImages.length}
-                </span>
+              <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#0f2417] to-transparent">
+                <div className="max-w-5xl mx-auto">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-lg font-semibold">{name(current)}</h3>
+                    <span className="text-white/60 text-sm">
+                      {open + 1} / {displayImages.length}
+                    </span>
+                  </div>
+                  {(current.tags || []).length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {current.tags.map((tagName) => (
+                        <span
+                          key={tagName}
+                          className="flex items-center gap-1 px-3 py-1 text-sm font-medium text-white/90 bg-white/10 backdrop-blur-sm rounded-full border border-white/20"
+                        >
+                          <Tag className="size-3.5" />
+                          {tagName}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}
