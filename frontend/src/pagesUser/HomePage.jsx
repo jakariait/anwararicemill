@@ -8,6 +8,7 @@ import Certificate from '#component/componentGeneral/Certificate.jsx';
 import Gallery from '#component/componentGeneral/Gallery.jsx';
 import WhyAnowara from '#component/componentGeneral/WhyAnowara.jsx';
 import Category from '#component/componentGeneral/Category.jsx';
+import HomePageProducts from '#component/componentGeneral/HomePageProducts.jsx';
 
 const HomePage = () => {
   const { CarouselStoreListRequest } = CarouselStore();
@@ -23,8 +24,9 @@ const HomePage = () => {
   return (
     <>
       <Hero />
-      <Category />
       <WhyAnowara />
+      <Category />
+      <HomePageProducts />
       <Gallery
         showOnHome
         maxItems={6}

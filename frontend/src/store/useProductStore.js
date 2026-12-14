@@ -15,7 +15,7 @@ const useProductStore = create((set) => ({
   totalPages: 0,
   currentPage: 1,
   product: null,
-  homeProducts: {},
+  homeProducts: [],
   loading: false,
   error: null,
 
@@ -193,7 +193,18 @@ const useProductStore = create((set) => ({
 
     try {
       const response = await axios.get(`${apiUrl}/homepageproducts`);
-      set({ homeProducts: response.data.data || {}, loading: false });
+      const data = response.data.data;
+      const flat = Array.isArray(data)
+        ? data
+        : Object.values(data || {}).flat();
+      const seen = new Set();
+      const deduped = flat.filter((product) => {
+        const key = product?._id || product?.slug;
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      set({ homeProducts: deduped, loading: false });
     } catch (error) {
       set({
         error:

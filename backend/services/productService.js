@@ -815,45 +815,28 @@ const getProductDetailsService = async ({ productId, variantId }) => {
 
 const getHomePageProducts = async () => {
   try {
-    // Step 1: Get all active flags
-    const flags = await FlagModel.find({ isActive: true }).sort({
-      createdAt: -1,
-    });
-
-    // Step 2: Prepare an object to hold products for each flag
-    const result = {};
-
-    for (const flag of flags) {
-      const products = await ProductModel.find({
-        flags: flag._id,
-        isActive: true,
-      })
-        .limit(10)
-        .sort({ createdAt: -1 }) // Sort products by newest first
-
-        .select(
-          'name slug finalDiscount finalPrice finalStock thumbnailImage isActive images productId category variants flags brand freeShipping isCombo comboProducts'
-        )
-        .populate([
-          { path: 'category', select: '-createdAt -updatedAt' },
-          { path: 'flags', select: '-createdAt -updatedAt' },
-          { path: 'brand', select: '-createdAt -updatedAt' },
-          { path: 'variants.attributes.option', select: '-createdAt -updatedAt' },
-          {
-            path: 'comboProducts',
-            select:
-              'name slug productId finalPrice finalDiscount finalStock thumbnailImage isActive variants',
-            populate: {
-              path: 'variants.attributes.option',
-              select: 'name values',
-            },
+    const products = await ProductModel.find({ isActive: true })
+      .sort({ createdAt: -1 })
+      .select(
+        'name slug finalDiscount finalPrice finalStock thumbnailImage isActive images productId category variants flags brand freeShipping isCombo comboProducts'
+      )
+      .populate([
+        { path: 'category', select: '-createdAt -updatedAt' },
+        { path: 'flags', select: '-createdAt -updatedAt' },
+        { path: 'brand', select: '-createdAt -updatedAt' },
+        { path: 'variants.attributes.option', select: '-createdAt -updatedAt' },
+        {
+          path: 'comboProducts',
+          select:
+            'name slug productId finalPrice finalDiscount finalStock thumbnailImage isActive variants',
+          populate: {
+            path: 'variants.attributes.option',
+            select: 'name values',
           },
-        ]);
+        },
+      ]);
 
-      result[flag.name] = products;
-    }
-
-    return result;
+    return products;
   } catch (error) {
     throw new Error('Failed to load homepage products: ' + error.message);
   }

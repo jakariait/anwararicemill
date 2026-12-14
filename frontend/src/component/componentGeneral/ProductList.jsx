@@ -43,7 +43,11 @@ const ProductList = ({ products }) => {
           No products found. Please check back later!
         </p>
       ) : (
-        <div className={'grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4'}>
+        <div
+          className={
+            'grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4'
+          }
+        >
           {/*Product Display Section*/}
           {products.map((product) => (
             <div

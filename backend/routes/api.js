@@ -528,7 +528,7 @@ router.get('/similar/:category/:productId', productController.getSimilarProducts
 
 router.get('/getProductDetails', productController.getProductDetails); // With Product ID and variants ID
 
-router.get('/homepageproducts', productController.homePageProducts); // Home Page Products By Flag
+router.get('/homepageproducts', productController.homePageProducts); // Home Page Products (all active)
 
 // Cart Routes
 router.get('/getCart', userProtect, cartController.getCart);
