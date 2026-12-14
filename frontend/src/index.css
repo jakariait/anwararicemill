@@ -126,6 +126,17 @@
   --tertiaryColor: #000000;
   --accentColor: #faffff;
 }
+
+/* Anowara rice mill — unified design system tokens */
+:root {
+  /* ink / paddy come from --primaryColor / --secondaryColor (admin-configurable) */
+  --ds-rice: #ffffff;           /* page / card background — rice grain purity */
+  --ds-husk: #f1f5f2;           /* pale husk grey-green — muted section background */
+  --ds-chaff: #dbe4df;          /* pale husk-grey — borders and dividers */
+  --ds-jute: #b5892d;           /* jute sack gold — sparing decorative accent */
+  --ds-ink-soft: color-mix(in srgb, var(--primaryColor) 55%, white); /* muted body text */
+  --ds-paddy-soft: color-mix(in srgb, var(--secondaryColor) 12%, white); /* soft green wash */
+}
 /* Using CSS variables for custom classes */
 .primaryBgColor {
   background-color: var(--primaryColor);

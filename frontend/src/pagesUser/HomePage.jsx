@@ -28,12 +28,8 @@ const HomePage = () => {
   return (
     <>
       <h1 className="sr-only">Welcome to Our Store</h1>
-      {/*<ProductCarousel />*/}
-      {/*<ShopByCategory />*/}
-      {/*<Feature />*/}
       <Hero />
       <WhyAnowara />
-      {/*<ProductByFlag />*/}
       <Category />
       <Gallery
         showOnHome
@@ -44,8 +40,6 @@ const HomePage = () => {
         viewAllText="View All Gallery"
       />
       <Certificate />
-      <CustomerFeedback />
-      {/*<Brands topBrandsOnly={true} />*/}
     </>
   );
 };

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { BadgeCheck, Award, ZoomIn, ExternalLink, Clock } from 'lucide-react';
+import { BadgeCheck, Award, ZoomIn, Clock } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -68,11 +68,7 @@ const Certificate = () => {
   return (
     <section
       aria-labelledby="certificate-heading"
-      className="relative overflow-hidden py-12 sm:py-16"
-      style={{
-        background:
-          'radial-gradient(50% 60% at 50% 0%, #f7fbef 0%, transparent 70%), linear-gradient(180deg, #eef6e0 0%, #e3f0cf 100%)',
-      }}
+      className="relative overflow-hidden py-10 sm:py-14 bg-[var(--ds-rice)]"
     >
       <style>{`
         @keyframes certIn { from { opacity: 0; transform: translateY(20px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -82,19 +78,19 @@ const Certificate = () => {
 
       <div className="px-3 sm:px-4 xl:container xl:mx-auto">
         {/* Heading */}
-        <div className="mb-8 text-center sm:mb-12">
-          <div className="mb-3 flex items-center justify-center gap-3 text-[#8a6c1f]">
-            <span className="h-px w-10 bg-[#b8963e]/60" />
+        <div className="mb-8 sm:mb-12 text-center">
+          <div className="mb-3 flex items-center justify-center gap-3 text-[var(--secondaryColor)]">
+            <span className="h-px w-10 bg-[var(--secondaryColor)]/60" />
             <Award className="size-5" aria-hidden="true" />
-            <span className="h-px w-10 bg-[#b8963e]/60" />
+            <span className="h-px w-10 bg-[var(--secondaryColor)]/60" />
           </div>
           <h2
             id="certificate-heading"
-            className="text-2xl font-bold text-[#12301d] sm:text-4xl"
+            className="text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl"
           >
             Our Certifications
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#12301d]/70 sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-base text-[var(--ds-ink-soft)] sm:text-lg">
             Quality and safety approvals held by our mill, each valid till the
             date shown.
           </p>
@@ -106,11 +102,11 @@ const Certificate = () => {
               <li
                 key={i}
                 aria-hidden
-                className="animate-pulse rounded-3xl border border-white/70 bg-white/50 p-3"
+                className="animate-pulse rounded-xl border border-[var(--ds-chaff)] bg-[var(--ds-husk)] p-3"
               >
-                <div className="aspect-[4/3] w-full rounded-2xl bg-white/80" />
-                <div className="mx-auto mt-4 h-4 w-2/3 rounded-full bg-white/80" />
-                <div className="mx-auto mt-2 h-6 w-1/2 rounded-full bg-white/80" />
+                <div className="aspect-[4/3] w-full rounded-xl bg-[var(--ds-rice)]" />
+                <div className="mx-auto mt-4 h-4 w-2/3 rounded-full bg-[var(--ds-rice)]" />
+                <div className="mx-auto mt-2 h-6 w-1/2 rounded-full bg-[var(--ds-rice)]" />
               </li>
             ))}
           </ul>
@@ -125,44 +121,44 @@ const Certificate = () => {
                   className="cert-in group"
                   style={{ animationDelay: `${i * 80}ms` }}
                 >
-                  <div className="flex h-full flex-col rounded-md border border-white/80 bg-white/60 p-2.5 shadow-sm backdrop-blur transition duration-300 group-hover:-translate-y-1.5 group-hover:border-[#b8963e]/50 group-hover:bg-white group-hover:shadow-xl sm:p-3">
+                  <div className="flex h-full flex-col rounded-xl border border-[var(--ds-chaff)] bg-[var(--ds-rice)] p-2.5 shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:border-[var(--secondaryColor)]/50 group-hover:shadow-xl sm:p-3">
                     <button
                       type="button"
                       onClick={() => setSelected(certificate)}
                       aria-label={`View ${certificate.name}`}
-                      className="relative block w-full cursor-zoom-in overflow-hidden  bg-[#f6f1e1] ring-1 ring-[#b8963e]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12301d]"
+                      className="relative block w-full cursor-zoom-in overflow-hidden bg-[var(--ds-husk)] ring-1 ring-[var(--ds-chaff)]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
                     >
                       <ImageComponent
                         imageName={certificate.image}
                         altName={certificate.name}
-                        className="h-full w-full object-contain "
+                        className="h-full w-full object-contain"
                         skeletonHeight={180}
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute left-2 top-2 grid size-7 place-items-center rounded-full bg-[#b8963e] text-white shadow-md"
+                        className="absolute left-2 top-2 grid size-7 place-items-center rounded-full bg-[var(--secondaryColor)] text-white shadow-md"
                       >
                         <BadgeCheck className="size-4" />
                       </span>
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0 grid place-items-center bg-[#12301d]/0 opacity-0 transition duration-300 group-hover:bg-[#12301d]/30 group-hover:opacity-100"
+                        className="absolute inset-0 grid place-items-center bg-[var(--primaryColor)]/0 opacity-0 transition duration-300 group-hover:bg-[var(--primaryColor)]/30 group-hover:opacity-100"
                       >
-                        <span className="grid size-11 place-items-center rounded-full bg-white/90 text-[#12301d]">
+                        <span className="grid size-11 place-items-center rounded-full bg-[var(--ds-rice)] text-[var(--primaryColor)]">
                           <ZoomIn className="size-5" />
                         </span>
                       </span>
                     </button>
 
                     <div className="flex flex-1 flex-col items-center px-1.5 pb-2 pt-3 text-center">
-                      <p className="text-sm font-semibold leading-snug text-[#12301d] sm:text-base">
+                      <p className="text-sm font-semibold leading-snug text-[var(--primaryColor)] sm:text-base">
                         {certificate.name}
                       </p>
                       <p
                         className={`mt-2.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium sm:text-[13px] ${
                           soon
-                            ? 'bg-amber-100 text-amber-800'
-                            : 'bg-[#d7efc0] text-[#1f4d2b]'
+                            ? 'bg-[color-mix(in_srgb,var(--ds-jute)_20%,white)] text-[color-mix(in_srgb,var(--ds-jute)_70%,black)]'
+                            : 'bg-[color-mix(in_srgb,var(--secondaryColor)_15%,white)] text-[color-mix(in_srgb,var(--secondaryColor)_70%,black)]'
                         }`}
                       >
                         <Clock
@@ -185,17 +181,17 @@ const Certificate = () => {
         open={Boolean(selected)}
         onOpenChange={(open) => !open && setSelected(null)}
       >
-        <DialogContent className="overflow-hidden rounded-md border-[#b8963e]/30 bg-[#f7fbef] sm:max-w-3xl">
+        <DialogContent className="overflow-hidden rounded-2xl border-[var(--ds-chaff)]/30 bg-[var(--ds-rice)] sm:max-w-3xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-[#12301d]">
-              <span className="grid size-8 place-items-center rounded-full bg-[#b8963e] text-white">
+            <DialogTitle className="flex items-center gap-2 text-[var(--primaryColor)]">
+              <span className="grid size-8 place-items-center rounded-full bg-[var(--secondaryColor)] text-white">
                 <Award className="size-4" aria-hidden="true" />
               </span>
               {selected?.name}
             </DialogTitle>
-            <DialogDescription className="flex items-center gap-1.5 text-[#12301d]/70">
+            <DialogDescription className="flex items-center gap-1.5 text-[var(--ds-ink-soft)]">
               <BadgeCheck
-                className="size-4 text-[#8a6c1f]"
+                className="size-4 text-[var(--secondaryColor)]"
                 aria-hidden="true"
               />
               Valid till {formatValidTill(selected?.validTill)}
@@ -203,7 +199,7 @@ const Certificate = () => {
           </DialogHeader>
           {selected?.image && (
             <>
-              <div className="rounded-2xl bg-white p-2 ring-1 ring-[#b8963e]/20">
+              <div className="rounded-xl bg-white p-2 ring-1 ring-[var(--ds-chaff)]/50">
                 <img
                   src={`${imageBaseUrl}/${selected.image}`}
                   alt={selected.name}

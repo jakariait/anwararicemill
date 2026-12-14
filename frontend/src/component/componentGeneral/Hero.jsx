@@ -211,7 +211,7 @@ export default function Hero() {
                   to={v.slug ? `/product/${v.slug}` : '/shop'}
                   className="mt-3 inline-block text-sm font-semibold"
                 >
-                  {t.cta} →
+                  {t.cta}
                 </Link>
               </article>
             </>

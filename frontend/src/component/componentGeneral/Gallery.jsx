@@ -8,7 +8,11 @@ import {
   ChevronRight,
   Tag,
 } from 'lucide-react';
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import ImageComponent from './ImageComponent.jsx';
 
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -39,14 +43,14 @@ const T = {
 function FilterTabs({ value, onValueChange, tags, lang }) {
   return (
     <div className="flex justify-center overflow-x-auto pb-1">
-      <div className="h-auto w-max gap-1 rounded-full bg-[#e8eedb] p-1.5 flex items-center">
+      <div className="h-auto w-max gap-1 rounded-full bg-[var(--ds-husk)] p-1.5 flex items-center">
         <button
           type="button"
           onClick={() => onValueChange('all')}
           className={`rounded-full px-4 py-2 text-sm transition ${
             value === 'all'
-              ? 'bg-[#12301d] text-white shadow-md'
-              : 'text-[#12301d]/75 hover:bg-[#d9dfcc]'
+              ? 'bg-[var(--secondaryColor)] text-white shadow-sm'
+              : 'text-[var(--ds-ink-soft)] hover:bg-[var(--ds-husk)]'
           } sm:px-6 sm:text-base`}
         >
           {lang === 'bn' ? 'সব' : 'All'}
@@ -58,8 +62,8 @@ function FilterTabs({ value, onValueChange, tags, lang }) {
             onClick={() => onValueChange(tagName)}
             className={`rounded-full px-4 py-2 text-sm transition capitalize ${
               value === tagName
-                ? 'bg-[#12301d] text-white shadow-md'
-                : 'text-[#12301d]/75 hover:bg-[#d9dfcc]'
+                ? 'bg-[var(--secondaryColor)] text-white shadow-sm'
+                : 'text-[var(--ds-ink-soft)] hover:bg-[var(--ds-husk)]'
             } sm:px-6 sm:text-base`}
           >
             {tagName.charAt(0).toUpperCase() + tagName.slice(1)}
@@ -107,7 +111,7 @@ export default function Gallery({
         const uniqueTags = [...new Set(allTags)];
         setTags(uniqueTags);
       } catch (err) {
-        console.error('Failed to fetch gallery images:', err);
+        console.error('Failed to load gallery images:', err);
         setTags([]);
       } finally {
         setLoading(false);
@@ -143,25 +147,26 @@ export default function Gallery({
 
   const current = open !== null ? displayImages[open] : null;
 
+  const sectionClass = `bg-[var(--ds-husk)] text-[var(--primaryColor)] py-10 sm:py-14 ${className}`;
+
   if (loading) {
     return (
       <section
         id="gallery"
         aria-labelledby="gallery-heading"
-        className={`bg-[#f5f9ec] py-14 text-[#12301d] sm:py-20 ${className}`}
-        style={{ fontFamily: "'Hind Siliguri', system-ui, sans-serif" }}
+        className={sectionClass}
       >
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-7xl px-3 sm:px-4">
           <div className="text-center">
-            <p className="flex items-center justify-center gap-4 text-sm font-semibold text-[#8a6c1f]">
-              <span className="h-px w-12 bg-[#b8963e]" />
+            <p className="flex items-center justify-center gap-3 text-sm font-semibold text-[var(--secondaryColor)]">
+              <span className="h-px w-11 bg-[var(--secondaryColor)]/60" />
               {t.label}
             </p>
             <h2
               id="gallery-heading"
-              className="mt-4 text-4xl font-bold sm:text-6xl"
+              className="mt-3 text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl"
             >
-              {t.h1a} <span className="italic text-[#6b5a1e]">{t.h1b}</span>
+              {t.h1a} <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
             </h2>
           </div>
           <div
@@ -171,7 +176,7 @@ export default function Gallery({
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className="break-inside-avoid mb-4 aspect-square rounded-[1.5rem] bg-gradient-to-br from-[#f1ecd8] to-[#e6ecd2] animate-pulse"
+                className="break-inside-avoid mb-4 aspect-square rounded-xl bg-[var(--ds-chaff)] animate-pulse"
               />
             ))}
           </div>
@@ -185,26 +190,27 @@ export default function Gallery({
       <section
         id="gallery"
         aria-labelledby="gallery-heading"
-        className={`bg-[#f5f9ec] py-14 text-[#12301d] sm:py-20 ${className}`}
-        style={{ fontFamily: "'Hind Siliguri', system-ui, sans-serif" }}
+        className={sectionClass}
       >
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="mx-auto max-w-7xl px-3 sm:px-4">
           <div className="text-center">
-            <p className="flex items-center justify-center gap-4 text-sm font-semibold text-[#8a6c1f]">
-              <span className="h-px w-12 bg-[#b8963e]" />
+            <p className="flex items-center justify-center gap-3 text-sm font-semibold text-[var(--secondaryColor)]">
+              <span className="h-px w-11 bg-[var(--secondaryColor)]/60" />
               {t.label}
             </p>
             <h2
               id="gallery-heading"
-              className="mt-4 text-4xl font-bold sm:text-6xl"
+              className="mt-3 text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl"
             >
-              {t.h1a} <span className="italic text-[#6b5a1e]">{t.h1b}</span>
+              {t.h1a} <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base text-[#12301d]/70 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-xl text-base text-[var(--ds-ink-soft)] sm:text-lg">
               {t.sub}
             </p>
           </div>
-          <p className="mt-12 text-center text-[#12301d]/60">{t.empty}</p>
+          <p className="mt-12 text-center text-[var(--ds-ink-soft)]">
+            {t.empty}
+          </p>
         </div>
       </section>
     );
@@ -214,8 +220,7 @@ export default function Gallery({
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className={`bg-[#f5f9ec] py-14 text-[#12301d] sm:py-20 ${className}`}
-      style={{ fontFamily: "'Hind Siliguri', system-ui, sans-serif" }}
+      className={sectionClass}
     >
       <style>{`
         @keyframes galIn { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -231,18 +236,18 @@ export default function Gallery({
         .masonry-item { break-inside: avoid; margin-bottom: 1rem; }
       `}</style>
 
-      <div className="mx-auto max-w-7xl px-4">
+      <div className="mx-auto max-w-7xl px-3 sm:px-4">
         {showTitle && (
-          <div className="mb-8">
+          <div className="mb-8 sm:mb-12 text-center">
             <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center justify-center gap-4 text-sm font-semibold text-[#8a6c1f]">
-                <span className="h-px w-12 bg-[#b8963e]" />
+              <div className="flex items-center justify-center gap-3 text-sm font-semibold text-[var(--secondaryColor)]">
+                <span className="h-px w-11 bg-[var(--secondaryColor)]/60" />
                 {t.label}
               </div>
               {viewAllUrl && (
                 <Link
                   to={viewAllUrl}
-                  className="px-4 py-2 text-sm font-semibold text-white bg-[#12301d] rounded-full hover:bg-[#12301d]/90 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--secondaryColor)] bg-[var(--secondaryColor)]/10 px-5 py-2 text-sm font-semibold text-[var(--secondaryColor)] transition hover:bg-[var(--secondaryColor)] hover:text-white"
                 >
                   {viewAllText ||
                     (lang === 'bn' ? 'সব দেখুন' : 'View All Gallery')}
@@ -251,11 +256,11 @@ export default function Gallery({
             </div>
             <h2
               id="gallery-heading"
-              className="text-center text-4xl font-bold sm:text-6xl"
+              className="text-center text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl"
             >
-              {t.h1a} <span className="italic text-[#6b5a1e]">{t.h1b}</span>
+              {t.h1a} <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-base text-[#12301d]/70 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-xl text-center text-base text-[var(--ds-ink-soft)] sm:text-lg">
               {t.sub}
             </p>
           </div>
@@ -289,11 +294,11 @@ export default function Gallery({
                 type="button"
                 onClick={() => setOpen(i)}
                 aria-label={name(item)}
-                className="group relative block w-full overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#f1ecd8] to-[#e6ecd2] shadow-sm transition duration-300 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#12301d] sm:rounded-[2rem]"
+                className="group relative block w-full overflow-hidden rounded-xl bg-white border border-[var(--ds-chaff)] shadow-sm transition duration-300 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)] sm:rounded-2xl"
               >
                 <ImageIcon
                   aria-hidden
-                  className="absolute left-1/2 top-1/2 size-8 -translate-x-1/2 -translate-y-1/2 text-[#12301d]/20 z-0"
+                  className="absolute left-1/2 top-1/2 size-8 -translate-x-1/2 -translate-y-1/2 text-[var(--ds-ink-soft)]/20 z-0"
                 />
                 {item.image ? (
                   <ImageComponent
@@ -303,13 +308,13 @@ export default function Gallery({
                   />
                 ) : (
                   <div className="aspect-square flex items-center justify-center">
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-[var(--ds-ink-soft)]">
                       No Image
                     </span>
                   </div>
                 )}
                 {showTags && (item.tags || []).length > 0 && (
-                  <div className="absolute bottom-0 left-0 right-0 flex flex-wrap gap-1 p-2 bg-gradient-to-t from-[#12301d]/90 via-[#12301d]/70 to-transparent">
+                  <div className="absolute bottom-0 left-0 right-0 flex flex-wrap gap-1 p-2 bg-gradient-to-t from-[color-mix(in_srgb,var(--primaryColor)_90%,white)] via-[color-mix(in_srgb,var(--primaryColor)_70%,white)] to-transparent">
                     {item.tags.slice(0, 5).map((tagName) => (
                       <span
                         key={tagName}
@@ -326,7 +331,7 @@ export default function Gallery({
                     )}
                   </div>
                 )}
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-[#12301d]/75 to-transparent p-4 pt-12 text-left text-sm font-semibold text-white opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:text-base">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-[color-mix(in_srgb,var(--primaryColor)_80%,white)] to-transparent p-4 pt-12 text-left text-sm font-semibold text-[var(--primaryColor)] opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:text-base">
                   {name(item)}
                   <ZoomIn className="size-5 shrink-0" aria-hidden />
                 </span>
@@ -337,7 +342,7 @@ export default function Gallery({
       </div>
 
       <Dialog open={current !== null} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-w-5xl overflow-hidden rounded-3xl border-0 bg-[#0f2417] p-0 text-white">
+        <DialogContent className="max-w-5xl overflow-hidden rounded-2xl border-0 bg-[var(--primaryColor)] p-0 text-white">
           <DialogTitle className="sr-only">
             {current ? name(current) : ''}
           </DialogTitle>
@@ -346,11 +351,11 @@ export default function Gallery({
               {current.image ? (
                 <ImageComponent
                   imageName={current.image}
-                  className="gal-in max-h-[78vh] w-full bg-[#f1ecd8] object-contain"
+                  className="gal-in max-h-[78vh] w-full bg-[var(--ds-husk)] object-contain"
                 />
               ) : (
-                <div className="max-h-[78vh] w-full flex items-center justify-center bg-[#f1ecd8]">
-                  <span className="text-muted-foreground">No Image</span>
+                <div className="max-h-[78vh] w-full flex items-center justify-center bg-[var(--ds-husk)]">
+                  <span className="text-[var(--ds-ink-soft)]">No Image</span>
                 </div>
               )}
               {displayImages.length > 1 && (
@@ -359,7 +364,7 @@ export default function Gallery({
                     type="button"
                     onClick={() => step(-1)}
                     aria-label={t.prev}
-                    className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#12301d] shadow-lg hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b8963e]"
+                    className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[var(--primaryColor)] shadow-lg hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--secondaryColor)]"
                   >
                     <ChevronLeft className="size-5" />
                   </button>
@@ -367,16 +372,18 @@ export default function Gallery({
                     type="button"
                     onClick={() => step(1)}
                     aria-label={t.next}
-                    className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#12301d] shadow-lg hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#b8963e]"
+                    className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[var(--primaryColor)] shadow-lg hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--secondaryColor)]"
                   >
                     <ChevronRight className="size-5" />
                   </button>
                 </>
               )}
-              <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#0f2417] to-transparent">
+              <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[var(--primaryColor)] to-transparent">
                 <div className="max-w-5xl mx-auto">
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-lg font-semibold">{name(current)}</h3>
+                    <h3 className="text-lg font-semibold text-white">
+                      {name(current)}
+                    </h3>
                     <span className="text-white/60 text-sm">
                       {open + 1} / {displayImages.length}
                     </span>
