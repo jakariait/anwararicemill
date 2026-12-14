@@ -32,6 +32,7 @@ const Headers = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCartMenuOpen, setIsCartMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const accountRef = useRef(null);
   const accountButtonRef = useRef(null);
@@ -61,6 +62,8 @@ const Headers = () => {
   const phoneHref = phoneNumber
     ? `tel:${String(phoneNumber).replace(/[^+\d]/g, '')}`
     : null;
+
+  const isHomePage = location.pathname === '/';
 
   const closeMenu = useCallback((returnFocus = true) => {
     setIsMenuOpen(false);
@@ -175,6 +178,15 @@ const Headers = () => {
     };
   }, [isMenuOpen, isCartMenuOpen]);
 
+  // Header blends into the hero gradient at the top of the home page and
+  // solidifies once the user scrolls away from it
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   // Close the account dropdown on an outside click
   useEffect(() => {
     if (!isDropdownOpen) return undefined;
@@ -215,7 +227,11 @@ const Headers = () => {
 
   if (GeneralInfoListLoading) {
     return (
-      <div className="bg-white" aria-busy="true" aria-label="Loading header">
+      <div
+        className={isHomePage ? 'brandGradientBg -mb-[76px]' : 'bg-white'}
+        aria-busy="true"
+        aria-label="Loading header"
+      >
         <div className="ds-container flex items-center gap-3 px-3 py-2 sm:px-4">
           <Skeleton width={140} height={36} />
           <Skeleton height={36} className="mx-4 hidden flex-1 lg:block" />
@@ -235,10 +251,21 @@ const Headers = () => {
       ? `Cart, ${totalQuantity} ${totalQuantity === 1 ? 'item' : 'items'}, total Tk. ${totalAmount.toLocaleString()}`
       : 'Cart, empty';
 
+  const blended = isHomePage && !isScrolled && !isSearchOpen;
+
   return (
     <>
-      {/* Sticky compact masthead: logo, menu and actions in one row */}
-      <div className="sticky top-0 z-40 bg-white shadow-sm">
+      {/* Sticky compact masthead: logo, menu and actions in one row.
+          On the home page it overlaps the hero (-mb-[76px], the header height
+          at the current logo size) and stays transparent so the hero gradient
+          shows through until the user scrolls. */}
+      <div
+        className={`sticky top-0 z-40 transition-colors duration-300 ${
+          isHomePage ? '-mb-[76px]' : ''
+        } ${
+          blended ? 'bg-transparent' : 'bg-white/95 shadow-sm backdrop-blur'
+        }`}
+      >
         <div className="ds-container px-3 sm:px-4">
           <div className="flex items-center gap-1 py-2 sm:gap-2">
             <Link
@@ -247,7 +274,7 @@ const Headers = () => {
               aria-label={`${companyName} home`}
             >
               {renderLogo(
-                'h-9 w-auto max-w-[130px] object-contain sm:max-w-[160px] lg:max-w-[150px] xl:max-w-[185px]',
+                'h-15 w-auto max-w-[130px] object-contain mix-blend-multiply sm:max-w-[160px] lg:max-w-[150px] xl:max-w-[185px]',
               )}
             </Link>
 

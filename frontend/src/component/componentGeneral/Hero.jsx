@@ -111,7 +111,7 @@ export default function Hero() {
       `}</style>
 
       {/* Main */}
-      <div className="ds-container relative grid gap-10 pt-8 lg:grid-cols-2 lg:items-center lg:pt-16">
+      <div className="ds-container relative grid gap-10 pt-24 lg:grid-cols-2 lg:items-center lg:pt-28">
         <div className="relative z-10">
           <h1 className="text-5xl font-bold italic leading-[1.15] sm:text-7xl">
             {t.h1a}
