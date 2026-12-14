@@ -2,6 +2,7 @@ import useProductStore from '../../store/useProductStore.js';
 import ProductList from './ProductList.jsx';
 import SectionHeading from './SectionHeading.jsx';
 import Skeleton from 'react-loading-skeleton';
+import { Link } from 'react-router-dom';
 
 const HomePageProducts = () => {
   const homeProducts = useProductStore((state) => state.homeProducts);
@@ -50,7 +51,13 @@ const HomePageProducts = () => {
           variant="bold"
           title="All Products"
           sub="Fresh, quality rice from our mill, in sizes from 1 kg to 50 kg."
+          action={
+            <Link to="/shop" className="ds-btn ds-btn-outline">
+              Shop now
+            </Link>
+          }
         />
+
         <ProductList products={products} />
       </div>
     </section>

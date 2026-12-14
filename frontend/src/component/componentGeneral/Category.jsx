@@ -21,7 +21,7 @@ const Category = () => {
       <div className="ds-container">
         <SectionHeading
           id="category-heading"
-          title="Product Categories"
+          title="Rice Categories"
           sub="Quality rice for every kitchen"
           action={
             <Link to="/shop" className="ds-btn ds-btn-outline">
