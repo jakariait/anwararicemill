@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 
 const HomePageProducts = () => {
   const homeProducts = useProductStore((state) => state.homeProducts);
-  const loading = useProductStore((state) => state.loading);
+  const loading = useProductStore((state) => state.homeProductsLoading);
 
   const products = Array.isArray(homeProducts)
     ? homeProducts

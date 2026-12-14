@@ -5,7 +5,7 @@ import useAuthAdminStore from './AuthAdminStore.js';
 
 const apiUrl = import.meta.env.VITE_API_URL; // API base URL
 
-const useProductStore = create((set) => ({
+const useProductStore = create((set, get) => ({
   products: [],
   totalProducts: 0,
   totalProductsAdmin: 0,
@@ -16,6 +16,7 @@ const useProductStore = create((set) => ({
   currentPage: 1,
   product: null,
   homeProducts: [],
+  homeProductsLoading: false,
   loading: false,
   error: null,
 
@@ -189,7 +190,8 @@ const useProductStore = create((set) => ({
   },
 
   fetchHomeProducts: async () => {
-    set({ loading: true, error: null });
+    if (get().homeProductsLoading || get().homeProducts.length > 0) return;
+    set({ homeProductsLoading: true, error: null });
 
     try {
       const response = await axios.get(`${apiUrl}/homepageproducts`);
@@ -204,12 +206,12 @@ const useProductStore = create((set) => ({
         seen.add(key);
         return true;
       });
-      set({ homeProducts: deduped, loading: false });
+      set({ homeProducts: deduped, homeProductsLoading: false });
     } catch (error) {
       set({
         error:
           error.response?.data?.message || 'Failed to fetch homepage products',
-        loading: false,
+        homeProductsLoading: false,
       });
     }
   },

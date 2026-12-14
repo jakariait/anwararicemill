@@ -262,11 +262,9 @@ const Headers = () => {
       <div
         className={`sticky top-0 z-40 transition-colors duration-300 ${
           isHomePage ? '-mb-[76px]' : ''
-        } ${
-          blended ? 'bg-transparent' : 'bg-white/95 shadow-sm backdrop-blur'
-        }`}
+        } ${blended ? 'bg-transparent' : 'brandGradientBg '}`}
       >
-        <div className="ds-container px-3 sm:px-4">
+        <div className="ds-container  px-3 sm:px-4">
           <div className="flex items-center gap-1 py-2 sm:gap-2">
             <Link
               to="/"

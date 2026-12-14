@@ -7,7 +7,7 @@ import FreeDeliveryBar from '@/component/componentGeneral/FreeDeliveryBar.jsx';
 
 const Layout = ({ children }) => {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex  flex-col min-h-screen">
       <MarqueeModern />
       <FreeDeliveryBar />
       <Headers />

@@ -194,16 +194,16 @@ export default function Hero() {
                     {desc}
                   </p>
                 )}
-                {price && (
-                  <p className="mt-2 text-lg font-bold text-[var(--ds-green-ink)]">
-                    ৳{fmtPrice(price.price)}
-                    {price.original != null && (
-                      <s className="ml-2 text-sm font-normal text-[var(--ds-ink-soft)]">
-                        ৳{fmtPrice(price.original)}
-                      </s>
-                    )}
-                  </p>
-                )}
+                {/*{price && (*/}
+                {/*  <p className="mt-2 text-lg font-bold text-[var(--ds-green-ink)]">*/}
+                {/*    ৳{fmtPrice(price.price)}*/}
+                {/*    {price.original != null && (*/}
+                {/*      <s className="ml-2 text-sm font-normal text-[var(--ds-ink-soft)]">*/}
+                {/*        ৳{fmtPrice(price.original)}*/}
+                {/*      </s>*/}
+                {/*    )}*/}
+                {/*  </p>*/}
+                {/*)}*/}
                 <Link
                   to={v.slug ? `/product/${v.slug}` : '/shop'}
                   className="mt-3 inline-block text-sm font-semibold text-[var(--primaryColor)] underline decoration-[var(--ds-chaff)] underline-offset-4 hover:text-[var(--ds-green-ink)] hover:decoration-[var(--ds-green-ink)]"

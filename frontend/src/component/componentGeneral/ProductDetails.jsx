@@ -234,7 +234,7 @@ const ProductDetails = () => {
   }
 
   return (
-    <div className="xl:container xl:mx-auto p-3">
+    <div className="xl:container  xl:mx-auto p-3">
       {error && (
         <div className="text-red-500 flex items-center justify-center pt-40">
           Error: {error}
