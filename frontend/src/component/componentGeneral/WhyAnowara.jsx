@@ -167,7 +167,7 @@ const WhyAnowara = () => {
             {reasons.map((reason, i) => (
               <li
                 key={reason.title}
-                className="why-in group rounded-3xl border border-white/70 bg-white/70 p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[var(--secondaryColor)]/40 hover:bg-white hover:shadow-[0_18px_30px_-20px_rgba(0,0,0,.35)]"
+                className="why-in group rounded-2xl border border-white/70 bg-white/70 p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[var(--secondaryColor)]/40 hover:bg-white hover:shadow-[0_18px_30px_-20px_rgba(0,0,0,.35)]"
                 style={{ animationDelay: `${180 + i * 80}ms` }}
               >
                 <span
