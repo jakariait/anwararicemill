@@ -10,7 +10,23 @@ import {
 import { ChevronDown as ExpandMoreIcon } from 'lucide-react';
 import NewsletterForm from './NewsletterForm.jsx';
 import SocialMedia from './SocialMedia.jsx';
+import ImageComponent from './ImageComponent.jsx';
 import Skeleton from 'react-loading-skeleton';
+
+const quickLinks = [
+  { to: '/about', label: 'About' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/brands', label: 'Brands' },
+  { to: '/contact-us', label: 'Contact' },
+  { to: '/termofservice', label: 'Terms of Services' },
+  { to: '/privacypolicy', label: 'Privacy Policy' },
+  { to: '/refundpolicy', label: 'Refund Policy' },
+  { to: '/shippinpolicy', label: 'Shipping Policy' },
+  { to: '/faqs', label: 'FAQ' },
+];
+
+const accordionClass =
+  'border-b border-white/10 bg-transparent px-0 shadow-none text-white';
 
 const Footer = () => {
   const { GeneralInfoList, GeneralInfoListLoading, GeneralInfoListError } =
@@ -18,201 +34,183 @@ const Footer = () => {
 
   if (GeneralInfoListError) {
     return (
-      <div className="primaryTextColor  container md:mx-auto text-center p-3">
-        <h1 className={'p-20'}>
-          Something went wrong! Please try again later.
-        </h1>
-      </div>
-    ); // Display error message
+      <footer className="bg-[var(--primaryColor)] text-white">
+        <div className="ds-container py-16 text-center">
+          <p className="text-sm text-white/70">
+            Something went wrong! Please try again later.
+          </p>
+        </div>
+      </footer>
+    );
   }
+
+  if (GeneralInfoListLoading) {
+    return (
+      <footer className="bg-[var(--primaryColor)] text-white">
+        <div className="ds-container grid gap-10 py-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Skeleton height={40} width={160} />
+            <div className="mt-4 space-y-2">
+              <Skeleton height={12} width="90%" />
+              <Skeleton height={12} width="75%" />
+            </div>
+          </div>
+          <div className="lg:col-span-3">
+            <Skeleton height={16} width={100} />
+            <div className="mt-4 space-y-2">
+              <Skeleton height={12} width={80} />
+              <Skeleton height={12} width={70} />
+              <Skeleton height={12} width={90} />
+            </div>
+          </div>
+          <div className="lg:col-span-4">
+            <Skeleton height={16} width={110} />
+            <Skeleton height={40} className="mt-4" />
+            <Skeleton height={40} className="mt-3" />
+          </div>
+        </div>
+        <div className="border-t border-white/10 py-5">
+          <div className="ds-container">
+            <Skeleton height={14} width={280} />
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
   return (
-    <div>
-      {GeneralInfoListLoading ? (
-        <>
-          <div
-            className={
-              'grid grid-cols-2 md:grid-cols-4 gap-3 xl:container xl:mx-auto p-3'
-            }
+    <footer className="bg-[var(--primaryColor)] text-white">
+      {/*Mobile Footer*/}
+      <div className="ds-container py-4 lg:hidden">
+        <Accordion className={accordionClass}>
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon className="text-white" />}
+            className="text-sm font-semibold"
           >
-            <Skeleton height={200} width={'100%'} />
-            <Skeleton height={200} width={'100%'} />
-            <Skeleton height={200} width={'100%'} />
-            <Skeleton height={200} width={'100%'} />
-          </div>
-          <Skeleton height={40} width={'100%'} />
-        </>
-      ) : (
-        <>
-          <div className={'secondaryBgColor accentTextColor  '}>
-            {' '}
-            {/*Mobile Footer*/}
-            <div className={' lg:hidden px-0 py-3'}>
-              {/* About Us */}
-              <Accordion className="bg-transparent border-0 shadow-none rounded-none text-white">
-                <AccordionSummary
-                  expandIcon={<ExpandMoreIcon className="text-white" />}
-                >
-                  About Us
-                </AccordionSummary>
-                <AccordionDetails>
-                  <p>{GeneralInfoList?.ShortDescription}</p>
-                  <h2 className="mb-3 mt-3">Follow Us</h2>
-                  <SocialMedia />
-                </AccordionDetails>
-              </Accordion>
+            About Us
+          </AccordionSummary>
+          <AccordionDetails className="text-sm leading-relaxed text-white/70">
+            <p>{GeneralInfoList?.ShortDescription}</p>
+            <h2 className="mb-3 mt-4 text-sm font-semibold">Follow Us</h2>
+            <SocialMedia />
+          </AccordionDetails>
+        </Accordion>
 
-              {/* Quick Links */}
-              <Accordion className="bg-transparent border-0 shadow-none rounded-none text-white">
-                <AccordionSummary
-                  expandIcon={<ExpandMoreIcon className="text-white" />}
-                >
-                  Quick Links
-                </AccordionSummary>
-                <AccordionDetails>
-                  <ul>
-                    <li className="hover:text-gray-300">
-                      <Link to="/about">About</Link>
-                    </li>
-                    <li className="hover:text-gray-300">
-                      <Link to="/blog">Blog</Link>
-                    </li>
-                    <li className="hover:text-gray-300">
-                      <Link to="/brands">Brands</Link>
-                    </li>
-                    <li className="hover:text-gray-300">
-                      <Link to="/contact-us">Contact</Link>
-                    </li>
-                    <li className="hover:text-gray-300">
-                      <Link to="/termofservice">Terms of Services</Link>
-                    </li>
-                    <li className="hover:text-gray-300">
-                      <Link to="/privacypolicy">Privacy Policy</Link>
-                    </li>
-                    <li className="hover:text-gray-300">
-                      <Link to="/refundpolicy">Refund Policy</Link>
-                    </li>
-                    <li className="hover:text-gray-300">
-                      <Link to="/shippinpolicy">Shipping Policy</Link>
-                    </li>
-                    <li className="hover:text-gray-300">
-                      <Link to="/faqs">FAQ</Link>
-                    </li>
-                  </ul>
-                </AccordionDetails>
-              </Accordion>
+        <Accordion className={accordionClass}>
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon className="text-white" />}
+            className="text-sm font-semibold"
+          >
+            Quick Links
+          </AccordionSummary>
+          <AccordionDetails className="text-sm text-white/70">
+            <ul className="space-y-2">
+              {quickLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </AccordionDetails>
+        </Accordion>
 
-              {/* Newsletter */}
-              <Accordion className="bg-transparent border-0 shadow-none rounded-none text-white">
-                <AccordionSummary
-                  expandIcon={<ExpandMoreIcon className="text-white" />}
+        <Accordion className={accordionClass}>
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon className="text-white" />}
+            className="text-sm font-semibold"
+          >
+            Newsletter
+          </AccordionSummary>
+          <AccordionDetails className="text-sm text-white/70">
+            <p className="mb-1">
+              Take advantage of our special offer. Do not worry, we would not
+              spam you.
+            </p>
+            <NewsletterForm />
+          </AccordionDetails>
+        </Accordion>
+
+        <Link
+          to="/track-order"
+          className="mt-4 inline-flex text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+        >
+          Track Your Order
+        </Link>
+      </div>
+
+      {/*Desktop Footer*/}
+      <div className="ds-container hidden py-12 lg:grid lg:grid-cols-12 lg:gap-10 lg:py-16">
+        <div className="lg:col-span-5">
+          <Link to="/" aria-label="Home" className="inline-block">
+            {GeneralInfoList?.PrimaryLogo ? (
+              <ImageComponent
+                imageName={GeneralInfoList.PrimaryLogo}
+                altName={GeneralInfoList?.CompanyName}
+                className="h-11 w-auto max-w-[200px] object-contain"
+                skeletonHeight={44}
+              />
+            ) : (
+              <span className="text-lg font-bold tracking-tight">
+                {GeneralInfoList?.CompanyName}
+              </span>
+            )}
+          </Link>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
+            {GeneralInfoList?.ShortDescription}
+          </p>
+          <h2 className="mb-3 mt-6 text-sm font-semibold">Follow Us</h2>
+          <SocialMedia />
+        </div>
+
+        <nav aria-label="Quick links" className="lg:col-span-3">
+          <h2 className="mb-4 text-sm font-semibold">Quick Links</h2>
+          <ul className="space-y-2.5 text-sm text-white/70">
+            {quickLinks.map((link) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className="transition-colors hover:text-white"
                 >
-                  Newsletter
-                </AccordionSummary>
-                <AccordionDetails>
-                  <h2 className="text-sm font-medium">
-                    Take advantage of our special offer. Do not worry, we would
-                    not spam you.
-                  </h2>
-                  <NewsletterForm />
-                </AccordionDetails>
-              </Accordion>
-              {/* Track Order */}
-              <Link
-                to="/track-order"
-                className="flex items-center gap-2 ml-4 pt-2 pb-2 "
-              >
-                <p>Track Your Order</p>{' '}
-              </Link>
-            </div>
-            {/*Desktop Footer*/}
-            <div
-              className={
-                'xl:container xl:mx-auto lg:grid grid-cols-1 lg:grid-cols-12 gap-10 justify-between py-10 px-6  hidden'
-              }
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="lg:col-span-4">
+          <h2 className="mb-4 text-sm font-semibold">Newsletters</h2>
+          <p className="text-sm leading-relaxed text-white/70">
+            Take advantage of our special offer. Do not worry, we would not spam
+            you
+          </p>
+          <NewsletterForm />
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="ds-container flex flex-col items-center justify-center gap-2 py-5 text-center text-xs text-white/70 sm:flex-row sm:justify-between sm:text-left sm:text-sm">
+          <p>
+            © {new Date().getFullYear()} {GeneralInfoList?.CompanyName}. All
+            Rights Reserved.
+          </p>
+          <p>
+            Design and Developed by{' '}
+            <a
+              href="https://www.digiwebdigital.com/"
+              className="font-medium text-[color-mix(in_srgb,var(--secondaryColor)_55%,white)] underline-offset-4 transition-colors hover:text-white hover:underline"
             >
-              <div className={'col-span-6 relative'}>
-                <h2 className={'mb-3'}>
-                  About Us
-                  <span className="absolute left-0 top-6 w-15 border-b-2 border-gray-300 mt-1"></span>
-                </h2>
-                <p>{GeneralInfoList?.ShortDescription}</p>
-                <h2 className={'mb-3 mt-3'}>Follow Us</h2>
-                <SocialMedia />
-              </div>
-
-              <div className={'col-span-3 relative'}>
-                <h2 className={'mb-3'}>
-                  Quick Links
-                  <span className="absolute left-0 top-6 w-15 border-b-2 border-gray-300 mt-1"></span>
-                </h2>
-                <ul className="text-white">
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/about">About</Link>
-                  </li>
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/blog">Blog</Link>
-                  </li>
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/brands">Brands</Link>
-                  </li>
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/contact-us">Contact</Link>
-                  </li>
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/termofservice">Terms of Services</Link>
-                  </li>
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/privacypolicy">Privacy Policy</Link>
-                  </li>
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/refundpolicy">Refund Policy</Link>
-                  </li>
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/shippinpolicy">Shipping Policy</Link>
-                  </li>
-                  <li className={'hover:text-gray-300'}>
-                    <Link to="/faqs">FAQ</Link>
-                  </li>
-                </ul>
-              </div>
-              {/*Newsletters*/}
-              <div className={'col-span-3 relative '}>
-                <h2 className={'mb-3'}>
-                  Newsletters
-                  <span className="absolute left-0 top-6 w-15 border-b-2 border-gray-200 mt-1"></span>
-                </h2>
-
-                <p>
-                  Take advantage of our special offer. Do not worry, we would
-                  not spam you
-                </p>
-                {/*Newsletters Form*/}
-                <NewsletterForm />
-              </div>
-            </div>
-            <div
-              className={
-                'text-center pb-5 pt-5 flex flex-col md:flex-row items-center justify-center gap-3'
-              }
-            >
-              <p>
-                © {new Date().getFullYear()} {GeneralInfoList?.CompanyName}. All
-                Rights Reserved.
-              </p>
-              <p>
-                Design and Developed by{' '}
-                <a
-                  href="https://www.digiwebdigital.com/"
-                  className={'text-green-500 hover:underline'}
-                >
-                  DigiWeb
-                </a>
-              </p>
-            </div>
-          </div>
-        </>
-      )}
-    </div>
+              DigiWeb
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 };
 

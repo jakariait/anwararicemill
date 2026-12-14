@@ -9,6 +9,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import ImageComponent from './ImageComponent.jsx';
+import SectionHeading from './SectionHeading.jsx';
 
 const formatValidTill = (validTill) =>
   validTill
@@ -76,25 +77,12 @@ const Certificate = () => {
         @media (prefers-reduced-motion: reduce) { .cert-in { animation: none; } }
       `}</style>
 
-      <div className="px-3 sm:px-4 xl:container xl:mx-auto">
-        {/* Heading */}
-        <div className="mb-8 sm:mb-12 text-center">
-          <div className="mb-3 flex items-center justify-center gap-3 text-[var(--secondaryColor)]">
-            <span className="h-px w-10 bg-[var(--secondaryColor)]/60" />
-            <Award className="size-5" aria-hidden="true" />
-            <span className="h-px w-10 bg-[var(--secondaryColor)]/60" />
-          </div>
-          <h2
-            id="certificate-heading"
-            className="text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl"
-          >
-            Our Certifications
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-[var(--ds-ink-soft)] sm:text-lg">
-            Quality and safety approvals held by our mill, each valid till the
-            date shown.
-          </p>
-        </div>
+      <div className="ds-container">
+        <SectionHeading
+          id="certificate-heading"
+          title="Our Certifications"
+          sub="Quality and safety approvals held by our mill, each valid till the date shown."
+        />
 
         {loading ? (
           <ul className="grid list-none grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -121,7 +109,7 @@ const Certificate = () => {
                   className="cert-in group"
                   style={{ animationDelay: `${i * 80}ms` }}
                 >
-                  <div className="flex h-full flex-col rounded-xl border border-[var(--ds-chaff)] bg-[var(--ds-rice)] p-2.5 shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:border-[var(--secondaryColor)]/50 group-hover:shadow-xl sm:p-3">
+                  <div className="ds-card ds-card-hover flex h-full flex-col p-2.5 sm:p-3">
                     <button
                       type="button"
                       onClick={() => setSelected(certificate)}

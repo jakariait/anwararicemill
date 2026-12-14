@@ -1,132 +1,71 @@
-// import React from "react";
-// import FeatureStore from "../../store/FeatureStore";
-// import ImageComponent from "./ImageComponent.jsx";
-// import Skeleton from "react-loading-skeleton";
-//
-// const Feature = () => {
-//   const { FeatureStoreList, FeatureStoreListLoading, FeatureStoreListError } =
-//     FeatureStore();
-//
-//   if (FeatureStoreListError) {
-//     return (
-//       <div className="primaryTextColor  container md:mx-auto text-center p-3">
-//         <h1 className={"p-10"}>{FeatureStoreListError}</h1>
-//       </div>
-//     ); // Display error message
-//   }
-//   return (
-//     <div className="xl:container xl:mx-auto pb-6 px-3">
-//       <h2 className="sr-only">Our Features</h2>
-//       {FeatureStoreListLoading ? (
-//         <>
-//           <div className={"grid grid-cols-2 md:grid-cols-4 gap-6 mb-6"}>
-//             <Skeleton
-//               height={100}
-//               width={"100%"}
-//               style={{ minHeight: "100px" }}
-//               className="rounded-xl"
-//             />
-//             <Skeleton
-//               height={100}
-//               width={"100%"}
-//               style={{ minHeight: "100px" }}
-//               className="rounded-xl"
-//             />
-//             <Skeleton
-//               height={100}
-//               width={"100%"}
-//               style={{ minHeight: "100px" }}
-//               className="rounded-xl"
-//             />
-//             <Skeleton
-//               height={100}
-//               width={"100%"}
-//               style={{ minHeight: "100px" }}
-//               className="rounded-xl"
-//             />
-//           </div>
-//         </>
-//       ) : (
-//         <>
-//           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-//             {FeatureStoreList.map((feature) => (
-//               <div
-//                 key={feature._id}
-//                 className="bg-white border border-gray-300 rounded-xl shadow-md py-3 flex flex-col items-center text-center hover:-translate-y-1 transition-all duration-300 min-h-[100px]"
-//               >
-//                 {/* Centering the Image */}
-//                 <div className="flex justify-center items-center w-16 h-16">
-//                   <ImageComponent
-//                     imageName={feature.imgSrc}
-//                     className="w-16 h-16 object-contain"
-//                     altName={feature.title}
-//                     skeletonHeight={64}
-//                   />
-//                 </div>
-//                 {/* Title */}
-//                 <h2 className="mt-6 text-gray-700 text-sm ">{feature.title}</h2>
-//               </div>
-//             ))}
-//           </div>
-//         </>
-//       )}
-//     </div>
-//   );
-// };
-//
-// export default Feature;
-
-import React from 'react';
 import FeatureStore from '../../store/FeatureStore';
 import ImageComponent from './ImageComponent.jsx';
 import Skeleton from 'react-loading-skeleton';
 
+/**
+ * Thin trust strip directly under the hero: admin-managed feature icons with
+ * short titles, laid out as one calm row.
+ */
 const Feature = () => {
   const { FeatureStoreList, FeatureStoreListLoading, FeatureStoreListError } =
     FeatureStore();
 
   if (FeatureStoreListError) {
     return (
-      <div className="primaryTextColor  container md:mx-auto text-center p-3">
-        <h1 className={'p-10'}>{FeatureStoreListError}</h1>
-      </div>
-    ); // Display error message
+      <section aria-label="Our features" className="bg-[var(--ds-husk)] py-5">
+        <div className="ds-container">
+          <p className="text-center text-sm text-[var(--ds-ink-soft)]">
+            {FeatureStoreListError}
+          </p>
+        </div>
+      </section>
+    );
   }
-  return (
-    <div className="xl:container xl:mx-auto  px-3 ">
-      {FeatureStoreListLoading ? (
-        <>
-          <div className={'grid grid-cols-2 md:grid-cols-4 gap-6 mb-6'}>
-            <Skeleton height={200} width={'100%'} />
-            <Skeleton height={200} width={'100%'} />
-            <Skeleton height={200} width={'100%'} />
-            <Skeleton height={200} width={'100%'} />
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 shadow-sm rounded-lg px-4 items-center justify-center">
-            {FeatureStoreList.map((feature) => (
-              <div
-                key={feature._id}
-                className=" rounded-xl  py-3 flex  items-center  text-center hover:-translate-y-1 transition-all duration-300"
-              >
-                {/* Centering the Image */}
-                <div className="flex  gap-2 justify-center items-center">
-                  <ImageComponent
-                    imageName={feature.imgSrc}
-                    className="w-10 h-10 object-contain"
-                    altName={feature.title}
-                  />
-                  {/* Title */}
-                  <h3 className=" text-gray-700  ">{feature.title}</h3>
-                </div>
+
+  if (FeatureStoreListLoading) {
+    return (
+      <section aria-label="Our features" className="bg-[var(--ds-husk)] py-5">
+        <div className="ds-container">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <Skeleton circle width={40} height={40} />
+                <Skeleton height={14} width="70%" />
               </div>
             ))}
           </div>
-        </>
-      )}
-    </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!FeatureStoreList?.length) return null;
+
+  return (
+    <section aria-label="Our features" className="bg-[var(--ds-husk)] py-5">
+      <div className="ds-container">
+        <ul className="grid list-none grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+          {FeatureStoreList.map((feature) => (
+            <li key={feature._id} className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--ds-chaff)] bg-white"
+              >
+                <ImageComponent
+                  imageName={feature.imgSrc}
+                  altName={feature.title}
+                  className="size-5 object-contain"
+                  skeletonHeight={20}
+                />
+              </span>
+              <span className="text-sm font-medium leading-snug text-[var(--primaryColor)]">
+                {feature.title}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 };
 

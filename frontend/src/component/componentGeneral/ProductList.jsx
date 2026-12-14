@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { Typography } from '@/components/ui/typography';
 import { Link } from 'react-router-dom';
 import { FaEye } from 'react-icons/fa';
 import ProductGallery from './ProductGallery.jsx';
@@ -40,109 +39,111 @@ const ProductList = ({ products }) => {
   return (
     <div>
       {products.length === 0 ? (
-        <Typography
-          variant="body1"
-          className="text-center text-gray-500 p-20 md:p-70 shadow rounded-lg"
-        >
+        <p className="rounded-2xl border border-[var(--ds-chaff)] bg-white px-4 py-10 text-center text-sm text-[var(--ds-ink-soft)]">
           No products found. Please check back later!
-        </Typography>
+        </p>
       ) : (
-        <div
-          className={
-            'grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 mt-4'
-          }
-        >
+        <div className={'grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4'}>
           {/*Product Display Section*/}
           {products.map((product) => (
-            <div key={product._id || product.slug} className="relative min-h-[250px]">
-              <Link to={`/product/${product.slug}`} className="block">
+            <div
+              key={product._id || product.slug}
+              className="ds-card ds-card-hover group relative flex h-full flex-col overflow-hidden"
+            >
+              <Link
+                to={`/product/${product.slug}`}
+                className="relative block overflow-hidden"
+              >
                 <ImageComponent
                   imageName={product.thumbnailImage}
-                  className="w-full aspect-square object-cover"
+                  className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
                   altName={product.name}
                   skeletonHeight={250}
                 />
-                <div className="text-center mt-1 mb-1 hover:underline truncate">
-                  {product.name}
-                </div>
+
+                {/* Discount Percentage */}
+                {(product.variants?.length > 0
+                  ? product.variants[0].discount > 0
+                  : product.finalDiscount > 0) && (
+                  <span className="absolute left-3 top-3 z-10 rounded-full bg-[var(--ds-sale)] px-2.5 py-1 text-xs font-semibold text-white">
+                    -
+                    {calculateDiscountPercentage(
+                      product.variants?.length > 0
+                        ? product.variants[0].price
+                        : product.finalPrice,
+                      product.variants?.length > 0
+                        ? product.variants[0].discount
+                        : product.finalDiscount,
+                    )}
+                    %
+                  </span>
+                )}
               </Link>
 
-              <div className="flex gap-2 justify-center">
-                {/*Base Price*/}
-                {product.variants?.length ? (
-                  product.variants[0].discount > 0 ? (
-                    <div className="line-through">
-                      Tk. {formatPrice(Number(product.variants[0].price))}
-                    </div>
-                  ) : (
-                    <div>
-                      Tk. {formatPrice(Number(product.variants[0].price))}
-                    </div>
-                  )
-                ) : product.finalDiscount > 0 ? (
-                  <div className="line-through">
-                    Tk. {formatPrice(Number(product.finalPrice))}
-                  </div>
-                ) : (
-                  <div>Tk. {formatPrice(Number(product.finalPrice))}</div>
-                )}
-
-                {/*Discount Price*/}
-                {product.variants?.length
-                  ? product.variants[0].discount > 0 && (
-                      <div className="text-red-800">
-                        Tk. {formatPrice(Number(product.variants[0].discount))}
-                      </div>
-                    )
-                  : product.finalDiscount > 0 && (
-                      <div className="text-red-800">
-                        Tk. {formatPrice(Number(product.finalDiscount))}
-                      </div>
-                    )}
-              </div>
-
-              {/* Discount Percentage */}
-              <div className="absolute top-2 left-0 z-10 ">
-                {product.variants?.length > 0
-                  ? product.variants[0].discount > 0 && (
-                      <span className="bg-red-400 px-2 py-1 rounded text-white">
-                        -
-                        {calculateDiscountPercentage(
-                          product.variants[0].price,
-                          product.variants[0].discount,
-                        )}
-                        %
-                      </span>
-                    )
-                  : product.finalDiscount > 0 && (
-                      <span className="bg-red-400 px-2 py-1 text-white rounded">
-                        -
-                        {calculateDiscountPercentage(
-                          product.finalPrice,
-                          product.finalDiscount,
-                        )}
-                        %
-                      </span>
-                    )}
-              </div>
-
-              {/* Quick View Button */}
-              <div className="absolute top-1 right-0 z-10 flex gap-1 bg-white rounded-full justify-center items-center">
-                <WishlistButton
-                  product={product}
-                  size={18}
-                  className="!p-1.5"
-                />
+              {/* Quick actions */}
+              <div className="absolute right-2.5 top-2.5 z-10 flex gap-1.5">
+                <WishlistButton product={product} size={16} />
                 <button
+                  type="button"
                   onClick={() => handleOpen(product)}
-                  className="p-2 cursor-pointer"
+                  className="grid size-8 place-items-center rounded-full border border-[var(--ds-chaff)] bg-white text-[var(--primaryColor)] shadow-sm transition hover:bg-[var(--ds-husk)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
                   aria-label={`Quick view ${product.name}`}
                 >
-                  <FaEye aria-hidden="true" />
+                  <FaEye className="size-3.5" aria-hidden="true" />
                 </button>
               </div>
-              <div className={'pt-5'}>
-                <BuyNowButton product={product} isAddToCart={false} />
+
+              <div className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
+                <Link
+                  to={`/product/${product.slug}`}
+                  className="line-clamp-2 text-sm font-semibold leading-snug text-[var(--primaryColor)] hover:text-[var(--ds-green-ink)] sm:text-base"
+                >
+                  {product.name}
+                </Link>
+
+                <div className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1">
+                  {/*Discount Price*/}
+                  {(product.variants?.length > 0
+                    ? product.variants[0].discount > 0
+                    : product.finalDiscount > 0) && (
+                    <span className="text-base font-bold text-[var(--ds-green-ink)] sm:text-lg">
+                      Tk.{' '}
+                      {formatPrice(
+                        Number(
+                          product.variants?.length > 0
+                            ? product.variants[0].discount
+                            : product.finalDiscount,
+                        ),
+                      )}
+                    </span>
+                  )}
+
+                  {/*Base Price*/}
+                  <span
+                    className={`text-sm ${
+                      (
+                        product.variants?.length > 0
+                          ? product.variants[0].discount > 0
+                          : product.finalDiscount > 0
+                      )
+                        ? 'text-[var(--ds-ink-soft)] line-through'
+                        : 'font-bold text-[var(--ds-green-ink)] sm:text-base'
+                    }`}
+                  >
+                    Tk.{' '}
+                    {formatPrice(
+                      Number(
+                        product.variants?.length > 0
+                          ? product.variants[0].price
+                          : product.finalPrice,
+                      ),
+                    )}
+                  </span>
+                </div>
+
+                <div className="pt-2">
+                  <BuyNowButton product={product} isAddToCart={false} />
+                </div>
               </div>
             </div>
           ))}

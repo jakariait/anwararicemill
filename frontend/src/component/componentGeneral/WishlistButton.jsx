@@ -74,10 +74,10 @@ const WishlistButton = ({ product, size = 24, className = '' }) => {
       <button
         onClick={handleWishlistClick}
         disabled={loading}
-        className={`p-2 rounded-full transition-all duration-200 flex items-center justify-center ${
+        className={`flex items-center justify-center rounded-full border border-[var(--ds-chaff)] bg-white shadow-sm transition-all duration-200 ${
           isInWishlist
-            ? 'bg-red-50 text-red-500 hover:bg-red-100'
-            : 'bg-white text-gray-500 hover:bg-gray-100 hover:text-red-500 '
+            ? 'text-[var(--ds-sale)]'
+            : 'text-[var(--primaryColor)] hover:bg-[var(--ds-husk)] hover:text-[var(--ds-sale)]'
         } ${className}`}
         style={{ width: size + 16, height: size + 16 }}
         aria-label={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -97,26 +97,28 @@ const WishlistButton = ({ product, size = 24, className = '' }) => {
         <DialogContent className="sm:max-w-sm text-center py-8">
           <Heart
             size={48}
-            className="mx-auto mb-4 text-red-500"
+            className="mx-auto mb-4 text-[var(--ds-sale)]"
             fill="currentColor"
           />
           <h2 className="text-xl font-bold mb-2">Save to Wishlist</h2>
-          <p className="text-gray-600 mb-2">Login to Save Your Favorites</p>
-          <p className="text-gray-500 text-sm mb-6">
+          <p className="text-[var(--ds-ink-soft)] mb-2">
+            Login to Save Your Favorites
+          </p>
+          <p className="text-[var(--ds-ink-soft)] text-sm mb-6">
             Create a wishlist to save items you love and access them anytime.
           </p>
           <button
             fullWidth
             onClick={handleLogin}
-            className="mb-3 primaryBgColor accentTextColor px-4 py-2 rounded cursor-pointer"
+            className="mb-3 ds-btn ds-btn-primary w-full cursor-pointer"
           >
             Login Now
           </button>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-[var(--ds-ink-soft)]">
             New here?{' '}
             <span
               onClick={handleRegister}
-              className="text-blue-600 cursor-pointer hover:underline"
+              className="text-[var(--ds-green-ink)] cursor-pointer hover:underline"
             >
               Create an account
             </span>

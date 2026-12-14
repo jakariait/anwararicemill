@@ -6,6 +6,7 @@ import Skeleton from 'react-loading-skeleton';
 import { ChevronLeft, ChevronRight, MapPin, Quote, Star } from 'lucide-react';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
+import SectionHeading from './SectionHeading.jsx';
 
 const apiUrl = import.meta.env.VITE_API_URL;
 const imageBaseUrl = `${apiUrl.replace('/api', '')}/uploads`;
@@ -21,8 +22,8 @@ const RatingStars = ({ rating }) => (
         size={16}
         className={
           star <= rating
-            ? 'fill-amber-400 text-amber-400'
-            : 'fill-gray-200 text-gray-200'
+            ? 'fill-[var(--ds-jute)] text-[var(--ds-jute)]'
+            : 'fill-[var(--ds-chaff)] text-[var(--ds-chaff)]'
         }
       />
     ))}
@@ -40,7 +41,7 @@ const FeedbackAvatar = ({ feedback }) => {
 
   if (!feedback.image || imgFailed) {
     return (
-      <span className="primaryBgColor accentTextColor flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[var(--primaryColor)] text-sm font-semibold text-white">
         {initials}
       </span>
     );
@@ -59,28 +60,28 @@ const FeedbackAvatar = ({ feedback }) => {
 
 const FeedbackCard = ({ feedback }) => (
   <div className="px-2">
-    <figure className="flex h-full flex-col gap-3 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_35px_-15px_rgba(0,57,93,0.25)] md:p-6">
+    <figure className="ds-card ds-card-hover flex h-full flex-col gap-3 p-5 md:p-6">
       <div className="flex items-start justify-between gap-3">
         <RatingStars rating={feedback.rating} />
         <Quote
           size={18}
-          className="shrink-0 text-[var(--tertiaryColor)]"
+          className="shrink-0 text-[var(--ds-chaff)]"
           aria-hidden="true"
         />
       </div>
 
-      <blockquote className="text-sm leading-relaxed text-muted-foreground line-clamp-4">
+      <blockquote className="text-sm leading-relaxed text-[var(--ds-ink-soft)] line-clamp-4">
         &ldquo;{feedback.message}&rdquo;
       </blockquote>
 
-      <figcaption className="mt-auto flex items-center gap-3 border-t border-gray-100 pt-4">
+      <figcaption className="mt-auto flex items-center gap-3 border-t border-[var(--ds-chaff)] pt-4">
         <FeedbackAvatar feedback={feedback} />
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-gray-900">
+          <p className="truncate text-sm font-semibold text-[var(--primaryColor)]">
             {feedback.name}
           </p>
           {feedback.location && (
-            <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
+            <p className="flex items-center gap-1 truncate text-xs text-[var(--ds-ink-soft)]">
               <MapPin size={12} className="shrink-0" />
               {feedback.location}
             </p>
@@ -92,7 +93,7 @@ const FeedbackCard = ({ feedback }) => (
 );
 
 const arrowBtn =
-  'absolute top-1/2 z-20 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white/90 text-[var(--primaryColor)] shadow-[0_6px_20px_-6px_rgba(0,0,0,0.25)] transition-all duration-200 hover:primaryBgColor hover:text-white hover:border-transparent active:scale-95 sm:flex';
+  'absolute top-1/2 z-20 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--ds-chaff)] bg-white/90 text-[var(--primaryColor)] shadow-[0_6px_20px_-6px_rgba(0,0,0,0.2)] transition-all duration-200 hover:bg-white hover:text-[var(--ds-green-ink)] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)] sm:flex';
 
 const CustomPrevArrow = ({ onClick }) => (
   <button
@@ -117,11 +118,8 @@ const CustomNextArrow = ({ onClick }) => (
 );
 
 const skeletonCard = (i) => (
-  <div
-    key={i}
-    className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
-  >
-    <div className="space-y-3 p-5 md:p-6">
+  <div key={i} className="ds-card overflow-hidden p-5 md:p-6">
+    <div className="space-y-3">
       <Skeleton height={16} width="40%" />
       <Skeleton height={12} />
       <Skeleton height={12} width="85%" />
@@ -186,18 +184,12 @@ const CustomerFeedback = () => {
   };
 
   return (
-    <section className="bg-gray-50 py-4 md:py-15">
-      <div className="xl:container xl:mx-auto px-4">
-        {/* Heading */}
-        <div className="text-center mb-8 md:mb-10">
-          <h2 className="font-bold text-[24px] md:text-[32px] text-gray-900">
-            What Our Customers Say
-          </h2>
-          <div className="h-1 w-20 primaryBgColor mx-auto rounded-full mt-4" />
-        </div>
+    <section className="bg-[var(--ds-husk)] py-10 sm:py-14">
+      <div className="ds-container">
+        <SectionHeading id="feedback-heading" title="What Our Customers Say" />
 
         {loading ? (
-          <div className="grid gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => skeletonCard(i))}
           </div>
         ) : (

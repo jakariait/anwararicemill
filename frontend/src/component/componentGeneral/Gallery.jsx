@@ -8,18 +8,14 @@ import {
   ChevronRight,
   Tag,
 } from 'lucide-react';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import ImageComponent from './ImageComponent.jsx';
+import SectionHeading from './SectionHeading.jsx';
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
 const T = {
   bn: {
-    label: 'গ্যালারি',
     h1a: 'মিলের',
     h1b: 'ভেতরে',
     sub: 'আমাদের কারখানা, যন্ত্র আর প্যাকেজিংয়ের কিছু ছবি।',
@@ -29,7 +25,6 @@ const T = {
     next: 'পরের ছবি',
   },
   en: {
-    label: 'Gallery',
     h1a: 'Inside the',
     h1b: 'mill',
     sub: 'A look at our factory, machinery and packaging.',
@@ -42,15 +37,15 @@ const T = {
 
 function FilterTabs({ value, onValueChange, tags, lang }) {
   return (
-    <div className="flex justify-center overflow-x-auto pb-1">
-      <div className="h-auto w-max gap-1 rounded-full bg-[var(--ds-husk)] p-1.5 flex items-center">
+    <div className="flex mb-7 justify-center overflow-x-auto pb-1">
+      <div className="h-auto w-max gap-1 rounded-full border border-[var(--ds-chaff)] bg-white p-1.5 flex items-center">
         <button
           type="button"
           onClick={() => onValueChange('all')}
           className={`rounded-full px-4 py-2 text-sm transition ${
             value === 'all'
-              ? 'bg-[var(--secondaryColor)] text-white shadow-sm'
-              : 'text-[var(--ds-ink-soft)] hover:bg-[var(--ds-husk)]'
+              ? 'bg-[var(--ds-green-ink)] text-white shadow-sm'
+              : 'text-[var(--ds-ink-soft)] hover:bg-[var(--ds-chaff)]'
           } sm:px-6 sm:text-base`}
         >
           {lang === 'bn' ? 'সব' : 'All'}
@@ -62,8 +57,8 @@ function FilterTabs({ value, onValueChange, tags, lang }) {
             onClick={() => onValueChange(tagName)}
             className={`rounded-full px-4 py-2 text-sm transition capitalize ${
               value === tagName
-                ? 'bg-[var(--secondaryColor)] text-white shadow-sm'
-                : 'text-[var(--ds-ink-soft)] hover:bg-[var(--ds-husk)]'
+                ? 'bg-[var(--ds-green-ink)] text-white shadow-sm'
+                : 'text-[var(--ds-ink-soft)] hover:bg-[var(--ds-chaff)]'
             } sm:px-6 sm:text-base`}
           >
             {tagName.charAt(0).toUpperCase() + tagName.slice(1)}
@@ -156,19 +151,16 @@ export default function Gallery({
         aria-labelledby="gallery-heading"
         className={sectionClass}
       >
-        <div className="mx-auto max-w-7xl px-3 sm:px-4">
-          <div className="text-center">
-            <p className="flex items-center justify-center gap-3 text-sm font-semibold text-[var(--secondaryColor)]">
-              <span className="h-px w-11 bg-[var(--secondaryColor)]/60" />
-              {t.label}
-            </p>
-            <h2
-              id="gallery-heading"
-              className="mt-3 text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl"
-            >
-              {t.h1a} <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
-            </h2>
-          </div>
+        <div className="ds-container">
+          <SectionHeading
+            id="gallery-heading"
+            title={
+              <>
+                {t.h1a}{' '}
+                <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
+              </>
+            }
+          />
           <div
             className="mt-8"
             style={masonry ? { columnCount: 2, columnGap: '1rem' } : {}}
@@ -192,22 +184,17 @@ export default function Gallery({
         aria-labelledby="gallery-heading"
         className={sectionClass}
       >
-        <div className="mx-auto max-w-7xl px-3 sm:px-4">
-          <div className="text-center">
-            <p className="flex items-center justify-center gap-3 text-sm font-semibold text-[var(--secondaryColor)]">
-              <span className="h-px w-11 bg-[var(--secondaryColor)]/60" />
-              {t.label}
-            </p>
-            <h2
-              id="gallery-heading"
-              className="mt-3 text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl"
-            >
-              {t.h1a} <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base text-[var(--ds-ink-soft)] sm:text-lg">
-              {t.sub}
-            </p>
-          </div>
+        <div className="ds-container">
+          <SectionHeading
+            id="gallery-heading"
+            title={
+              <>
+                {t.h1a}{' '}
+                <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
+              </>
+            }
+            sub={t.sub}
+          />
           <p className="mt-12 text-center text-[var(--ds-ink-soft)]">
             {t.empty}
           </p>
@@ -236,34 +223,26 @@ export default function Gallery({
         .masonry-item { break-inside: avoid; margin-bottom: 1rem; }
       `}</style>
 
-      <div className="mx-auto max-w-7xl px-3 sm:px-4">
+      <div className="ds-container">
         {showTitle && (
-          <div className="mb-8 sm:mb-12 text-center">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center justify-center gap-3 text-sm font-semibold text-[var(--secondaryColor)]">
-                <span className="h-px w-11 bg-[var(--secondaryColor)]/60" />
-                {t.label}
-              </div>
-              {viewAllUrl && (
-                <Link
-                  to={viewAllUrl}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--secondaryColor)] bg-[var(--secondaryColor)]/10 px-5 py-2 text-sm font-semibold text-[var(--secondaryColor)] transition hover:bg-[var(--secondaryColor)] hover:text-white"
-                >
+          <SectionHeading
+            id="gallery-heading"
+            title={
+              <>
+                {t.h1a}{' '}
+                <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
+              </>
+            }
+            sub={t.sub}
+            action={
+              viewAllUrl ? (
+                <Link to={viewAllUrl} className="ds-btn ds-btn-outline">
                   {viewAllText ||
                     (lang === 'bn' ? 'সব দেখুন' : 'View All Gallery')}
                 </Link>
-              )}
-            </div>
-            <h2
-              id="gallery-heading"
-              className="text-center text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl"
-            >
-              {t.h1a} <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-base text-[var(--ds-ink-soft)] sm:text-lg">
-              {t.sub}
-            </p>
-          </div>
+              ) : null
+            }
+          />
         )}
 
         {showFilter && tags.length > 0 && (
@@ -294,7 +273,7 @@ export default function Gallery({
                 type="button"
                 onClick={() => setOpen(i)}
                 aria-label={name(item)}
-                className="group relative block w-full overflow-hidden rounded-xl bg-white border border-[var(--ds-chaff)] shadow-sm transition duration-300 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)] sm:rounded-2xl"
+                className="group relative block w-full overflow-hidden rounded-2xl bg-white border border-[var(--ds-chaff)] shadow-[var(--ds-shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-[var(--secondaryColor)]/50 hover:shadow-[var(--ds-shadow-card-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
               >
                 <ImageIcon
                   aria-hidden

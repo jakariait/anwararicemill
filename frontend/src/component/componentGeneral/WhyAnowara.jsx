@@ -1,4 +1,4 @@
-import { Sparkles, Cog, Layers } from 'lucide-react';
+import { Check, Sparkles, Cog, Layers } from 'lucide-react';
 import GeneralInfoStore from '../../store/GeneralInfoStore';
 import ImageComponent from './ImageComponent.jsx';
 
@@ -52,9 +52,9 @@ const WhyAnowara = () => {
         @media (prefers-reduced-motion: reduce) { .why-in, .why-orbit { animation: none; } }
       `}</style>
 
-      <div className="px-3 sm:px-4 xl:container xl:mx-auto">
+      <div className="ds-container">
         {/* Trademark card */}
-        <div className="why-in relative grid items-center gap-10 overflow-hidden rounded-[36px] border border-white/70 bg-gradient-to-br from-white/95 to-[color-mix(in_srgb,var(--secondaryColor)_18%,white)] p-8 shadow-[0_20px_50px_-30px_rgba(0,0,0,.35)] sm:p-12 lg:grid-cols-[auto_1fr] lg:gap-14">
+        <div className="why-in relative grid items-center gap-10 overflow-hidden rounded-3xl border border-[var(--ds-chaff)] bg-gradient-to-br from-white/95 to-[color-mix(in_srgb,var(--secondaryColor)_18%,white)] p-8 shadow-[0_20px_50px_-30px_rgba(0,0,0,.35)] sm:p-12 lg:grid-cols-[auto_1fr] lg:gap-14">
           {/* Decorative glow */}
           <div
             aria-hidden="true"
@@ -114,18 +114,14 @@ const WhyAnowara = () => {
           </div>
 
           <div className="relative text-center lg:text-left">
-            <p className="flex items-center justify-center gap-3 text-sm font-semibold text-[var(--secondaryColor)] lg:justify-start">
-              <span className="h-px w-11 bg-[var(--secondaryColor)]/60" />
-              আমাদের ট্রেডমার্ক
-            </p>
             <h2
               id="why-anowara-heading"
-              className="mt-3 text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl lg:text-5xl"
+              className="text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl lg:text-5xl"
             >
               <span className="text-[var(--secondaryColor)]">{BRAND}</span> —
               সেরা চালের পরিচয়
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[var(--primaryColor)]/75 lg:mx-0">
+            <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[var(--ds-ink-soft)] lg:mx-0">
               {BRAND}™ হলো আমাদের নিজস্ব ট্রেডমার্ক। আমাদের মিলে প্রক্রিয়াজাত
               চাল এই নামেই আপনার কাছে পৌঁছায় — প্যাকেটে {BRAND} নাম দেখে চিনে
               নিন।
@@ -134,14 +130,12 @@ const WhyAnowara = () => {
               {chips.map((chip) => (
                 <li
                   key={chip}
-                  className="rounded-full border border-[var(--primaryColor)]/15 bg-white/90 px-4 py-1.5 text-sm text-[var(--primaryColor)] shadow-sm transition hover:border-[var(--secondaryColor)]/50 hover:shadow"
+                  className="flex items-center gap-1.5 rounded-full border border-[var(--ds-chaff)] bg-white px-4 py-1.5 text-sm text-[var(--primaryColor)]"
                 >
-                  <span
-                    className="mr-1.5 font-bold text-[var(--secondaryColor)]"
+                  <Check
+                    className="size-3.5 shrink-0 text-[var(--ds-green-ink)]"
                     aria-hidden="true"
-                  >
-                    ✓
-                  </span>
+                  />
                   {chip}
                 </li>
               ))}
@@ -154,11 +148,7 @@ const WhyAnowara = () => {
           className="why-in mt-12 sm:mt-16"
           style={{ animationDelay: '120ms' }}
         >
-          <p className="flex items-center gap-3 text-sm font-semibold text-[var(--secondaryColor)]">
-            <span className="h-px w-11 bg-[var(--secondaryColor)]/60" />
-            কেন {BRAND}
-          </p>
-          <h2 className="mt-3 text-3xl font-bold italic text-[var(--primaryColor)] sm:text-4xl">
+          <h2 className="text-3xl font-bold italic text-[var(--primaryColor)] sm:text-4xl">
             যে মানে <span className="text-[var(--secondaryColor)]">আস্থা</span>{' '}
             রাখা যায়
           </h2>
@@ -167,7 +157,7 @@ const WhyAnowara = () => {
             {reasons.map((reason, i) => (
               <li
                 key={reason.title}
-                className="why-in group rounded-2xl border border-white/70 bg-white/70 p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[var(--secondaryColor)]/40 hover:bg-white hover:shadow-[0_18px_30px_-20px_rgba(0,0,0,.35)]"
+                className="why-in group ds-card ds-card-hover p-4"
                 style={{ animationDelay: `${180 + i * 80}ms` }}
               >
                 <span
@@ -183,7 +173,7 @@ const WhyAnowara = () => {
                 <h3 className="text-lg font-semibold text-[var(--primaryColor)]">
                   {reason.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--primaryColor)]/70">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ds-ink-soft)]">
                   {reason.text}
                 </p>
               </li>

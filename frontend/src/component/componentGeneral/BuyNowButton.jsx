@@ -94,7 +94,7 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
     <>
       <button
         onClick={handleOpen}
-        className="primaryBgColor accentTextColor py-2  px-1 text-sm md:text-md  rounded cursor-pointer w-full"
+        className="ds-btn ds-btn-primary w-full cursor-pointer py-2.5"
       >
         <div className="flex items-center justify-center gap-4">
           {/*{isAddToCart ? <FaCartArrowDown /> : <FaCreditCard />}*/}
@@ -121,7 +121,7 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
                   <div className="line-through">
                     Tk. {formatPrice(Number(selectedVariant.price))}
                   </div>
-                  <div className="text-red-800">
+                  <div className="text-[var(--ds-sale)]">
                     Tk. {formatPrice(Number(selectedVariant.discount))}
                   </div>
                 </>
@@ -141,7 +141,7 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
                   <div className="line-through">
                     Tk. {formatPrice(Number(product.finalPrice))}
                   </div>
-                  <div className="text-red-800">
+                  <div className="text-[var(--ds-sale)]">
                     Tk. {formatPrice(Number(product.finalDiscount))}
                   </div>
                 </>
@@ -169,8 +169,8 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
                       onClick={() => handleVariantChange(variantDisplayName)}
                       className={`px-2 py-1 rounded transition-all cursor-pointer ${
                         isSelected
-                          ? 'primaryBgColor text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          ? 'bg-[var(--primaryColor)] text-white'
+                          : 'bg-[var(--ds-husk)] text-[var(--primaryColor)] hover:bg-[var(--ds-chaff)]'
                       }`}
                     >
                       {variantDisplayName}
@@ -182,7 +182,9 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
           )}
 
           {product.variants?.length > 0 && !selectedVariant && (
-            <p className="text-red-500 text-sm mt-2">Please select an option</p>
+            <p className="text-[var(--ds-sale)] text-sm mt-2">
+              Please select an option
+            </p>
           )}
 
           <ComboProductSelector
@@ -198,14 +200,14 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
             <h2 className="text-lg">Quantity</h2>
             <div className="rounded flex items-center justify-between">
               <button
-                className="primaryBgColor accentTextColor px-2 py-2 rounded-l cursor-pointer"
+                className="bg-[var(--primaryColor)] text-white px-2 py-2 rounded-l cursor-pointer"
                 onClick={() => handleQuantityChange('decrease')}
               >
                 <FiMinus />
               </button>
-              <span className="px-3 py-1 bg-gray-200">{quantity}</span>
+              <span className="bg-[var(--ds-husk)] px-3 py-1">{quantity}</span>
               <button
-                className="primaryBgColor accentTextColor px-2 py-2 rounded-r cursor-pointer"
+                className="bg-[var(--primaryColor)] text-white px-2 py-2 rounded-r cursor-pointer"
                 onClick={() => handleQuantityChange('increase')}
                 disabled={
                   quantity >= MAX_QUANTITY ||
@@ -223,20 +225,22 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
           {/* Stock Info */}
           <div className="mt-4">
             {variantStockOut || comboState.stockOut ? (
-              <span className="text-red-600 font-semibold">Stock Out</span>
+              <span className="text-[var(--ds-sale)] font-semibold">
+                Stock Out
+              </span>
             ) : Number.isFinite(comboState.availableStock) &&
               comboState.availableStock < 20 ? (
-              <span className="primaryTextColor font-semibold">
+              <span className="text-[var(--ds-green-ink)] font-semibold">
                 Only {comboState.availableStock} left!
               </span>
             ) : selectedVariant ? (
               selectedVariant.stock < 20 ? (
-                <span className="primaryTextColor font-semibold">
+                <span className="text-[var(--ds-green-ink)] font-semibold">
                   Only {selectedVariant.stock} left!
                 </span>
               ) : null
             ) : product.finalStock < 20 ? (
-              <span className="primaryTextColor font-semibold">
+              <span className="text-[var(--ds-green-ink)] font-semibold">
                 Only {product.finalStock} left!
               </span>
             ) : null}
@@ -252,7 +256,7 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
                 variantStockOut ||
                 comboState.stockOut
               }
-              className="primaryBgColor"
+              className="ds-btn ds-btn-primary"
             >
               {isAddToCart ? 'Add to Cart' : 'Proceed to Checkout'}
             </Button>

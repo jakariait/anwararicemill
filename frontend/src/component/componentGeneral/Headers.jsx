@@ -208,7 +208,7 @@ const Headers = () => {
         skeletonHeight={44}
       />
     ) : (
-      <span className="primaryTextColor max-w-[190px] truncate text-lg font-bold tracking-tight sm:text-xl">
+      <span className="text-[var(--primaryColor)] max-w-[190px] truncate text-lg font-bold tracking-tight sm:text-xl">
         {companyName}
       </span>
     );
@@ -216,7 +216,7 @@ const Headers = () => {
   if (GeneralInfoListLoading) {
     return (
       <div className="bg-white" aria-busy="true" aria-label="Loading header">
-        <div className="xl:container xl:mx-auto flex items-center gap-3 px-3 py-2 sm:px-4">
+        <div className="ds-container flex items-center gap-3 px-3 py-2 sm:px-4">
           <Skeleton width={140} height={36} />
           <Skeleton height={36} className="mx-4 hidden flex-1 lg:block" />
           <div className="ml-auto flex items-center gap-2">
@@ -239,7 +239,7 @@ const Headers = () => {
     <>
       {/* Sticky compact masthead: logo, menu and actions in one row */}
       <div className="sticky top-0 z-40 bg-white shadow-sm">
-        <div className="xl:container xl:mx-auto px-3 sm:px-4">
+        <div className="ds-container px-3 sm:px-4">
           <div className="flex items-center gap-1 py-2 sm:gap-2">
             <Link
               to="/"
@@ -266,7 +266,7 @@ const Headers = () => {
                   if (!isSearchOpen) closeDropdown();
                   setIsSearchOpen((prev) => !prev);
                 }}
-                className={`hidden h-10 w-10 items-center justify-center rounded-full text-gray-800 transition-colors hover:bg-gray-100 lg:flex ${isSearchOpen ? 'bg-gray-100' : ''} ${focusRing}`}
+                className={`hidden h-10 w-10 items-center justify-center rounded-full text-[var(--primaryColor)] transition-colors hover:bg-[var(--ds-husk)] lg:flex ${isSearchOpen ? 'bg-[var(--ds-husk)]' : ''} ${focusRing}`}
                 aria-label={isSearchOpen ? 'Close search' : 'Search products'}
                 aria-expanded={isSearchOpen}
                 aria-controls="header-search-panel"
@@ -281,13 +281,13 @@ const Headers = () => {
               {phoneNumber && (
                 <a
                   href={phoneHref}
-                  className={`mr-1 hidden items-center gap-2 rounded-full py-2 pl-2 pr-3 hover:bg-gray-100 xl:flex ${focusRing}`}
+                  className={`mr-1 hidden items-center gap-2 rounded-full py-2 pl-2 pr-3 hover:bg-[var(--ds-husk)] xl:flex ${focusRing}`}
                   aria-label={`Call to order at ${phoneNumber}`}
                 >
-                  <span className="primaryBgColor accentTextColor flex h-8 w-8 items-center justify-center rounded-full">
+                  <span className="bg-[var(--primaryColor)] text-white flex h-8 w-8 items-center justify-center rounded-full">
                     <FiPhone className="text-sm" aria-hidden="true" />
                   </span>
-                  <span className="whitespace-nowrap text-[15px] font-semibold text-gray-900">
+                  <span className="whitespace-nowrap text-[15px] font-semibold text-[var(--primaryColor)]">
                     {phoneNumber}
                   </span>
                 </a>
@@ -295,7 +295,7 @@ const Headers = () => {
 
               <Link
                 to="/user/wishlist"
-                className={`hidden h-10 items-center gap-1.5 rounded-full px-2.5 text-gray-800 transition-colors hover:bg-gray-100 lg:flex ${focusRing}`}
+                className={`hidden h-10 items-center gap-1.5 rounded-full px-2.5 text-[var(--primaryColor)] transition-colors hover:bg-[var(--ds-husk)] lg:flex ${focusRing}`}
                 aria-label={
                   wishlist.length > 0
                     ? `Wishlist, ${wishlist.length} saved items`
@@ -307,7 +307,7 @@ const Headers = () => {
                   {wishlist.length > 0 && (
                     <span
                       aria-hidden="true"
-                      className="primaryBgColor accentTextColor absolute -right-2 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold"
+                      className="bg-[var(--primaryColor)] text-white absolute -right-2 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold"
                     >
                       {wishlist.length}
                     </span>
@@ -327,7 +327,7 @@ const Headers = () => {
                   closeDropdown();
                   setIsCartMenuOpen(true);
                 }}
-                className={`primaryBgColor accentTextColor relative flex h-10 items-center gap-2 rounded-full py-2 pl-3 pr-3 transition-opacity hover:opacity-90 ${focusRing}`}
+                className={`bg-[var(--primaryColor)] text-white relative flex h-10 items-center gap-2 rounded-full py-2 pl-3 pr-3 transition-opacity hover:opacity-90 ${focusRing}`}
                 aria-label={cartAriaLabel}
                 aria-expanded={isCartMenuOpen}
                 aria-controls="cart-drawer"
@@ -341,7 +341,7 @@ const Headers = () => {
                 {totalQuantity > 0 && (
                   <span
                     aria-hidden="true"
-                    className="secondaryBgColor accentTextColor absolute -right-1 -top-1.5 flex h-5 min-w-5 -rotate-6 items-center justify-center rounded-full px-1 text-[11px] font-bold ring-2 ring-white"
+                    className="bg-[var(--ds-green-ink)] text-white absolute -right-1 -top-1.5 flex h-5 min-w-5 -rotate-6 items-center justify-center rounded-full px-1 text-[11px] font-bold ring-2 ring-white"
                   >
                     {totalQuantity}
                   </span>
@@ -357,7 +357,7 @@ const Headers = () => {
                       if (!isDropdownOpen) setIsSearchOpen(false);
                       setIsDropdownOpen((prev) => !prev);
                     }}
-                    className={`flex items-center gap-0.5 rounded-full p-0.5 hover:bg-gray-100 ${focusRing}`}
+                    className={`flex items-center gap-0.5 rounded-full p-0.5 hover:bg-[var(--ds-husk)] ${focusRing}`}
                     aria-label={`Account menu${user.fullName ? ` for ${user.fullName}` : ''}`}
                     aria-expanded={isDropdownOpen}
                     aria-haspopup="true"
@@ -367,13 +367,13 @@ const Headers = () => {
                     user.userImage.trim() !== '' ? (
                       <ImageComponent
                         imageName={user.userImage}
-                        className="h-9 w-9 rounded-full object-cover ring-1 ring-gray-200"
+                        className="h-9 w-9 rounded-full object-cover ring-1 ring-[var(--ds-chaff)]"
                         altName={user.fullName || 'Your account'}
                       />
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="primaryBgColor accentTextColor flex h-9 w-9 items-center justify-center rounded-full text-base font-semibold"
+                        className="bg-[var(--primaryColor)] text-white flex h-9 w-9 items-center justify-center rounded-full text-base font-semibold"
                       >
                         {(user?.fullName &&
                           user.fullName.trim().charAt(0).toUpperCase()) ||
@@ -382,7 +382,7 @@ const Headers = () => {
                     )}
                     <FiChevronDown
                       aria-hidden="true"
-                      className={`hidden text-sm text-gray-500 motion-safe:transition-transform xl:block ${
+                      className={`hidden text-sm text-[var(--ds-ink-soft)] motion-safe:transition-transform xl:block ${
                         isDropdownOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -391,17 +391,17 @@ const Headers = () => {
                   {isDropdownOpen && (
                     <div
                       aria-label="Account"
-                      className="motion-safe:animate-fadeIn absolute right-0 top-[calc(100%+10px)] z-50 w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-xl"
+                      className="motion-safe:animate-fadeIn absolute right-0 top-[calc(100%+10px)] z-50 w-56 rounded-xl border border-[var(--ds-chaff)] bg-white p-2 shadow-xl"
                     >
                       {(user.fullName || user.email) && (
-                        <div className="border-b border-gray-100 px-3 py-2">
+                        <div className="border-b border-[var(--ds-chaff)] px-3 py-2">
                           {user.fullName && (
-                            <p className="truncate text-sm font-semibold text-gray-900">
+                            <p className="truncate text-sm font-semibold text-[var(--primaryColor)]">
                               {user.fullName}
                             </p>
                           )}
                           {user.email && (
-                            <p className="truncate text-xs text-gray-500">
+                            <p className="truncate text-xs text-[var(--ds-ink-soft)]">
                               {user.email}
                             </p>
                           )}
@@ -410,7 +410,7 @@ const Headers = () => {
                       <Link
                         to="/user/home"
                         onClick={() => closeDropdown()}
-                        className={`mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50 ${focusRing}`}
+                        className={`mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--primaryColor)] hover:bg-[var(--ds-husk)] ${focusRing}`}
                       >
                         <IoPersonOutline
                           className="h-5 w-5 shrink-0"
@@ -435,7 +435,7 @@ const Headers = () => {
               ) : (
                 <Link
                   to="/login"
-                  className={`hidden h-10 items-center gap-1.5 rounded-full px-2.5 text-gray-800 transition-colors hover:bg-gray-100 lg:flex ${focusRing}`}
+                  className={`hidden h-10 items-center gap-1.5 rounded-full px-2.5 text-[var(--primaryColor)] transition-colors hover:bg-[var(--ds-husk)] lg:flex ${focusRing}`}
                   aria-label="Login or register"
                 >
                   <IoPersonOutline className="h-6 w-6" aria-hidden="true" />
@@ -453,7 +453,7 @@ const Headers = () => {
                   setIsSearchOpen(false);
                   setIsMenuOpen(true);
                 }}
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[22px] text-gray-800 transition-colors hover:bg-gray-100 lg:hidden ${focusRing}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[22px] text-[var(--primaryColor)] transition-colors hover:bg-[var(--ds-husk)] lg:hidden ${focusRing}`}
                 aria-label="Open menu"
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
@@ -504,7 +504,7 @@ const Headers = () => {
           }}
           onClick={handleMenuLinkClick}
         >
-          <div className="flex items-center justify-between border-b border-gray-100 p-4">
+          <div className="flex items-center justify-between border-b border-[var(--ds-chaff)] p-4">
             <Link
               to="/"
               aria-label={`${companyName} home`}
@@ -516,7 +516,7 @@ const Headers = () => {
               ref={mobileCloseRef}
               type="button"
               onClick={() => closeMenu()}
-              className={`flex h-10 w-10 items-center justify-center rounded-full text-2xl text-gray-800 hover:bg-gray-100 ${focusRing}`}
+              className={`flex h-10 w-10 items-center justify-center rounded-full text-2xl text-[var(--primaryColor)] hover:bg-[var(--ds-husk)] ${focusRing}`}
               aria-label="Close menu"
               tabIndex={isMenuOpen ? 0 : -1}
             >
@@ -524,7 +524,7 @@ const Headers = () => {
             </button>
           </div>
 
-          <div className="border-b border-gray-100 px-4 py-3">
+          <div className="border-b border-[var(--ds-chaff)] px-4 py-3">
             <HeaderSearch />
           </div>
 
@@ -532,7 +532,7 @@ const Headers = () => {
             <div className="px-4 pt-3">
               <Link
                 to="/user/wishlist"
-                className={`flex items-center gap-3 rounded-xl border border-gray-200 px-4 py-3 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 ${focusRing}`}
+                className={`flex items-center gap-3 rounded-xl border border-[var(--ds-chaff)] px-4 py-3 text-sm font-medium text-[var(--primaryColor)] transition-colors hover:bg-[var(--ds-husk)] ${focusRing}`}
                 aria-label={
                   wishlist.length > 0
                     ? `Wishlist, ${wishlist.length} saved items`
@@ -544,7 +544,7 @@ const Headers = () => {
                 {wishlist.length > 0 && (
                   <span
                     aria-hidden="true"
-                    className="primaryBgColor accentTextColor ml-auto flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold"
+                    className="bg-[var(--primaryColor)] text-white ml-auto flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold"
                   >
                     {wishlist.length}
                   </span>
@@ -554,7 +554,7 @@ const Headers = () => {
             <MobileMenu />
           </div>
 
-          <div className="border-t border-gray-100 p-4">
+          <div className="border-t border-[var(--ds-chaff)] p-4">
             {user ? (
               <button
                 type="button"
@@ -562,7 +562,7 @@ const Headers = () => {
                   setIsMenuOpen(false);
                   handleLogout();
                 }}
-                className={`primaryBgColor accentTextColor flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium ${focusRing}`}
+                className={`bg-[var(--primaryColor)] text-white flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium ${focusRing}`}
                 aria-label="Log out"
                 tabIndex={isMenuOpen ? 0 : -1}
               >
@@ -572,7 +572,7 @@ const Headers = () => {
             ) : (
               <Link
                 to="/login"
-                className={`primaryBgColor accentTextColor flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium ${focusRing}`}
+                className={`bg-[var(--primaryColor)] text-white flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium ${focusRing}`}
                 aria-label="Login or register"
                 tabIndex={isMenuOpen ? 0 : -1}
               >
@@ -608,16 +608,18 @@ const Headers = () => {
             transform: isCartMenuOpen ? 'translateX(0)' : 'translateX(100%)',
           }}
         >
-          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-4">
-            <h2 className="text-lg font-semibold text-gray-900">Your cart</h2>
-            <span className="text-sm text-gray-500">
+          <div className="flex items-center justify-between border-b border-[var(--ds-chaff)] px-4 py-4">
+            <h2 className="text-lg font-semibold text-[var(--primaryColor)]">
+              Your cart
+            </h2>
+            <span className="text-sm text-[var(--ds-ink-soft)]">
               {totalQuantity} {totalQuantity === 1 ? 'item' : 'items'}
             </span>
             <button
               ref={cartCloseRef}
               type="button"
               onClick={() => closeCart()}
-              className={`flex h-10 w-10 items-center justify-center rounded-full text-2xl text-gray-800 hover:bg-gray-100 ${focusRing}`}
+              className={`flex h-10 w-10 items-center justify-center rounded-full text-2xl text-[var(--primaryColor)] hover:bg-[var(--ds-husk)] ${focusRing}`}
               aria-label="Close cart"
               tabIndex={isCartMenuOpen ? 0 : -1}
             >

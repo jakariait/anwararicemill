@@ -2,12 +2,7 @@ import { useEffect } from 'react';
 import CarouselStore from '../store/CarouselStore.js';
 import FeatureStore from '../store/FeatureStore.js';
 import useProductStore from '../store/useProductStore.js';
-import ProductCarousel from '../component/componentGeneral/ProductCarousel.jsx';
 import Feature from '../component/componentGeneral/Feature.jsx';
-import ProductByFlag from '../component/componentGeneral/ProductByFlag.jsx';
-import CustomerFeedback from '@/component/componentGeneral/CustomerFeedback.jsx';
-import Brands from '@/component/componentGeneral/Brands.jsx';
-import ShopByCategory from '@/component/componentGeneral/ShopByCategory.jsx';
 import Hero from '@/component/componentGeneral/Hero.jsx';
 import Certificate from '#component/componentGeneral/Certificate.jsx';
 import Gallery from '#component/componentGeneral/Gallery.jsx';
@@ -27,10 +22,9 @@ const HomePage = () => {
 
   return (
     <>
-      <h1 className="sr-only">Welcome to Our Store</h1>
       <Hero />
-      <WhyAnowara />
       <Category />
+      <WhyAnowara />
       <Gallery
         showOnHome
         maxItems={6}

@@ -25,7 +25,7 @@ const ProductCarousel = () => {
   }, [CarouselStoreList]);
 
   const settings = {
-    dots: false, // Disable dots
+    dots: false,
     infinite: products.length > 1,
     speed: 500,
     slidesToShow: 1,
@@ -33,7 +33,7 @@ const ProductCarousel = () => {
     autoplay: products.length > 1,
     autoplaySpeed: 6000,
     pauseOnHover: false,
-    arrows: true,
+    arrows: products.length > 1,
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
   };
@@ -46,21 +46,34 @@ const ProductCarousel = () => {
 
   if (CarouselStoreListError) {
     return (
-      <div className="primaryTextColor  container md:mx-auto text-center p-3">
-        <h1 className={'p-44'}>
-          Something went wrong! Please try again later.
-        </h1>
-      </div>
-    ); // Display error message
+      <section aria-label="Promotions" className="py-10 sm:py-14">
+        <div className="ds-container">
+          <p className="rounded-2xl border border-[var(--ds-chaff)] bg-[var(--ds-husk)] px-4 py-6 text-center text-sm text-[var(--ds-ink-soft)]">
+            Promotions are temporarily unavailable. Please try again later.
+          </p>
+        </div>
+      </section>
+    );
   }
+
+  if (CarouselStoreListLoading) {
+    return (
+      <section aria-label="Promotions" className="py-10 sm:py-14">
+        <div className="ds-container">
+          <div className="overflow-hidden rounded-2xl border border-[var(--ds-chaff)]">
+            <Skeleton height={280} width="100%" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (products.length === 0) return null;
+
   return (
-    <div className="product-carousel xl:container xl:mx-auto pb-4 relative">
-      {CarouselStoreListLoading ? (
-        <>
-          <Skeleton height={400} width={'100%'} />
-        </>
-      ) : (
-        <>
+    <section aria-label="Promotions" className="py-10 sm:py-14">
+      <div className="ds-container">
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--ds-chaff)] bg-white shadow-[var(--ds-shadow-card)]">
           <Slider ref={sliderRef} {...settings}>
             {products.map((product, index) => {
               const isInternalLink = product.link?.startsWith('/');
@@ -78,19 +91,18 @@ const ProductCarousel = () => {
               );
             })}
           </Slider>
-        </>
-      )}
-    </div>
+        </div>
+      </div>
+    </section>
   );
 };
 
-// Custom Arrow Components
 const BannerSlide = ({ imgSrc, link, isInternalLink, alt, priority }) => {
   const image = (
     <ImageComponent
       imageName={imgSrc}
-      className="w-full h-full object-contain"
-      skeletonHeight={400}
+      className="w-full object-contain"
+      skeletonHeight={280}
       altName={alt}
       fetchpriority={priority ? 'high' : undefined}
     />
@@ -113,23 +125,28 @@ const BannerSlide = ({ imgSrc, link, isInternalLink, alt, priority }) => {
   );
 };
 
+const arrowBtn =
+  'absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[var(--primaryColor)] shadow-[0_6px_20px_-6px_rgba(0,0,0,0.25)] transition duration-200 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)] sm:grid';
+
 const CustomPrevArrow = ({ onClick }) => (
   <button
+    type="button"
     onClick={onClick}
-    className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black text-white p-2 rounded-full z-10"
-    aria-label="Previous slide"
+    aria-label="Previous banner"
+    className={`${arrowBtn} left-3`}
   >
-    <ChevronLeft size={30} />
+    <ChevronLeft className="size-5" aria-hidden="true" />
   </button>
 );
 
 const CustomNextArrow = ({ onClick }) => (
   <button
+    type="button"
     onClick={onClick}
-    className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black text-white p-2 rounded-full z-10"
-    aria-label="Next slide"
+    aria-label="Next banner"
+    className={`${arrowBtn} right-3`}
   >
-    <ChevronRight size={30} />
+    <ChevronRight className="size-5" aria-hidden="true" />
   </button>
 );
 

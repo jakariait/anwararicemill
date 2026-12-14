@@ -130,12 +130,106 @@
 /* Anowara rice mill — unified design system tokens */
 :root {
   /* ink / paddy come from --primaryColor / --secondaryColor (admin-configurable) */
-  --ds-rice: #ffffff;           /* page / card background — rice grain purity */
-  --ds-husk: #f1f5f2;           /* pale husk grey-green — muted section background */
-  --ds-chaff: #dbe4df;          /* pale husk-grey — borders and dividers */
-  --ds-jute: #b5892d;           /* jute sack gold — sparing decorative accent */
-  --ds-ink-soft: color-mix(in srgb, var(--primaryColor) 55%, white); /* muted body text */
-  --ds-paddy-soft: color-mix(in srgb, var(--secondaryColor) 12%, white); /* soft green wash */
+  --ds-rice: #ffffff; /* page / card background — rice grain purity */
+  --ds-husk: #f1f5f2; /* pale husk grey-green — muted section background */
+  --ds-chaff: #dbe4df; /* pale husk-grey — borders and dividers */
+  --ds-jute: #b5892d; /* jute sack gold — sparing decorative accent (ratings) */
+  --ds-ink-soft: color-mix(
+    in srgb,
+    var(--primaryColor) 75%,
+    white
+  ); /* muted body text — AA on rice & husk */
+  --ds-paddy-soft: color-mix(
+    in srgb,
+    var(--secondaryColor) 12%,
+    white
+  ); /* soft green wash */
+  --ds-green-ink: color-mix(
+    in srgb,
+    var(--secondaryColor) 85%,
+    black
+  ); /* accessible green: white-on-green & green-on-white */
+  --ds-sale: #b42318; /* discount badge */
+  --ds-shadow-card: 0 1px 2px rgb(16 24 40 / 0.05);
+  --ds-shadow-card-hover: 0 18px 32px -18px rgb(8 40 24 / 0.35);
+}
+
+@layer components {
+  /* Canonical page gutter — every band (header, section, footer) shares it */
+  .ds-container {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 80rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .ds-container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Buttons */
+  .ds-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .ds-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px var(--primaryColor);
+  }
+  .ds-btn-primary {
+    background-color: var(--ds-green-ink);
+    color: #fff;
+    box-shadow: 0 10px 22px -14px
+      color-mix(in srgb, var(--secondaryColor) 90%, black);
+  }
+  .ds-btn-primary:hover {
+    background-color: color-mix(in srgb, var(--secondaryColor) 78%, black);
+  }
+  .ds-btn-outline {
+    border: 1px solid color-mix(in srgb, var(--secondaryColor) 45%, white);
+    background-color: color-mix(in srgb, var(--secondaryColor) 8%, white);
+    color: var(--ds-green-ink);
+  }
+  .ds-btn-outline:hover {
+    background-color: var(--ds-green-ink);
+    border-color: var(--ds-green-ink);
+    color: #fff;
+  }
+
+  /* Card language */
+  .ds-card {
+    background-color: var(--ds-rice);
+    border: 1px solid var(--ds-chaff);
+    border-radius: 1rem;
+    box-shadow: var(--ds-shadow-card);
+  }
+  .ds-card-hover {
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .ds-card-hover:hover,
+  .group:hover .ds-card-hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--secondaryColor) 50%, white);
+    box-shadow: var(--ds-shadow-card-hover);
+  }
 }
 /* Using CSS variables for custom classes */
 .primaryBgColor {

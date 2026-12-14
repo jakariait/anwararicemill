@@ -60,7 +60,7 @@ const FreeDeliveryBar = () => {
   }
 
   return (
-    <div className="secondaryBgColor accentTextColor w-full py-2">
+    <div className="w-full bg-[var(--primaryColor)] py-2 text-white">
       <div className="flex items-center justify-center gap-2 px-4 text-center text-xs font-medium sm:text-sm">
         <Truck className="size-4 shrink-0" />
         <span>{message}</span>

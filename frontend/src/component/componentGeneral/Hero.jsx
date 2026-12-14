@@ -10,12 +10,16 @@ const PRODUCT_LIMIT = 5; // hero shows the first N active products
 
 const T = {
   order: 'অর্ডার করুন',
-  tag: 'মিল থেকে সরাসরি',
   h1a: 'তাজা চাল,',
   h1b: 'আপনার দরজায়।',
   sub: 'যত্নে প্রক্রিয়াজাত, ২৫ কেজির বস্তায়। খুচরা ও পাইকারি দুই ভাবেই।',
   browse: 'জাতগুলো দেখুন',
-  facts: ['২৫ কেজি বস্তা', 'খুচরা ও পাইকারি', 'দৈনিক উৎপাদন'],
+  facts: [
+    'মিল থেকে সরাসরি',
+    '২৫ কেজি বস্তা',
+    'খুচরা ও পাইকারি',
+    'দৈনিক উৎপাদন',
+  ],
   cta: 'দাম ও অর্ডার',
   selected: 'নির্বাচিত',
 };
@@ -107,38 +111,31 @@ export default function Hero() {
       `}</style>
 
       {/* Main */}
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pt-8 lg:grid-cols-2 lg:items-center lg:pt-16">
+      <div className="ds-container relative grid gap-10 pt-8 lg:grid-cols-2 lg:items-center lg:pt-16">
         <div className="relative z-10">
-          <p className="flex items-center gap-3 text-[var(--secondaryColor)]">
-            <span className="h-px w-14 bg-[var(--secondaryColor)]" />
-            {t.tag}
-          </p>
-          <h1 className="mt-5 text-5xl font-bold italic leading-[1.15] sm:text-7xl">
+          <h1 className="text-5xl font-bold italic leading-[1.15] sm:text-7xl">
             {t.h1a}
             <br />
             <span className="text-[var(--secondaryColor)]">{t.h1b}</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg text-[var(--primaryColor)]/75">
+          <p className="mt-5 max-w-md text-lg text-[var(--ds-ink-soft)]">
             {t.sub}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              to="/shop"
-              className="rounded-full bg-[var(--secondaryColor)] px-7 py-3.5 font-semibold text-white shadow-lg shadow-[var(--secondaryColor)]/30 hover:opacity-90"
-            >
+            <Link to="/shop" className="ds-btn ds-btn-primary">
               {t.order}
             </Link>
-            <Link
-              to="/shop"
-              className="rounded-full border border-[var(--primaryColor)]/20 px-7 py-3.5 font-semibold hover:bg-white/60"
-            >
+            <Link to="/shop" className="ds-btn ds-btn-outline">
               {t.browse}
             </Link>
           </div>
-          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--primaryColor)]/70">
+          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--ds-ink-soft)]">
             {t.facts.map((f) => (
-              <li key={f}>
-                <span className="mr-2 text-[var(--secondaryColor)]">◆</span>
+              <li key={f} className="flex items-center gap-2">
+                <span
+                  aria-hidden
+                  className="inline-block size-1.5 shrink-0 rounded-full bg-[var(--ds-green-ink)]"
+                />
                 {f}
               </li>
             ))}
@@ -183,9 +180,9 @@ export default function Hero() {
               <article
                 key={`card-${v._id || v.slug}`}
                 aria-live="polite"
-                className="hero-card absolute -bottom-6 right-0 w-72 rounded-2xl bg-white p-5 shadow-2xl"
+                className="hero-card ds-card absolute -bottom-6 right-0 w-72 p-5 shadow-2xl"
               >
-                <div className="flex justify-between text-sm text-[var(--secondaryColor)]">
+                <div className="flex justify-between text-sm text-[var(--ds-ink-soft)]">
                   <span>{BRAND}™</span>
                   <span>
                     {num(activeIndex + 1)} / {num(count)}
@@ -193,15 +190,15 @@ export default function Hero() {
                 </div>
                 <h2 className="mt-1 text-2xl font-bold italic">{v.name}</h2>
                 {desc && (
-                  <p className="mt-2 line-clamp-2 text-sm text-[var(--primaryColor)]/70">
+                  <p className="mt-2 line-clamp-2 text-sm text-[var(--ds-ink-soft)]">
                     {desc}
                   </p>
                 )}
                 {price && (
-                  <p className="mt-2 text-lg font-bold text-[var(--secondaryColor)]">
+                  <p className="mt-2 text-lg font-bold text-[var(--ds-green-ink)]">
                     ৳{fmtPrice(price.price)}
                     {price.original != null && (
-                      <s className="ml-2 text-sm font-normal text-[var(--primaryColor)]/50">
+                      <s className="ml-2 text-sm font-normal text-[var(--ds-ink-soft)]">
                         ৳{fmtPrice(price.original)}
                       </s>
                     )}
@@ -209,7 +206,7 @@ export default function Hero() {
                 )}
                 <Link
                   to={v.slug ? `/product/${v.slug}` : '/shop'}
-                  className="mt-3 inline-block text-sm font-semibold"
+                  className="mt-3 inline-block text-sm font-semibold text-[var(--primaryColor)] underline decoration-[var(--ds-chaff)] underline-offset-4 hover:text-[var(--ds-green-ink)] hover:decoration-[var(--ds-green-ink)]"
                 >
                   {t.cta}
                 </Link>
@@ -220,7 +217,7 @@ export default function Hero() {
       </div>
 
       {/* Product tiles */}
-      <div className="relative mx-auto mt-16 grid max-w-7xl grid-cols-2 gap-3 px-5 pb-10 sm:grid-cols-5">
+      <div className="ds-container relative mt-16 grid grid-cols-2 gap-3 pb-10 sm:grid-cols-5">
         {count > 0
           ? products.map((item, i) => {
               const on = i === activeIndex;
@@ -229,11 +226,11 @@ export default function Hero() {
                   key={item._id || item.slug}
                   onClick={() => setActive(i)}
                   aria-pressed={on}
-                  className={`relative overflow-hidden rounded-2xl border p-4 text-left transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primaryColor)] ${on ? '-translate-y-1 border-[var(--secondaryColor)]/50 bg-white shadow-xl' : 'border-white/60 bg-white/30 hover:bg-white/50'}`}
+                  className={`relative overflow-hidden rounded-2xl border p-4 text-left transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)] ${on ? '-translate-y-1 border-[var(--secondaryColor)]/50 bg-white shadow-xl' : 'border-white/60 bg-white/30 hover:bg-white/50'}`}
                 >
                   <span
                     aria-hidden
-                    className={`absolute left-3 top-1/2 h-7 w-2 -translate-y-1/2 rounded-full transition-colors ${on ? 'bg-[var(--secondaryColor)]' : 'bg-white/80'}`}
+                    className={`absolute left-3 top-1/2 h-7 w-2 -translate-y-1/2 rounded-full transition-colors ${on ? 'bg-[var(--ds-green-ink)]' : 'bg-white/80'}`}
                   />
                   <span
                     className="block truncate pl-5 text-xl font-bold italic"
@@ -241,14 +238,14 @@ export default function Hero() {
                   >
                     {item.name}
                   </span>
-                  <span className="block pl-5 text-sm text-[var(--primaryColor)]/60">
+                  <span className="block pl-5 text-sm text-[var(--ds-ink-soft)]">
                     {num(i + 1)}
                     {on ? ` · ${t.selected}` : ''}
                   </span>
                   {on && (
                     <span
                       key={`bar-${activeIndex}`}
-                      className="hero-fill absolute bottom-0 left-4 h-1 rounded-full bg-[var(--secondaryColor)]"
+                      className="hero-fill absolute bottom-0 left-4 h-1 rounded-full bg-[var(--ds-green-ink)]"
                     />
                   )}
                 </button>
