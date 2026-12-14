@@ -116,7 +116,7 @@ const ProductGallery = ({
                 <ImageComponent
                   imageName={images[index]}
                   altName={productName}
-                  className="w-full aspect-square object-cover"
+                  className="w-full aspect-square object-contain"
                   skeletonHeight={400}
                 />
                 <button

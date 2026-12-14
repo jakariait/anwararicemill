@@ -17,7 +17,7 @@ const Category = () => {
   if (loading || !homeCategories.length) return null;
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-10 sm:py-14 brandGradientBg">
       <div className="ds-container">
         <SectionHeading
           id="category-heading"

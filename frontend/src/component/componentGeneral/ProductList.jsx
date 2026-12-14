@@ -95,10 +95,10 @@ const ProductList = ({ products, showPrice = false, showBuyNow = false }) => {
               className="relative mt-10 block sm:mt-12"
               aria-label={product.name}
             >
-              <div className="flex  items-center justify-center ">
+              <div className="flex aspect-square items-center justify-center ">
                 <ImageComponent
                   imageName={product.thumbnailImage}
-                  className="max-h-full max-w-full object-contain drop-shadow-md "
+                  className="max-h-full max-w-full object-contain  "
                   altName={product.name}
                   skeletonHeight={250}
                 />

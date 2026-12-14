@@ -69,7 +69,7 @@ const Certificate = () => {
   return (
     <section
       aria-labelledby="certificate-heading"
-      className="relative overflow-hidden py-10 sm:py-14 bg-[var(--ds-rice)]"
+      className="relative brandGradientBg overflow-hidden py-10 sm:py-14 bg-[var(--ds-rice)]"
     >
       <style>{`
         @keyframes certIn { from { opacity: 0; transform: translateY(20px) scale(.97); } to { opacity: 1; transform: none; } }

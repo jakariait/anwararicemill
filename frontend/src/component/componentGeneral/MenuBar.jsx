@@ -1,108 +1,22 @@
 import { useState, memo, useRef, useCallback, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { FaAngleDown } from 'react-icons/fa6';
-import useCategoryStore from '../../store/useCategoryStore.js';
-import useSubCategoryStore from '../../store/useSubCategoryStore.js';
-import useChildCategoryStore from '../../store/useChildCategoryStore.js';
+import { NAV_LINKS, MORE_LINKS } from './navLinks.js';
 
 const MenuBar = () => {
-  const { categories } = useCategoryStore();
-  const { subCategories } = useSubCategoryStore();
-  const { childCategories } = useChildCategoryStore();
-  const location = useLocation();
-
-  // Build query string helper
-  const buildQueryString = useCallback((params) => {
-    const urlParams = new URLSearchParams();
-    Object.entries(params).forEach(([key, value]) => {
-      if (value) urlParams.set(key, value);
-    });
-    return urlParams.toString();
-  }, []);
-
-  // Check if current route matches to prevent unnecessary navigation
-  const isCurrentRoute = useCallback(
-    (queryParams) => {
-      const currentParams = new URLSearchParams(location.search);
-      const newParams = new URLSearchParams(queryParams);
-
-      // Compare relevant parameters
-      return (
-        currentParams.get('category') === newParams.get('category') &&
-        currentParams.get('subcategory') === newParams.get('subcategory') &&
-        currentParams.get('childCategory') === newParams.get('childCategory')
-      );
-    },
-    [location.search],
-  );
-
   return (
     <nav aria-label="Primary" className="min-w-0">
       <ul className="flex items-center justify-center gap-0.5 xl:gap-1">
-        <MenuItem
-          label={
-            <Link to="/" className="block">
-              Home
-            </Link>
-          }
-        />
-        <MenuItem
-          label={
-            <Link to="/shop" className="block">
-              Shop
-            </Link>
-          }
-        />
-
-        {categories?.length ? (
-          categories
-            .filter((category) => category.showOnNavbar)
-            .map((category) => {
-              const categoryQuery = buildQueryString({
-                category: category.name,
-              });
-              const categoryPath = `/shop?${categoryQuery}`;
-              const hasSubCategories =
-                Array.isArray(subCategories) &&
-                subCategories.some(
-                  (subCat) =>
-                    subCat?.category?._id === category._id && subCat.isActive,
-                );
-
-              return (
-                <MenuItem
-                  key={category._id}
-                  label={
-                    <Link
-                      to={categoryPath}
-                      className="flex items-center gap-1 whitespace-nowrap"
-                      onClick={(e) => {
-                        // Prevent navigation if already on this category
-                        if (isCurrentRoute(categoryQuery)) {
-                          e.preventDefault();
-                        }
-                      }}
-                    >
-                      {category.name}
-                      {hasSubCategories && <FaAngleDown />}
-                    </Link>
-                  }
-                >
-                  {hasSubCategories && (
-                    <SubMenu
-                      subCategories={subCategories}
-                      categoryId={category._id}
-                      childCategories={childCategories}
-                      buildQueryString={buildQueryString}
-                      isCurrentRoute={isCurrentRoute}
-                    />
-                  )}
-                </MenuItem>
-              );
-            })
-        ) : (
-          <MenuItem label={<span></span>} />
-        )}
+        {NAV_LINKS.map((item) => (
+          <MenuItem
+            key={item.name}
+            label={
+              <Link to={item.path} className="block">
+                {item.name}
+              </Link>
+            }
+          />
+        ))}
 
         <MenuItem
           label={
@@ -111,17 +25,7 @@ const MenuBar = () => {
             </div>
           }
         >
-          <SubMenu
-            items={[
-              { name: 'About Us', path: '/about' },
-              { name: 'FAQ', path: '/faqs' },
-              { name: 'Privacy Policy', path: '/privacypolicy' },
-              { name: 'Refund Policy', path: '/refundpolicy' },
-              { name: 'Terms of Services', path: '/termofservice' },
-              { name: 'Blog', path: '/blog' },
-              { name: 'Contact', path: '/contact-us' },
-            ]}
-          />
+          <SubMenu items={MORE_LINKS} />
         </MenuItem>
       </ul>
     </nav>
@@ -129,15 +33,13 @@ const MenuBar = () => {
 };
 
 // ✅ Optimized MenuItem Component with better hover handling
-const MenuItem = memo(({ label, children }) => {
+const MenuItem = memo(function MenuItem({ label, children }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isHovering, setIsHovering] = useState(false);
   const timerRef = useRef(null);
   const menuRef = useRef(null);
 
   const closeMenu = useCallback(() => {
     setIsOpen(false);
-    setIsHovering(false);
   }, []);
 
   const openMenu = useCallback(() => {
@@ -146,7 +48,6 @@ const MenuItem = memo(({ label, children }) => {
       timerRef.current = null;
     }
     setIsOpen(true);
-    setIsHovering(true);
   }, []);
 
   const handleMouseEnter = useCallback(() => {
@@ -213,112 +114,21 @@ const MenuItem = memo(({ label, children }) => {
 });
 
 // ✅ Optimized SubMenu Component using Links instead of navigate
-const SubMenu = memo(
-  ({
-    subCategories,
-    categoryId,
-    childCategories,
-    items,
-    buildQueryString,
-    isCurrentRoute,
-  }) => {
-    const filteredSubCategories = Array.isArray(subCategories)
-      ? subCategories.filter(
-          (subCategory) => subCategory?.category?._id === categoryId,
-        )
-      : [];
-
-    return (
-      <ul className="text-gray-800">
-        {filteredSubCategories
-          .filter((subCategory) => subCategory.isActive)
-          .map((subCategory) => {
-            const subCategoryQuery = buildQueryString({
-              subcategory: subCategory.slug,
-            });
-            const subCategoryPath = `/shop?${subCategoryQuery}`;
-
-            return (
-              <li key={subCategory._id} className="px-1 py-0.5">
-                <Link
-                  to={subCategoryPath}
-                  className="block w-full rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-150 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]"
-                  onClick={(e) => {
-                    if (isCurrentRoute && isCurrentRoute(subCategoryQuery)) {
-                      e.preventDefault();
-                    }
-                  }}
-                >
-                  {subCategory.name}
-                </Link>
-                <ChildSubMenu
-                  subCategoryId={subCategory._id}
-                  childCategories={childCategories}
-                  buildQueryString={buildQueryString}
-                  isCurrentRoute={isCurrentRoute}
-                />
-              </li>
-            );
-          })}
-
-        {items?.map((item, index) => (
-          <li key={index} className="px-1 py-0.5">
-            <Link
-              to={item.path}
-              className="block w-full rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-150 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]"
-            >
-              {item.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    );
-  },
-);
-
-// ✅ Optimized ChildSubMenu Component using Links
-const ChildSubMenu = memo(
-  ({ childCategories, subCategoryId, buildQueryString, isCurrentRoute }) => {
-    const filteredChildCategories = Array.isArray(childCategories)
-      ? childCategories.filter(
-          (childCategory) =>
-            String(
-              childCategory?.subCategory?._id || childCategory?.subCategory,
-            ) === String(subCategoryId),
-        )
-      : [];
-
-    if (filteredChildCategories.length === 0) return null;
-
-    return (
-      <ul className="ml-4">
-        {filteredChildCategories
-          .filter((childCategory) => childCategory.isActive)
-          .map((childCategory) => {
-            const childCategoryQuery = buildQueryString({
-              childCategory: childCategory.slug,
-            });
-            const childCategoryPath = `/shop?${childCategoryQuery}`;
-
-            return (
-              <li key={childCategory._id} className="px-1 py-0.5">
-                <Link
-                  to={childCategoryPath}
-                  className="block w-full rounded-lg px-3 py-1.5 text-left text-sm text-gray-600 transition-colors duration-150 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]"
-                  onClick={(e) => {
-                    if (isCurrentRoute && isCurrentRoute(childCategoryQuery)) {
-                      e.preventDefault();
-                    }
-                  }}
-                >
-                  {childCategory.name}
-                </Link>
-              </li>
-            );
-          })}
-      </ul>
-    );
-  },
-);
+const SubMenu = memo(function SubMenu({ items }) {
+  return (
+    <ul className="text-gray-800">
+      {items?.map((item) => (
+        <li key={item.name} className="px-1 py-0.5">
+          <Link
+            to={item.path}
+            className="block w-full rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-150 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]"
+          >
+            {item.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+});
 
 export default MenuBar;

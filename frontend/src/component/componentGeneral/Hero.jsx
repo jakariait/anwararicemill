@@ -168,11 +168,11 @@ export default function Hero() {
               <div className="absolute inset-0 grid place-items-center">
                 <div
                   key={`main-${v._id || v.slug}`}
-                  className="hero-circle aspect-square w-[72%] max-w-[420px] overflow-hidden rounded-full shadow-2xl ring-4 ring-white/60"
+                  className="hero-circle aspect-square w-[72%] max-w-[420px] overflow-hidden rounded-full bg-white/40 p-8 shadow-2xl ring-4 ring-white/60 sm:p-10"
                 >
                   <ProductImage
                     product={v}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               </div>

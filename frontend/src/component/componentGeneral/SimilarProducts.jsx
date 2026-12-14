@@ -41,7 +41,7 @@ const SimilarProducts = ({ categoryId, productId }) => {
       <div className={'xl:container xl:mx-auto md:p-3 mt-4'}>
         <h1
           className={
-            'text-2xl bg-gray-100 py-2  text-center secondaryTextColor'
+            'text-2xl bg-gray-100 py-2 mb-5 text-center secondaryTextColor'
           }
         >
           You May Also Like

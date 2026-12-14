@@ -9,6 +9,7 @@ import Gallery from '#component/componentGeneral/Gallery.jsx';
 import WhyAnowara from '#component/componentGeneral/WhyAnowara.jsx';
 import Category from '#component/componentGeneral/Category.jsx';
 import HomePageProducts from '#component/componentGeneral/HomePageProducts.jsx';
+import ProductionProcess from '#component/componentGeneral/ProductionProcess.jsx';
 
 const HomePage = () => {
   const { CarouselStoreListRequest } = CarouselStore();
@@ -25,6 +26,7 @@ const HomePage = () => {
     <>
       <Hero />
       <WhyAnowara />
+      <ProductionProcess />
       <Category />
       <HomePageProducts />
       <Gallery
