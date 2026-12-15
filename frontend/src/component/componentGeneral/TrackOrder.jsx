@@ -311,24 +311,6 @@ const TrackOrder = () => {
                   </span>
                 </div>
 
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Shipping</span>
-                  <span className="text-gray-900 font-semibold">
-                    {formatPrice(order.deliveryCharge || 0)}
-                  </span>
-                </div>
-
-                {order.promoCode && (
-                  <div className="flex justify-between text-sm bg-green-50 p-2 rounded border border-green-200">
-                    <span className="text-gray-600">
-                      Promo Code ({order.promoCode})
-                    </span>
-                    <span className="text-green-600 font-semibold">
-                      -{formatPrice(order.discount || 0)}
-                    </span>
-                  </div>
-                )}
-
                 <div className="border-t border-gray-200 pt-3 flex justify-between">
                   <span className="text-gray-900 font-bold">Total Amount</span>
                   <span className="text-xl font-bold text-green-600">
@@ -427,23 +409,7 @@ const TrackOrder = () => {
                 <Truck size={20} className="mr-2 text-blue-600" />
                 Delivery Information
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
-                  <p className="text-gray-600 text-sm font-medium mb-2">
-                    Delivery Type
-                  </p>
-                  <p className="text-gray-900 font-bold text-lg capitalize">
-                    {order.deliveryType || 'Home Delivery'}
-                  </p>
-                </div>
-                <div className="bg-green-50 p-6 rounded-lg border border-green-200">
-                  <p className="text-gray-600 text-sm font-medium mb-2">
-                    Delivery Charge
-                  </p>
-                  <p className="text-green-600 font-bold text-lg">
-                    {formatPrice(order.deliveryCharge || 0)}
-                  </p>
-                </div>
+              <div className="grid grid-cols-1 gap-6">
                 <div className="bg-purple-50 p-6 rounded-lg border border-purple-200">
                   <p className="text-gray-600 text-sm font-medium mb-2">
                     Total Items

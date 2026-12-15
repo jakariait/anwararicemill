@@ -249,28 +249,6 @@ const ThankYou = () => {
 
           {/* Right Column - Order Summary */}
           <div className="lg:col-span-1">
-            {/* Shipping Method */}
-            <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
-                <Truck size={20} className="mr-2 text-blue-600" />
-                Delivery Details
-              </h2>
-              <div className="space-y-4">
-                <div>
-                  <p className="text-gray-600 text-sm">Shipping Method</p>
-                  <p className="text-gray-900 font-semibold capitalize">
-                    {order?.deliveryType || 'Standard Delivery'}
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-gray-200">
-                  <p className="text-gray-600 text-sm">Delivery Charge</p>
-                  <p className="text-gray-900 font-semibold">
-                    ৳ {order?.deliveryCharge?.toFixed(2)}
-                  </p>
-                </div>
-              </div>
-            </div>
-
             {/* Order Summary */}
             <div className="bg-white rounded-lg shadow-md p-6 sticky top-6">
               <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center">
@@ -324,24 +302,6 @@ const ThankYou = () => {
                     <span className="text-gray-600">Tax (VAT)</span>
                     <span className="text-gray-900 font-semibold">
                       ৳ {order?.vat?.toFixed(2)}
-                    </span>
-                  </div>
-                )}
-
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Shipping</span>
-                  <span className="text-gray-900 font-semibold">
-                    ৳ {order?.deliveryCharge?.toFixed(2)}
-                  </span>
-                </div>
-
-                {order?.promoCode && (
-                  <div className="flex justify-between text-sm bg-green-50 p-2 rounded">
-                    <span className="text-gray-600">
-                      Promo Code ({order?.promoCode})
-                    </span>
-                    <span className="text-green-600 font-semibold">
-                      -৳ {order?.discount?.toFixed(2)}
                     </span>
                   </div>
                 )}

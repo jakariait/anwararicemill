@@ -4,12 +4,9 @@ const OrderSummary = ({
   totalItems,
   totalAmount,
   rewardPointsUsed,
-  actualShippingCost,
   grandTotal,
   formattedTotalAmount,
   showRewardPoints,
-  discount,
-  appliedCoupon,
   vatAmount,
   vatPercentage,
 }) => {
@@ -34,23 +31,6 @@ const OrderSummary = ({
             <div>{rewardPointsUsed}</div>
           </div>
         )}
-
-        {discount > 0 && (
-          <div className="flex justify-between">
-            <span>
-              Coupon Discount{' '}
-              <span className={'text-xs'}>({appliedCoupon.code})</span>
-            </span>
-            <span className="text-green-600">
-              -Tk. {formattedTotalAmount(discount)}
-            </span>
-          </div>
-        )}
-
-        <div className="flex justify-between">
-          <div>Shipping:</div>
-          <div>Tk. {formattedTotalAmount(actualShippingCost)}</div>
-        </div>
 
         {vatPercentage > 0 && (
           <div className="flex justify-between">

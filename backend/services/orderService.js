@@ -155,7 +155,9 @@ const createOrder = async (orderData, userId) => {
     const freeDeliveryThreshold = freeDelivery ? freeDelivery.value : 0;
 
     const deliveryCharge =
-      hasFreeShippingProduct || (freeDeliveryThreshold > 0 && subtotal >= freeDeliveryThreshold)
+      orderData.noShippingCharge ||
+      hasFreeShippingProduct ||
+      (freeDeliveryThreshold > 0 && subtotal >= freeDeliveryThreshold)
         ? 0
         : shippingMethod.value;
 

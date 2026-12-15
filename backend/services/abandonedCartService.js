@@ -238,7 +238,10 @@ const convertToOrder = async (cartId, orderData) => {
     const freeDeliveryThreshold = freeDelivery ? freeDelivery.value : 0;
 
     const deliveryCharge =
-      freeDeliveryThreshold > 0 && subtotal >= freeDeliveryThreshold ? 0 : shippingMethod.value;
+      orderData.noShippingCharge ||
+      (freeDeliveryThreshold > 0 && subtotal >= freeDeliveryThreshold)
+        ? 0
+        : shippingMethod.value;
 
     const vat = (subtotal * vatPercent) / 100;
     const totalAmount = subtotal + vat + deliveryCharge;

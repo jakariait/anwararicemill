@@ -52,30 +52,6 @@ const OrderDetailsByNo = () => {
     }
   };
 
-  const getPaymentMethodText = (paymentMethod) => {
-    switch (paymentMethod) {
-      case 'cash_on_delivery':
-        return 'Cash on Delivery';
-      case 'bkash':
-        return 'bKash';
-      case 'nagad':
-        return 'Nagad';
-      case 'card':
-        return 'Card';
-      default:
-        return 'Unknown Method';
-    }
-  };
-
-  const getDeliveryMethodText = (deliveryMethod) => {
-    switch (deliveryMethod) {
-      case 'home_delivery':
-        return 'Home Delivery';
-      default:
-        return 'Unknown Method';
-    }
-  };
-
   // Helper function to get variant display name from attributes
   const getVariantDisplayName = (variant) => {
     if (!variant) return 'N/A';
@@ -168,10 +144,6 @@ const OrderDetailsByNo = () => {
               </span>
             </p>
             <p>
-              <strong>Payment Method:</strong>{' '}
-              {getPaymentMethodText(order.paymentMethod)}
-            </p>
-            <p>
               <strong>Payment Status:</strong>{' '}
               <span
                 style={{
@@ -185,11 +157,6 @@ const OrderDetailsByNo = () => {
               >
                 {paymentStatusColor.text}
               </span>
-            </p>
-
-            <p>
-              <strong>Delivery Method:</strong>{' '}
-              {getDeliveryMethodText(order.deliveryMethod)}
             </p>
           </div>
         </div>
@@ -251,10 +218,8 @@ const OrderDetailsByNo = () => {
 
         <div className="flex flex-col gap-2 items-end">
           <p>Sub-total: Tk. {(order.subtotalAmount ?? 0).toFixed(2)}</p>
-          <p>Promo Discount: Tk. {(order.promoDiscount ?? 0).toFixed(2)}</p>
           <p>Reward Points Used: {order.rewardPointsUsed || 0}</p>
           <p>VAT/TAX: Tk. {(order.vat ?? 0).toFixed(2)}</p>
-          <p>Delivery Charge: Tk. {(order.deliveryCharge ?? 0).toFixed(2)}</p>
           <p>
             Special Discount Amount: Tk.{' '}
             {(order.specialDiscount ?? 0).toFixed(2)}

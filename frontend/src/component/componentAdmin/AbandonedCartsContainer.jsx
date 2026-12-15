@@ -375,6 +375,7 @@ const ConvertToOrderDialog = ({
     address: '',
     shippingId: '',
     paymentMethod: 'cash_on_delivery',
+    noShippingCharge: true,
     specialDiscount: 0,
   });
 
@@ -387,6 +388,7 @@ const ConvertToOrderDialog = ({
         address: cart.address || '',
         shippingId: shippingOptions[0]?._id || '',
         paymentMethod: 'cash_on_delivery',
+        noShippingCharge: true,
         specialDiscount: 0,
       });
     }
@@ -464,44 +466,6 @@ const ConvertToOrderDialog = ({
             {!formData.address.trim() && (
               <p className="text-xs text-destructive">Address is required</p>
             )}
-          </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Shipping Method</label>
-            <Select
-              value={formData.shippingId}
-              onValueChange={(value) =>
-                setFormData((prev) => ({ ...prev, shippingId: value }))
-              }
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Select shipping method" />
-              </SelectTrigger>
-              <SelectContent>
-                {shippingOptions.map((option) => (
-                  <SelectItem key={option._id} value={option._id}>
-                    {option.name} - Tk.{option.value}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
-            <label className="text-sm font-medium">Payment Method</label>
-            <Select
-              value={formData.paymentMethod}
-              onValueChange={(value) =>
-                setFormData((prev) => ({ ...prev, paymentMethod: value }))
-              }
-            >
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="cash_on_delivery">
-                  Cash on Delivery
-                </SelectItem>
-              </SelectContent>
-            </Select>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium">Special Discount</label>

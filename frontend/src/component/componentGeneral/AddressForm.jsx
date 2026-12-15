@@ -28,7 +28,6 @@ const AddressForm = forwardRef(({ user, onAddressChange }, ref) => {
     fullName: '',
     phone: '',
     address: '',
-    email: '',
   });
 
   useEffect(() => {
@@ -37,7 +36,6 @@ const AddressForm = forwardRef(({ user, onAddressChange }, ref) => {
         fullName: user.fullName || '',
         phone: user.phone || '',
         address: user.address || '',
-        email: user.email || '',
       });
     }
   }, [user]);
@@ -135,9 +133,7 @@ const AddressForm = forwardRef(({ user, onAddressChange }, ref) => {
             }`}
             required
             aria-invalid={showPhoneError}
-            aria-describedby={
-              showPhoneError ? 'phone-error' : 'phone-helper'
-            }
+            aria-describedby={showPhoneError ? 'phone-error' : 'phone-helper'}
             value={formData.phone}
             onChange={handleChange}
             onBlur={() => setPhoneTouched(true)}
@@ -202,21 +198,6 @@ const AddressForm = forwardRef(({ user, onAddressChange }, ref) => {
           className="py-2 px-4 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:primaryRingColor transition placeholder:text-sm"
           required
           value={formData.address}
-          onChange={handleChange}
-        />
-      </div>
-
-      {/* Email */}
-      <div className="flex flex-col gap-2">
-        <h2>
-          Email <span className="text-sm">(Optional)</span>
-        </h2>
-        <input
-          name="email"
-          type="email"
-          placeholder="ex example@email.com"
-          className="py-2 px-4 w-full border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:primaryRingColor transition placeholder:text-sm"
-          value={formData.email}
           onChange={handleChange}
         />
       </div>

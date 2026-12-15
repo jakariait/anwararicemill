@@ -30,28 +30,11 @@ const PAYMENT_STATUS_META = {
   },
 };
 
-const PAYMENT_METHOD_TEXT = {
-  cash_on_delivery: 'Cash on Delivery',
-  bkash: 'bKash',
-  nagad: 'Nagad',
-  card: 'Card',
-};
-
-const DELIVERY_METHOD_TEXT = {
-  home_delivery: 'Home Delivery',
-};
-
 const getPaymentStatusMeta = (status) =>
   PAYMENT_STATUS_META[status] ?? {
     label: 'Unknown',
     className: 'border-border bg-muted text-muted-foreground',
   };
-
-const getPaymentMethodText = (method) =>
-  PAYMENT_METHOD_TEXT[method] ?? 'Unknown Method';
-
-const getDeliveryMethodText = (method) =>
-  DELIVERY_METHOD_TEXT[method] ?? 'Unknown Method';
 
 const formatMoney = (value) =>
   Number(value ?? 0).toLocaleString(undefined, {
@@ -231,12 +214,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
     );
     const shippingMobile = escapeHtml(order?.shippingInfo?.mobileNo || 'N/A');
     const shippingEmail = escapeHtml(order?.shippingInfo?.email || 'N/A');
-    const paymentMethod = escapeHtml(
-      getPaymentMethodText(order?.paymentMethod),
-    );
-    const deliveryMethod = escapeHtml(
-      getDeliveryMethodText(order?.deliveryMethod),
-    );
     const paymentId = escapeHtml(order?.paymentId || '');
     const transId = escapeHtml(order?.transId || '');
     const dueAmount = Number(order?.dueAmount ?? 0);
@@ -300,16 +277,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
       summaryRow('Sub-total', `Tk. ${formatMoney(order?.subtotalAmount)}`),
     ];
 
-    if ((order?.promoDiscount ?? 0) > 0) {
-      summaryRows.push(
-        summaryRow(
-          'Promo discount',
-          `Tk. ${formatMoney(order?.promoDiscount)}`,
-          'discount',
-        ),
-      );
-    }
-
     if ((order?.rewardPointsUsed ?? 0) > 0) {
       summaryRows.push(
         summaryRow('Reward points used', order?.rewardPointsUsed ?? 0),
@@ -321,13 +288,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
         summaryRow('VAT / tax', `Tk. ${formatMoney(order?.vat)}`),
       );
     }
-
-    summaryRows.push(
-      summaryRow(
-        'Delivery charge',
-        `Tk. ${formatMoney(order?.deliveryCharge)}`,
-      ),
-    );
 
     if ((order?.specialDiscount ?? 0) > 0) {
       summaryRows.push(
@@ -497,8 +457,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
         <div class="info-list">
           <div class="info-pair"><span class="label">Order no.</span><span class="value">#${orderNo}</span></div>
           <div class="info-pair"><span class="label">Order date</span><span class="value">${orderDate}</span></div>
-          <div class="info-pair"><span class="label">Payment</span><span class="value">${paymentMethod}</span></div>
-          <div class="info-pair"><span class="label">Delivery</span><span class="value">${deliveryMethod}</span></div>
           ${paymentId ? `<div class="info-pair"><span class="label">Payment ID</span><span class="value">${paymentId}</span></div>` : ''}
           ${transId ? `<div class="info-pair"><span class="label">Transaction ID</span><span class="value">${transId}</span></div>` : ''}
         </div>
@@ -670,10 +628,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
                   </Badge>
                 </dd>
               </div>
-              <MetaRow
-                label="Payment Method"
-                value={getPaymentMethodText(order.paymentMethod)}
-              />
               <div className="flex items-center justify-between gap-4 md:justify-end md:gap-3">
                 <dt className="text-muted-foreground">Payment Status</dt>
                 <dd>
@@ -688,10 +642,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
               {order.transId && (
                 <MetaRow label="Transaction ID" value={order.transId} />
               )}
-              <MetaRow
-                label="Delivery Method"
-                value={getDeliveryMethodText(order.deliveryMethod)}
-              />
               {(order.updatedByName || order.updatedBy) && (
                 <MetaRow
                   label="Last Updated By"
@@ -977,12 +927,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
                 label="Sub-total"
                 value={`Tk. ${formatMoney(order?.subtotalAmount)}`}
               />
-              {(order?.promoDiscount ?? 0) > 0 && (
-                <SummaryRow
-                  label="Promo Discount"
-                  value={`Tk. ${formatMoney(order?.promoDiscount)}`}
-                />
-              )}
               {(order?.rewardPointsUsed ?? 0) > 0 && (
                 <SummaryRow
                   label="Reward Points Used"
@@ -995,10 +939,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
                   value={`Tk. ${formatMoney(order?.vat)}`}
                 />
               )}
-              <SummaryRow
-                label="Delivery Charge"
-                value={`Tk. ${formatMoney(order?.deliveryCharge)}`}
-              />
               {(order?.specialDiscount ?? 0) > 0 && (
                 <SummaryRow
                   label="Special Discount"

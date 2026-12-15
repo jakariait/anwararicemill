@@ -39,11 +39,9 @@ import {
   X,
   User,
   ShoppingCart,
-  Truck,
   StickyNote,
   Layers,
   RefreshCw,
-  CreditCard,
   MapPin,
   Mail,
   Clock,
@@ -153,22 +151,17 @@ const AdminNewOrderCreate = () => {
 
   const [orderItems, setOrderItems] = useState([]);
 
-  const hasFreeShippingProduct = orderItems.some((item) => item.freeShipping);
-
   const [shippingOptions, setShippingOptions] = useState([]);
-  const [selectedShipping, setSelectedShipping] = useState(null);
-  const [paymentMethod, setPaymentMethod] = useState('cash_on_delivery');
+  const paymentMethod = 'cash_on_delivery';
   const [paymentStatus, setPaymentStatus] = useState('unpaid');
 
   const [specialDiscount, setSpecialDiscount] = useState(0);
-  const [promoCode, setPromoCode] = useState('');
 
   const [adminNote, setAdminNote] = useState('');
 
   const [calculatedTotals, setCalculatedTotals] = useState({
     subtotal: 0,
     vat: 0,
-    deliveryCharge: 0,
     total: 0,
   });
   const [vatPercentage, setVatPercentage] = useState(0);
@@ -180,7 +173,6 @@ const AdminNewOrderCreate = () => {
     mobileNo: false,
     address: false,
     selectedCustomer: false,
-    selectedShipping: false,
     specialDiscount: false,
   });
 
@@ -447,16 +439,11 @@ const AdminNewOrderCreate = () => {
   };
 
   const calculateTotals = useCallback(() => {
-    const hasFreeShipping = orderItems.some(
-      (item) => item.freeShipping === true,
-    );
-
     const subtotal = orderItems.reduce(
       (sum, item) => sum + (item.price || 0) * (item.quantity || 0),
       0,
     );
 
-    const deliveryCharge = hasFreeShipping ? 0 : selectedShipping?.value || 0;
     const discount = parseFloat(specialDiscount) || 0;
 
     const amountAfterDiscount = subtotal - discount;
@@ -464,35 +451,23 @@ const AdminNewOrderCreate = () => {
     const vatPercent = parseFloat(vatPercentage) || 0;
     const vat = Math.max(0, (amountAfterDiscount * vatPercent) / 100);
 
-    const total = Math.max(0, subtotal + deliveryCharge + vat - discount);
+    const total = Math.max(0, subtotal + vat - discount);
 
     setCalculatedTotals({
       subtotal: Math.round(subtotal * 100) / 100,
       vat: Math.round(vat * 100) / 100,
-      deliveryCharge: Math.round(deliveryCharge * 100) / 100,
       total: Math.round(total * 100) / 100,
     });
-  }, [orderItems, selectedShipping, specialDiscount, vatPercentage]);
+  }, [orderItems, specialDiscount, vatPercentage]);
 
   useEffect(() => {
     calculateTotals();
-  }, [
-    orderItems,
-    selectedShipping,
-    specialDiscount,
-    vatPercentage,
-    calculateTotals,
-  ]);
+  }, [orderItems, specialDiscount, vatPercentage, calculateTotals]);
 
   const handleCreateOrder = async () => {
     try {
       if (orderItems.length === 0) {
         toast.error('Add at least one product to the order');
-        return;
-      }
-
-      if (!hasFreeShippingProduct && !selectedShipping) {
-        toast.error('Please select a shipping option');
         return;
       }
 
@@ -549,14 +524,13 @@ const AdminNewOrderCreate = () => {
               fullName: selectedCustomer?.fullName || '',
               address: guestInfo.address,
             },
-        shippingId: hasFreeShippingProduct
-          ? shippingOptions[0]?._id
-          : selectedShipping._id,
-        deliveryCharge: hasFreeShippingProduct ? 0 : selectedShipping.value,
+        shippingId: shippingOptions[0]?._id,
+        deliveryCharge: 0,
+        noShippingCharge: true,
         subtotalAmount: calculatedTotals.subtotal,
         vat: calculatedTotals.vat,
         specialDiscount: specialDiscount,
-        promoCode: promoCode || null,
+        promoCode: null,
         promoDiscount: 0,
         adminNote,
         orderSource: 'admin',
@@ -594,9 +568,7 @@ const AdminNewOrderCreate = () => {
     setComboVariant(null);
     setComboQuantity(1);
     setSpecialDiscount(0);
-    setPromoCode('');
     setAdminNote('');
-    setPaymentMethod('cash_on_delivery');
     setPaymentStatus('unpaid');
     setProductSearch('');
     setCustomerSearch('');
@@ -606,7 +578,6 @@ const AdminNewOrderCreate = () => {
       mobileNo: false,
       address: false,
       selectedCustomer: false,
-      selectedShipping: false,
       specialDiscount: false,
     });
   };
@@ -617,7 +588,6 @@ const AdminNewOrderCreate = () => {
       mobileNo: false,
       address: false,
       selectedCustomer: false,
-      selectedShipping: false,
       specialDiscount: false,
     };
 
@@ -632,9 +602,6 @@ const AdminNewOrderCreate = () => {
       if (!guestInfo.address?.trim()) errors.address = true;
     }
 
-    if (!hasFreeShippingProduct && !selectedShipping)
-      errors.selectedShipping = true;
-
     if (parseFloat(specialDiscount || 0) > calculatedTotals.subtotal)
       errors.specialDiscount = true;
 
@@ -646,8 +613,6 @@ const AdminNewOrderCreate = () => {
     guestInfo.mobileNo,
     guestInfo.address,
     selectedCustomer,
-    hasFreeShippingProduct,
-    selectedShipping,
     specialDiscount,
     calculatedTotals.subtotal,
   ]);
@@ -662,7 +627,6 @@ const AdminNewOrderCreate = () => {
     guestInfo.mobileNo,
     guestInfo.address,
     selectedCustomer,
-    selectedShipping,
     orderItems,
     openDialog,
     validateForm,
@@ -693,8 +657,8 @@ const AdminNewOrderCreate = () => {
                   Create New Order
                 </DialogTitle>
                 <DialogDescription className="text-sm text-muted-foreground">
-                  Select a customer, add products (including combo packs), set
-                  shipping &amp; payment, then place the order.
+                  Select a customer, add products (including combo packs), then
+                  place the order.
                 </DialogDescription>
               </div>
             </div>
@@ -1252,71 +1216,7 @@ const AdminNewOrderCreate = () => {
 
             <Card className="shadow-sm">
               <CardContent className="p-4 space-y-4">
-                <SectionHeader
-                  icon={Truck}
-                  title="Shipping & Payment"
-                  description="Choose a shipping option and payment method."
-                />
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                  <Field
-                    label="Shipping Option"
-                    error={formErrors.selectedShipping}
-                    errorMessage="Shipping Option is required"
-                  >
-                    {hasFreeShippingProduct ? (
-                      <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-green-200 bg-green-50 text-green-700 text-sm font-medium">
-                        <Truck className="size-4" />
-                        Free Shipping
-                      </div>
-                    ) : (
-                      <Select
-                        value={selectedShipping?._id || ''}
-                        onValueChange={(value) => {
-                          const shipping = shippingOptions.find(
-                            (s) => s._id === value,
-                          );
-                          setSelectedShipping(shipping);
-                        }}
-                      >
-                        <SelectTrigger
-                          className={
-                            formErrors.selectedShipping
-                              ? 'border-destructive'
-                              : ''
-                          }
-                        >
-                          <SelectValue placeholder="Select shipping" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {shippingOptions.map((option) => (
-                            <SelectItem key={option._id} value={option._id}>
-                              {option.name} - Tk.{option.value}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    )}
-                  </Field>
-
-                  <Field label="Payment Method">
-                    <Select
-                      value={paymentMethod}
-                      onValueChange={setPaymentMethod}
-                    >
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="cash_on_delivery">
-                          <div className="flex items-center gap-2">
-                            <CreditCard className="size-4 text-muted-foreground" />
-                            Cash on Delivery
-                          </div>
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </Field>
-
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <Field label="Payment Status">
                     <Select
                       value={paymentStatus}
@@ -1401,7 +1301,7 @@ const AdminNewOrderCreate = () => {
                 <SectionHeader
                   icon={Layers}
                   title="Order Summary"
-                  description="Subtotal, VAT, delivery charge, discount and total."
+                  description="Subtotal, VAT, discount and total."
                   action={null}
                 />
                 <Separator className="my-3" />
@@ -1418,18 +1318,6 @@ const AdminNewOrderCreate = () => {
                       <span>৳{calculatedTotals.vat.toFixed(2)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between">
-                    <span className="font-medium">Delivery Charge:</span>
-                    <span>
-                      {hasFreeShippingProduct ? (
-                        <span className="text-green-600 font-semibold">
-                          Free
-                        </span>
-                      ) : (
-                        `৳${calculatedTotals.deliveryCharge.toFixed(2)}`
-                      )}
-                    </span>
-                  </div>
                   {specialDiscount > 0 && (
                     <div className="flex justify-between">
                       <span className="font-medium">Discount:</span>

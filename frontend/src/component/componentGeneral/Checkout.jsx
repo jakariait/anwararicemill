@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import { Snackbar } from '@/components/ui/snackbar';
 import { Alert } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Truck } from 'lucide-react';
 
 // Stores
 import useCartStore from '../../store/useCartStore.js';
@@ -12,14 +11,10 @@ import useAuthUserStore from '../../store/AuthUserStore.js';
 
 // Custom Components
 import AddressForm from './AddressForm.jsx';
-import ShippingOptions from './ShippingOptions.jsx';
 import CheckoutAllProducts from './CheckoutAllProducts.jsx';
-import CouponSection from './CouponSection.jsx';
 import RewardPoints from './RewardPoints.jsx';
-import DeliveryMethod from './DeliveryMethod.jsx';
 import OrderSummary from './OrderSummary.jsx';
 import CheckoutHeader from './CheckoutHeader.jsx';
-import PaymentMethod from './PaymentMethod.jsx';
 import AbandonedCartTracker from './AbandonedCartTracker.jsx';
 
 const Checkout = () => {
@@ -30,18 +25,17 @@ const Checkout = () => {
   const { cart, clearCart } = useCartStore();
   const { user } = useAuthUserStore();
 
-  // Coupon & Reward
+  // Reward
   const [rewardPointsUsed, setRewardPointsUsed] = useState(0);
-  const [appliedCoupon, setAppliedCoupon] = useState(null);
 
-  // Shipping state
+  // Shipping state (no picker UI — default option is auto-selected below)
   const [selectedShipping, setSelectedShipping] = useState({
     name: '',
     value: 0,
   });
 
-  // Payment Method state
-  const [paymentMethod, setPaymentMethod] = useState('cash_on_delivery');
+  // Payment method (no picker UI — always cash on delivery)
+  const paymentMethod = 'cash_on_delivery';
 
   // Free Delivery
   const [freeDelivery, setFreeDelivery] = useState(null);
@@ -104,20 +98,32 @@ const Checkout = () => {
 
   const formattedTotalAmount = (amount) => Number(amount).toLocaleString();
 
-  const hasFreeShippingProduct = cart.some((item) => item.freeShipping);
+  // No shipping charge on this checkout: keep the default (first) shipping
+  // option's id (the backend requires one on every order) but force the
+  // charge to 0 — the order payload also sends noShippingCharge so the
+  // backend stores a 0 delivery charge.
+  useEffect(() => {
+    const fetchDefaultShipping = async () => {
+      try {
+        const res = await axios.get(`${apiUrl}/getAllShipping`);
+        const options = res.data?.data || [];
+        if (options.length > 0) {
+          setSelectedShipping({
+            name: 'Free Shipping',
+            value: 0,
+            id: options[0]?._id,
+          });
+        }
+      } catch (err) {
+        console.error('Failed to fetch shipping options', err);
+      }
+    };
 
-  const isFreeDeliveryUnlocked =
-    hasFreeShippingProduct || (freeDelivery > 1 && totalAmount >= freeDelivery);
+    fetchDefaultShipping();
+  }, [apiUrl]);
 
-  const actualShippingCost =
-    hasFreeShippingProduct || (freeDelivery > 1 && totalAmount >= freeDelivery)
-      ? 0
-      : selectedShipping.value;
-
-  let discount = appliedCoupon?.discountAmount || 0;
-
-  // Calculate total amount after reward points and coupon discount
-  const amountAfterDiscounts = totalAmount - rewardPointsUsed - discount;
+  // Calculate total amount after reward points discount
+  const amountAfterDiscounts = totalAmount - rewardPointsUsed;
 
   // --- VAT Calculation (e.g., 5%) ---
   const vatAmount = (amountAfterDiscounts * vatPercentage) / 100;
@@ -172,7 +178,7 @@ const Checkout = () => {
   }
 
   // --- Grand Total ---
-  const grandTotal = amountAfterDiscounts + vatAmount + actualShippingCost;
+  const grandTotal = amountAfterDiscounts + vatAmount;
 
   const handleOrderSubmit = async (e) => {
     e.preventDefault();
@@ -182,10 +188,10 @@ const Checkout = () => {
       shippingInfo: {
         fullName: addressData.fullName,
         mobileNo: addressData.phone,
-        email: addressData.email,
         address: addressData.address,
       },
       shippingId: selectedShipping.id,
+      noShippingCharge: true,
       items: cart.map((item) => {
         const baseItem = {
           productId: item.productId,
@@ -200,7 +206,7 @@ const Checkout = () => {
         }
         return baseItem;
       }),
-      promoCode: appliedCoupon?.code || null,
+      promoCode: null,
       paymentMethod,
     };
 
@@ -258,7 +264,6 @@ const Checkout = () => {
             shippingInfo: {
               fullName: orderPayload.shippingInfo?.fullName || '',
               mobileNo: orderPayload.shippingInfo?.mobileNo || '',
-              email: orderPayload.shippingInfo?.email || '',
               address: orderPayload.shippingInfo?.address || '',
             },
           };
@@ -313,35 +318,15 @@ const Checkout = () => {
       <CheckoutHeader user={user} />
       <form onSubmit={handleOrderSubmit}>
         <div className="grid gap-12 md:grid-cols-2">
-          {/* Left Column - Address & Shipping */}
+          {/* Left Column - Address */}
           <div className="space-y-8">
             {/* Address Option */}
             <AddressForm user={user} onAddressChange={handleAddressChange} />
-
-            {/* Shipping Options */}
-            <ShippingOptions onShippingChange={setSelectedShipping} />
-
-            {/* Delivery Method */}
-            <DeliveryMethod
-              freeDelivery={freeDelivery}
-              formattedTotalAmount={formattedTotalAmount}
-            />
-            {/* Payment Method */}
-            <PaymentMethod
-              selectedMethod={paymentMethod}
-              setSelectedMethod={setPaymentMethod}
-            />
           </div>
 
           {/* Right Column - All Products (order review) */}
           <div className="space-y-8">
             <CheckoutAllProducts />
-
-            {/* Coupon Section */}
-            <CouponSection
-              orderAmount={totalAmount}
-              setAppliedCouponGlobal={setAppliedCoupon}
-            />
 
             {/* Reward Points */}
             {user && (
@@ -352,59 +337,12 @@ const Checkout = () => {
               />
             )}
 
-            {/* Free Delivery Tracker */}
-            {freeDelivery > 1 && (
-              <div className="rounded-lg bg-gray-50 p-4">
-                {isFreeDeliveryUnlocked ? (
-                  <p className="flex items-center gap-1.5 text-sm font-semibold text-green-700">
-                    <Truck
-                      className="size-4 shrink-0 text-green-600"
-                      aria-hidden="true"
-                    />
-                    Free delivery unlocked — shipping is on us
-                  </p>
-                ) : (
-                  <>
-                    <p className="flex items-center gap-1.5 text-sm font-medium text-gray-700">
-                      <Truck
-                        className="size-4 shrink-0 text-gray-400"
-                        aria-hidden="true"
-                      />
-                      Add{' '}
-                      <span className="font-bold text-gray-900">
-                        Tk. {formattedTotalAmount(freeDelivery - totalAmount)}
-                      </span>{' '}
-                      more to get free delivery
-                    </p>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-200">
-                      <div
-                        className="primaryBgColor h-full rounded-full transition-all duration-500"
-                        style={{
-                          width: `${Math.min(
-                            100,
-                            Math.round((totalAmount / freeDelivery) * 100),
-                          )}%`,
-                        }}
-                      />
-                    </div>
-                    <p className="mt-1.5 text-xs text-gray-500">
-                      Subtotal: Tk. {formattedTotalAmount(totalAmount)} of Tk.{' '}
-                      {formattedTotalAmount(freeDelivery)}
-                    </p>
-                  </>
-                )}
-              </div>
-            )}
-
             {/* Final Order Summary */}
             <OrderSummary
               totalItems={totalItems}
               totalAmount={totalAmount}
               rewardPointsUsed={rewardPointsUsed}
-              actualShippingCost={actualShippingCost}
               grandTotal={grandTotal}
-              discount={discount}
-              appliedCoupon={appliedCoupon}
               formattedTotalAmount={formattedTotalAmount}
               showRewardPoints={!!user}
               vatAmount={vatAmount}
