@@ -23,7 +23,16 @@ const RecentlyViewedProducts = ({ currentProductId, products = [] }) => {
         Recently Viewed
       </h1>
 
-      <ProductList products={recentProducts} productPage={true} />
+      <ProductList
+        products={recentProducts}
+        productPage={true}
+        showEyeIcon={false}
+        showWishlistButton={true}
+        showVariants={true}
+        showVariantPrice={true}
+        showVariantQuantity={true}
+        showVariantAddToCart={true}
+      />
     </div>
   );
 };

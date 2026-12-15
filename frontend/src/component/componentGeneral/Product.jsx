@@ -678,7 +678,15 @@ const Product = () => {
               </Typography>
             </div>
           ) : (
-            <ProductList products={products} />
+            <ProductList
+              products={products}
+              showEyeIcon={false}
+              showWishlistButton={true}
+              showVariants={true}
+              showVariantPrice={true}
+              showVariantQuantity={true}
+              showVariantAddToCart={true}
+            />
           )}
 
           {/* Pagination Controls */}

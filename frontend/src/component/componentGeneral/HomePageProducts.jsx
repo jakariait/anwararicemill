@@ -4,7 +4,14 @@ import SectionHeading from './SectionHeading.jsx';
 import Skeleton from 'react-loading-skeleton';
 import { Link } from 'react-router-dom';
 
-const HomePageProducts = () => {
+const HomePageProducts = ({
+  showEyeIcon = true,
+  showWishlistButton = true,
+  showVariants = true,
+  showVariantPrice = true,
+  showVariantQuantity = true,
+  showVariantAddToCart = true,
+}) => {
   const homeProducts = useProductStore((state) => state.homeProducts);
   const loading = useProductStore((state) => state.homeProductsLoading);
 
@@ -58,7 +65,15 @@ const HomePageProducts = () => {
           }
         />
 
-        <ProductList products={products} />
+        <ProductList
+          products={products}
+          showEyeIcon={false}
+          showWishlistButton={showWishlistButton}
+          showVariants={showVariants}
+          showVariantPrice={showVariantPrice}
+          showVariantQuantity={showVariantQuantity}
+          showVariantAddToCart={showVariantAddToCart}
+        />
       </div>
     </section>
   );

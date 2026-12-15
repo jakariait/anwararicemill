@@ -46,7 +46,15 @@ const SimilarProducts = ({ categoryId, productId }) => {
         >
           You May Also Like
         </h1>
-        <ProductList products={similarProducts} />
+        <ProductList
+          products={similarProducts}
+          showEyeIcon={false}
+          showWishlistButton={true}
+          showVariants={true}
+          showVariantPrice={true}
+          showVariantQuantity={true}
+          showVariantAddToCart={true}
+        />
       </div>
     </div>
   );
