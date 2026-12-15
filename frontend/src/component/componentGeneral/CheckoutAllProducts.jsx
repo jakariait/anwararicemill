@@ -3,6 +3,7 @@ import { FaPlus } from 'react-icons/fa6';
 import { FiMinus } from 'react-icons/fi';
 import useCartStore from '../../store/useCartStore.js';
 import useProductStore from '../../store/useProductStore.js';
+import ImageComponent from './ImageComponent.jsx';
 
 const formatPrice = (price) => {
   if (isNaN(price)) return price;
@@ -27,6 +28,10 @@ const getVariantPricing = (product, variant) => {
   return { price, sale, hasDiscount: sale > 0 && sale < price };
 };
 
+// Quick quantity presets for bulk (sack) orders, offered on rows not yet
+// in the order so adding 10-20 packs does not mean tapping "+" 20 times.
+const BULK_PRESETS = [5, 10, 20];
+
 // Checkout's order review: prints every product with all of its variants
 // and the quantity already in the cart. Changing a quantity syncs to the
 // cart automatically (add / update / remove), so the order can be adjusted
@@ -45,6 +50,8 @@ const CheckoutAllProducts = () => {
   const products = Array.isArray(homeProducts)
     ? homeProducts
     : Object.values(homeProducts || {}).flat();
+
+  const totalPacks = (cart || []).reduce((sum, item) => sum + item.quantity, 0);
 
   // The direct (non-combo) cart row for this variant, if one exists
   const getCartItem = (product, variant) => {
@@ -102,6 +109,12 @@ const CheckoutAllProducts = () => {
     syncQuantity(product, variant, clampQuantity(current + delta, stock));
   };
 
+  // Set a quantity directly (bulk presets): same sync path as the stepper.
+  const setDirectQuantity = (product, variant, key, value, stock) => {
+    clearQuantityOverride(key);
+    syncQuantity(product, variant, clampQuantity(value, stock));
+  };
+
   const handleQuantityInput = (key, value, stock) => {
     const parsed = parseInt(value, 10);
     if (Number.isNaN(parsed)) return;
@@ -119,18 +132,41 @@ const CheckoutAllProducts = () => {
     syncQuantity(product, variant, quantity);
   };
 
+  const sectionHeading = (
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h2
+        id="checkout-products-heading"
+        className="text-xl font-bold italic text-[var(--primaryColor)] sm:text-2xl"
+      >
+        Your rice order
+      </h2>
+      {totalPacks > 0 && (
+        <p className="text-sm text-[var(--ds-ink-soft)]">
+          <span className="font-bold tabular-nums text-[var(--ds-green-ink)]">
+            {totalPacks}
+          </span>{' '}
+          {totalPacks === 1 ? 'pack' : 'packs'} selected
+        </p>
+      )}
+    </div>
+  );
+
   if (!products.length) {
     if (!loading) return null;
     return (
-      <section aria-label="All products">
-        <h2 className="border-l-4 primaryBorderColor primaryTextColor mb-6 pl-2 text-lg font-semibold">
-          All Products
-        </h2>
-        <div className="space-y-2" aria-hidden="true">
+      <section
+        aria-labelledby="checkout-products-heading"
+        className="ds-card p-4 sm:p-6"
+      >
+        {sectionHeading}
+        <p className="mt-1 text-sm text-[var(--ds-ink-soft)]">
+          Loading rice packs…
+        </p>
+        <div className="mt-5 space-y-2" aria-hidden="true">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-16 animate-pulse rounded-lg bg-gray-100"
+              className="h-14 animate-pulse rounded-xl bg-[var(--ds-husk)]"
             />
           ))}
         </div>
@@ -139,25 +175,50 @@ const CheckoutAllProducts = () => {
   }
 
   return (
-    <section aria-label="All products">
-      <h2 className="border-l-4 primaryBorderColor primaryTextColor mb-2 pl-2 text-lg font-semibold">
-        All Products
-      </h2>
-      <p className="mb-4 text-sm text-gray-500">
-        Quantities save to your cart automatically — no need to visit the
-        product page.
+    <section
+      aria-labelledby="checkout-products-heading"
+      className="ds-card p-4 sm:p-6"
+    >
+      {sectionHeading}
+      <p className="mt-1 max-w-xl text-sm leading-relaxed text-[var(--ds-ink-soft)]">
+        Adjust quantities here — they save to your order right away. Type a
+        number for bulk orders, or use a preset for sacks.
       </p>
 
-      <div className="space-y-5">
+      <div className="mt-5 space-y-6">
         {products.map((product) => {
           const variants =
             product.variants?.length > 0 ? product.variants : [null];
+          const productPacks = product.isCombo
+            ? 0
+            : variants.reduce(
+                (sum, variant) =>
+                  sum + (getCartItem(product, variant)?.quantity ?? 0),
+                0,
+              );
 
           return (
             <div key={product._id || product.slug || product.name}>
-              <h3 className="font-semibold text-gray-900">{product.name}</h3>
+              <div className="flex items-center gap-3">
+                <div className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg border border-[var(--ds-chaff)] bg-[var(--ds-husk)]">
+                  <ImageComponent
+                    imageName={product.thumbnailImage || product.images?.[0]}
+                    altName={product.name}
+                    className="h-11 w-11 object-contain p-1"
+                    skeletonHeight={44}
+                  />
+                </div>
+                <h3 className="min-w-0 flex-1 text-base font-bold italic leading-snug text-[var(--primaryColor)]">
+                  {product.name}
+                </h3>
+                {productPacks > 0 && (
+                  <span className="shrink-0 rounded-full bg-[var(--ds-green-ink)] px-2.5 py-1 text-xs font-semibold tabular-nums text-white">
+                    {productPacks} in order
+                  </span>
+                )}
+              </div>
 
-              <ul className="mt-2 space-y-2">
+              <ul className="mt-2.5 space-y-2">
                 {variants.map((variant, index) => {
                   const key = `${product._id || product.slug}-${variant?._id || 'default'}-${index}`;
                   const label = getVariantLabel(variant);
@@ -165,20 +226,10 @@ const CheckoutAllProducts = () => {
                     product,
                     variant,
                   );
-                  const priceRow = hasDiscount ? (
-                    <p className="text-sm">
-                      <span className="font-bold text-[var(--ds-green-ink)]">
-                        Tk. {formatPrice(sale)}
-                      </span>{' '}
-                      <span className="text-gray-400 line-through">
-                        Tk. {formatPrice(price)}
-                      </span>
-                    </p>
-                  ) : (
-                    <p className="text-sm font-bold text-[var(--ds-green-ink)]">
-                      Tk. {formatPrice(price)}
-                    </p>
-                  );
+                  const unitPrice = hasDiscount ? sale : price;
+                  const discountPct = hasDiscount
+                    ? Math.round((1 - sale / price) * 100)
+                    : 0;
 
                   // Combo products need component selections, which only
                   // the product page can collect — list prices only.
@@ -186,14 +237,17 @@ const CheckoutAllProducts = () => {
                     return (
                       <li
                         key={key}
-                        className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 p-3"
+                        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-xl border border-[var(--ds-chaff)] bg-[var(--ds-husk)] px-3 py-2.5"
                       >
-                        {label && (
-                          <span className="text-sm font-medium text-gray-800">
-                            {label}
+                        <span className="text-sm font-medium text-[var(--ds-ink-soft)]">
+                          {label || product.name}
+                          <span className="block text-xs">
+                            Pick the parts of this combo on its product page.
                           </span>
-                        )}
-                        {priceRow}
+                        </span>
+                        <span className="text-sm font-bold tabular-nums text-[var(--primaryColor)]">
+                          Tk. {formatPrice(unitPrice)}
+                        </span>
                       </li>
                     );
                   }
@@ -205,38 +259,62 @@ const CheckoutAllProducts = () => {
                   const cartItem = getCartItem(product, variant);
                   const cartQuantity = cartItem?.quantity ?? 0;
                   const quantity = quantities[key] ?? cartQuantity;
+                  const inOrder = quantity > 0;
+                  const rowName = label || product.name;
 
                   return (
                     <li
                       key={key}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-200 p-3"
+                      className={`flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border px-3 py-2.5 transition-colors ${
+                        inOrder
+                          ? 'border-[var(--secondaryColor)]/50 bg-[var(--ds-paddy-soft)]'
+                          : 'border-[var(--ds-chaff)] bg-white'
+                      }`}
                     >
-                      <div className="min-w-0">
-                        {label && (
-                          <p className="truncate text-sm font-medium text-gray-800">
-                            {label}
+                      <div className="min-w-0 flex-1 basis-28">
+                        <p className="truncate text-sm font-semibold text-[var(--primaryColor)]">
+                          {rowName}
+                        </p>
+                        <p className="mt-0.5 text-xs tabular-nums text-[var(--ds-ink-soft)]">
+                          <span className="font-bold text-[var(--ds-green-ink)]">
+                            Tk. {formatPrice(unitPrice)}
+                          </span>{' '}
+                          per pack
+                          {hasDiscount && (
+                            <>
+                              {' '}
+                              <s>Tk. {formatPrice(price)}</s>{' '}
+                              <span className="font-semibold text-[var(--ds-sale)]">
+                                −{discountPct}%
+                              </span>
+                            </>
+                          )}
+                        </p>
+                        {inOrder && (
+                          <p className="mt-0.5 text-xs font-semibold tabular-nums text-[var(--ds-green-ink)] sm:hidden">
+                            Tk. {formatPrice(unitPrice * quantity)} for{' '}
+                            {quantity}
                           </p>
                         )}
-                        {priceRow}
                       </div>
 
                       {stockOut ? (
                         <span className="text-sm font-semibold text-[var(--ds-sale)]">
-                          Stock Out
+                          Out of stock
                         </span>
                       ) : (
-                        <div className="flex items-center gap-2">
-                          <div className="flex items-center">
+                        <>
+                          <div className="inline-flex shrink-0 items-center overflow-hidden rounded-full border border-[var(--ds-chaff)] bg-white">
                             <button
                               type="button"
-                              className="primaryBgColor accentTextColor cursor-pointer rounded-l px-2 py-2 disabled:cursor-not-allowed disabled:opacity-40"
+                              className="grid size-9 place-items-center text-[var(--primaryColor)] transition hover:bg-[var(--ds-husk)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primaryColor)] disabled:cursor-not-allowed disabled:opacity-40"
                               onClick={() =>
                                 stepQuantity(product, variant, key, stock, -1)
                               }
                               disabled={quantity <= 0}
-                              aria-label={`Decrease quantity for ${label || product.name}`}
+                              aria-label={`Decrease quantity for ${rowName}`}
                             >
-                              <FiMinus />
+                              <FiMinus className="size-4" aria-hidden="true" />
                             </button>
                             <input
                               type="number"
@@ -262,12 +340,12 @@ const CheckoutAllProducts = () => {
                                   stock,
                                 )
                               }
-                              aria-label={`Quantity for ${label || product.name}`}
-                              className="w-12 bg-gray-200 px-1 py-1 text-center tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                              aria-label={`Quantity of ${rowName} packs`}
+                              className="w-12 bg-transparent px-1 text-center text-sm font-bold tabular-nums text-[var(--primaryColor)] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none sm:w-14"
                             />
                             <button
                               type="button"
-                              className="primaryBgColor accentTextColor cursor-pointer rounded-r px-2 py-2 disabled:cursor-not-allowed disabled:opacity-40"
+                              className="grid size-9 place-items-center text-[var(--primaryColor)] transition hover:bg-[var(--ds-husk)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--primaryColor)] disabled:cursor-not-allowed disabled:opacity-40"
                               onClick={() =>
                                 stepQuantity(product, variant, key, stock, 1)
                               }
@@ -276,12 +354,45 @@ const CheckoutAllProducts = () => {
                                 stock > 0 &&
                                 quantity >= stock
                               }
-                              aria-label={`Increase quantity for ${label || product.name}`}
+                              aria-label={`Increase quantity for ${rowName}`}
                             >
-                              <FaPlus />
+                              <FaPlus className="size-3.5" aria-hidden="true" />
                             </button>
                           </div>
-                        </div>
+
+                          {quantity === 0 ? (
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              {BULK_PRESETS.map((preset) => (
+                                <button
+                                  key={preset}
+                                  type="button"
+                                  onClick={() =>
+                                    setDirectQuantity(
+                                      product,
+                                      variant,
+                                      key,
+                                      preset,
+                                      stock,
+                                    )
+                                  }
+                                  aria-label={`Add ${preset} packs of ${rowName}`}
+                                  className="rounded-full border border-[var(--secondaryColor)]/40 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-[var(--ds-green-ink)] transition hover:bg-[var(--secondaryColor)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
+                                >
+                                  +{preset}
+                                </button>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="hidden w-28 shrink-0 text-right sm:block">
+                              <span className="block text-xs text-[var(--ds-ink-soft)]">
+                                Total
+                              </span>
+                              <span className="text-sm font-bold tabular-nums text-[var(--primaryColor)]">
+                                Tk. {formatPrice(unitPrice * quantity)}
+                              </span>
+                            </p>
+                          )}
+                        </>
                       )}
                     </li>
                   );

@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Banknote, Loader2 } from 'lucide-react';
 import { Snackbar } from '@/components/ui/snackbar';
 import { Alert } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -44,6 +45,7 @@ const Checkout = () => {
   const [vatPercentage, setVatPercentage] = useState(null);
 
   // Shipping Details Handler
+  const addressRef = useRef(null);
   const [addressData, setAddressData] = useState({});
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [isProcessingOrder, setIsProcessingOrder] = useState(false);
@@ -95,6 +97,13 @@ const Checkout = () => {
   }, 0);
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  // Approx. total rice weight from pack labels like "25 kg" (bulk orders);
+  // stays 0 when no pack label carries a kg size.
+  const totalWeightKg = cart.reduce((sum, item) => {
+    const match = String(item.variant || '').match(/(\d+(?:\.\d+)?)\s*kg/i);
+    return match ? sum + parseFloat(match[1]) * item.quantity : sum;
+  }, 0);
 
   const formattedTotalAmount = (amount) => Number(amount).toLocaleString();
 
@@ -170,10 +179,12 @@ const Checkout = () => {
   // never shown as zero, but show a loader instead of a blank page.
   if (vatPercentage === null || freeDelivery === null) {
     return (
-      <div className="xl:container xl:mx-auto p-4 flex min-h-[60vh] flex-col items-center justify-center">
-        <Skeleton className="w-48 h-8 mx-auto mb-4" />
-        <Skeleton className="w-64 h-4" />
-      </div>
+      <section className="brandGradientBg">
+        <div className="ds-container flex min-h-[60vh] flex-col items-center justify-center py-10">
+          <Skeleton className="mx-auto mb-4 h-8 w-48" />
+          <Skeleton className="h-4 w-64" />
+        </div>
+      </section>
     );
   }
 
@@ -183,6 +194,14 @@ const Checkout = () => {
   const handleOrderSubmit = async (e) => {
     e.preventDefault();
     setIsProcessingOrder(true); // Disable button immediately
+
+    // Focus the first incomplete delivery field (name / phone / address)
+    // instead of only reporting the problem in a toast.
+    if (addressRef.current && !addressRef.current.validate()) {
+      showSnackbar('Please check your delivery details.', 'error');
+      setIsProcessingOrder(false);
+      return;
+    }
 
     const orderPayload = {
       shippingInfo: {
@@ -313,56 +332,132 @@ const Checkout = () => {
     }
   };
 
+  const cartIsEmpty = cart.length === 0;
+  const canPlaceOrder = !isProcessingOrder && !cartIsEmpty;
+  const placeOrderLabel = isProcessingOrder ? (
+    <>
+      <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+      Placing your order…
+    </>
+  ) : (
+    <>Place order · Tk. {formattedTotalAmount(grandTotal)}</>
+  );
+
   return (
-    <div className="xl:container xl:mx-auto p-4">
-      <CheckoutHeader user={user} />
-      <form onSubmit={handleOrderSubmit}>
-        <div className="grid gap-12 md:grid-cols-2">
-          {/* Left Column - Address */}
-          <div className="space-y-8">
-            {/* Address Option */}
-            <AddressForm user={user} onAddressChange={handleAddressChange} />
-          </div>
-
-          {/* Right Column - All Products (order review) */}
-          <div className="space-y-8">
-            <CheckoutAllProducts />
-
-            {/* Reward Points */}
-            {user && (
-              <RewardPoints
-                availablePoints={user.rewardPoints}
-                points={rewardPointsUsed}
-                onPointsChange={handleRewardPointsChange}
+    <section className="brandGradientBg pb-32 lg:pb-12">
+      <div className="ds-container py-6 sm:py-10">
+        <CheckoutHeader user={user} />
+        <form onSubmit={handleOrderSubmit}>
+          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6">
+            {/* Main column: products first, then delivery address */}
+            <div className="min-w-0 space-y-5">
+              <CheckoutAllProducts />
+              <AddressForm
+                ref={addressRef}
+                user={user}
+                onAddressChange={handleAddressChange}
               />
-            )}
+            </div>
 
-            {/* Final Order Summary */}
-            <OrderSummary
-              totalItems={totalItems}
-              totalAmount={totalAmount}
-              rewardPointsUsed={rewardPointsUsed}
-              grandTotal={grandTotal}
-              formattedTotalAmount={formattedTotalAmount}
-              showRewardPoints={!!user}
-              vatAmount={vatAmount}
-              vatPercentage={vatPercentage}
-            />
-            <button
-              className={`primaryBgColor accentTextColor px-4 py-2 w-full rounded-lg ${
-                isProcessingOrder || cart.length === 0
-                  ? 'opacity-50 cursor-not-allowed'
-                  : 'cursor-pointer'
-              }`}
-              disabled={isProcessingOrder || cart.length === 0}
+            {/* Compact summary column, sticky on desktop */}
+            <aside
+              className="space-y-4 lg:sticky lg:top-24"
+              aria-label="Place your order"
             >
-              {paymentMethod === 'cash_on_delivery'
-                ? 'Place Order (Cash on Delivery)'
-                : 'Process to Payment (bKash)'}
-            </button>
+              {user && (
+                <RewardPoints
+                  availablePoints={user.rewardPoints}
+                  points={rewardPointsUsed}
+                  onPointsChange={handleRewardPointsChange}
+                />
+              )}
+
+              <OrderSummary
+                totalItems={totalItems}
+                totalAmount={totalAmount}
+                rewardPointsUsed={rewardPointsUsed}
+                grandTotal={grandTotal}
+                formattedTotalAmount={formattedTotalAmount}
+                showRewardPoints={!!user}
+                vatAmount={vatAmount}
+                vatPercentage={vatPercentage}
+                totalWeightKg={totalWeightKg}
+              />
+
+              <button
+                type="submit"
+                className={`ds-btn ds-btn-primary w-full px-4 py-3 text-base ${
+                  canPlaceOrder
+                    ? 'cursor-pointer'
+                    : 'cursor-not-allowed opacity-50'
+                }`}
+                disabled={!canPlaceOrder}
+                aria-disabled={!canPlaceOrder}
+              >
+                {placeOrderLabel}
+              </button>
+
+              <p className="flex items-start justify-center gap-1.5 px-2 text-center text-xs leading-relaxed text-[var(--ds-ink-soft)]">
+                <Banknote
+                  className="mt-0.5 size-4 shrink-0 text-[var(--secondaryColor)]"
+                  aria-hidden="true"
+                />
+                Cash on delivery — pay when your rice arrives. Truck fare is by
+                agreement.
+              </p>
+
+              {cartIsEmpty && (
+                <p className="rounded-xl border border-dashed border-[var(--ds-chaff)] bg-white/70 px-4 py-3 text-center text-sm text-[var(--ds-ink-soft)]">
+                  Add at least one pack above to place your order.{' '}
+                  <Link
+                    to="/shop"
+                    className="font-semibold text-[var(--ds-green-ink)] underline underline-offset-2 transition hover:text-[var(--primaryColor)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
+                  >
+                    Browse rice
+                  </Link>
+                </p>
+              )}
+
+              <p className="text-center text-sm">
+                <Link
+                  to="/shop"
+                  className="font-medium text-[var(--ds-ink-soft)] underline decoration-[var(--ds-chaff)] underline-offset-4 transition hover:text-[var(--primaryColor)] hover:decoration-[var(--primaryColor)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
+                >
+                  Continue shopping
+                </Link>
+              </p>
+            </aside>
           </div>
-        </div>
-      </form>
+
+          {/* Mobile: total + place-order stay reachable while scrolling
+              the long product list. Hidden on lg via the sidebar above. */}
+          <div
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ds-chaff)] bg-white/95 backdrop-blur lg:hidden"
+            style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+          >
+            <div className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 py-3">
+              <div className="min-w-0 shrink-0">
+                <p className="text-xs text-[var(--ds-ink-soft)]">Grand total</p>
+                <p className="truncate text-base font-bold tabular-nums text-[var(--primaryColor)]">
+                  Tk. {formattedTotalAmount(grandTotal)}
+                </p>
+              </div>
+              <button
+                type="submit"
+                className={`ds-btn ds-btn-primary flex-1 px-4 py-3 text-base ${
+                  canPlaceOrder
+                    ? 'cursor-pointer'
+                    : 'cursor-not-allowed opacity-50'
+                }`}
+                disabled={!canPlaceOrder}
+                aria-disabled={!canPlaceOrder}
+              >
+                {placeOrderLabel}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
       <Snackbar
         open={snackbar.open}
         autoHideDuration={4000}
@@ -381,7 +476,7 @@ const Checkout = () => {
         apiUrl={apiUrl}
         orderPlaced={orderPlaced} // Pass orderPlaced
       />
-    </div>
+    </section>
   );
 };
 

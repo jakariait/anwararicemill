@@ -1,39 +1,31 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-} from '@/components/ui/accordion';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Button } from '@/components/ui/button';
-import {
-  Plus as Add,
-  Minus as Remove,
-  CheckCircle2 as CheckCircle,
-} from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { CheckCircle2, Gift } from 'lucide-react';
 
 const RewardPoints = ({ availablePoints, points, onPointsChange }) => {
-  const [expanded, setExpanded] = useState(false);
+  const maxPoints = availablePoints || 0;
   const [useMax, setUseMax] = useState(true);
-  const [inputPoints, setInputPoints] = useState(availablePoints); // local input state
+  const [inputPoints, setInputPoints] = useState(maxPoints); // local input state
 
   useEffect(() => {
     // When availablePoints change, reset input
-    setInputPoints(availablePoints);
-  }, [availablePoints]);
+    setInputPoints(maxPoints);
+  }, [maxPoints]);
 
   const handleCheckboxChange = (e) => {
     const checked = e.target.checked;
     setUseMax(checked);
-    const newPoints = checked ? availablePoints : 0;
+    const newPoints = checked ? maxPoints : 0;
     setInputPoints(newPoints); // update local input
   };
 
   const handleInputChange = (e) => {
     const value = Number(e.target.value);
-    const clampedValue = Math.max(0, Math.min(value, availablePoints)); // between 0 and availablePoints
+    const clampedValue = Math.max(
+      0,
+      Math.min(Number.isNaN(value) ? 0 : value, maxPoints),
+    ); // between 0 and availablePoints
     setInputPoints(clampedValue);
-    if (clampedValue !== availablePoints) {
+    if (clampedValue !== maxPoints) {
       setUseMax(false);
     }
   };
@@ -44,66 +36,72 @@ const RewardPoints = ({ availablePoints, points, onPointsChange }) => {
   };
 
   return (
-    <div className="rounded-md shadow ">
-      <Accordion expanded={expanded} onChange={() => setExpanded(!expanded)}>
-        <AccordionSummary
-          expandIcon={expanded ? <Remove /> : <Add />}
-          sx={{
-            backgroundColor: 'transparent',
-            fontWeight: 'bold',
-          }}
+    <section
+      aria-labelledby="reward-points-heading"
+      className="ds-card p-4 sm:p-5"
+    >
+      <h3
+        id="reward-points-heading"
+        className="flex items-center gap-2 text-base font-bold text-[var(--primaryColor)]"
+      >
+        <Gift
+          className="size-4 shrink-0 text-[var(--secondaryColor)]"
+          aria-hidden="true"
+        />
+        Reward points
+      </h3>
+
+      <p className="mt-1.5 text-sm leading-relaxed text-[var(--ds-ink-soft)]">
+        You have{' '}
+        <strong className="font-semibold tabular-nums text-[var(--primaryColor)]">
+          {maxPoints}
+        </strong>{' '}
+        points available. 1 point = Tk. 1 off your order.
+      </p>
+
+      <div className="mt-3 flex items-center gap-2">
+        <label htmlFor="reward-points-input" className="sr-only">
+          Points to use
+        </label>
+        <input
+          id="reward-points-input"
+          type="number"
+          min={0}
+          max={maxPoints}
+          inputMode="numeric"
+          value={inputPoints}
+          onChange={handleInputChange}
+          className="min-w-0 flex-1 rounded-xl border border-[var(--ds-chaff)] bg-white px-3.5 py-2.5 text-sm font-medium tabular-nums text-[var(--primaryColor)] outline-none transition placeholder:text-gray-400 focus:border-[var(--secondaryColor)] focus:ring-2 focus:ring-[var(--secondaryColor)]/25"
+        />
+        <button
+          type="button"
+          onClick={handleApply}
+          className="ds-btn ds-btn-primary shrink-0 px-4 py-2.5"
         >
-          <h1 className="border-l-4 primaryBorderColor primaryTextColor pl-2  font-semibold">
-            Use Reward Points
-          </h1>
-        </AccordionSummary>
-        <AccordionDetails className="bg-white px-4 py-4 space-y-4">
-          <p className="text-gray-800">
-            You have{' '}
-            <span className="text-blue-900 font-medium">
-              {availablePoints} Reward Points
-            </span>{' '}
-            available
-          </p>
+          Apply
+        </button>
+      </div>
 
-          <input
-            type="number"
-            value={inputPoints}
-            onChange={handleInputChange}
-            className="w-full border border-gray-300 rounded-md px-3 py-2"
-          />
+      <label className="mt-3 flex cursor-pointer items-center gap-2 text-sm text-[var(--ds-ink-soft)]">
+        <input
+          type="checkbox"
+          checked={useMax}
+          onChange={handleCheckboxChange}
+          className="size-4 shrink-0 accent-[var(--secondaryColor)]"
+        />
+        Use all{' '}
+        <span className="font-medium tabular-nums text-[var(--primaryColor)]">
+          {maxPoints} points
+        </span>
+      </label>
 
-          <div className="flex items-center space-x-2">
-            <Checkbox
-              checked={useMax}
-              onChange={handleCheckboxChange}
-              icon={<CheckCircle className="text-gray-400" />}
-              checkedIcon={<CheckCircle className="text-blue-900" />}
-            />
-            <span className="text-gray-800">
-              Use maximum{' '}
-              <span className="text-blue-900 font-medium">
-                {availablePoints} Reward Points
-              </span>
-            </span>
-          </div>
-
-          <Button
-            variant="contained"
-            color="primary"
-            fullWidth
-            onClick={handleApply}
-            sx={{
-              textTransform: 'none',
-              backgroundColor: 'black',
-              '&:hover': { backgroundColor: '#222' },
-            }}
-          >
-            Apply
-          </Button>
-        </AccordionDetails>
-      </Accordion>
-    </div>
+      {points > 0 && (
+        <p className="mt-2.5 flex items-center gap-1.5 text-sm font-medium text-[var(--ds-green-ink)]">
+          <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+          {points} points applied − Tk. {Number(points).toLocaleString()} off
+        </p>
+      )}
+    </section>
   );
 };
 

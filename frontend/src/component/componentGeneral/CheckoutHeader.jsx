@@ -1,42 +1,52 @@
-import React from 'react';
-import { Breadcrumbs } from '@/components/ui/breadcrumbs';
-import { Typography } from '@/components/ui/typography';
 import { Link } from 'react-router-dom';
 
 const CheckoutHeader = ({ user }) => {
   return (
-    <div>
-      {/* Page Header */}
-      <div className="flex flex-col justify-between items-center gap-2 mb-6">
-        <h1 className="text-2xl">Checkout</h1>
+    <div className="mb-6 sm:mb-8">
+      <nav aria-label="breadcrumb">
+        <ol className="flex flex-wrap items-center gap-1.5 text-sm text-[var(--ds-ink-soft)]">
+          <li>
+            <Link
+              to="/"
+              className="transition hover:text-[var(--primaryColor)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
+            >
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li
+            aria-current="page"
+            className="font-medium text-[var(--primaryColor)]"
+          >
+            Checkout
+          </li>
+        </ol>
+      </nav>
 
-        {/* Breadcrumbs for navigation */}
-        <Breadcrumbs separator="/" aria-label="breadcrumb">
-          <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
-            Home
-          </Link>
-          <Typography color="text.primary">Checkout</Typography>
-        </Breadcrumbs>
+      <h1 className="mt-2 text-3xl font-bold italic leading-tight text-[var(--primaryColor)] sm:text-4xl">
+        Checkout
+      </h1>
+      <p className="mt-2 max-w-xl leading-relaxed text-[var(--ds-ink-soft)]">
+        Check your rice bags, add your delivery address, and pay cash when your
+        order arrives.
+      </p>
 
-        {/* Login/Register prompt */}
-        {!user && (
-          <div className="flex flex-col md:flex-row justify-between items-center w-full gap-2 bg-yellow-100 p-3 rounded-lg">
-            <div>Have an account? Please Login or Register</div>
-            <div className="flex gap-6">
-              <Link to="/login">
-                <button className="primaryBgColor accentTextColor px-6 rounded-lg py-2 cursor-pointer">
-                  Login
-                </button>
-              </Link>
-              <Link to="/register">
-                <button className="primaryBgColor accentTextColor px-6 rounded-lg py-2 cursor-pointer">
-                  Register
-                </button>
-              </Link>
-            </div>
-          </div>
-        )}
-      </div>
+      {/* Login/Register prompt */}
+      {!user && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-dashed border-[var(--secondaryColor)]/40 bg-white/70 px-4 py-3 text-sm text-[var(--ds-ink-soft)]">
+          <p>
+            Have an account? Log in to use your reward points and saved address.
+          </p>
+          <span className="flex shrink-0 gap-2 sm:ml-auto">
+            <Link to="/login" className="ds-btn ds-btn-primary px-4 py-1.5">
+              Log in
+            </Link>
+            <Link to="/register" className="ds-btn ds-btn-outline px-4 py-1.5">
+              Register
+            </Link>
+          </span>
+        </div>
+      )}
     </div>
   );
 };
