@@ -2,10 +2,10 @@
 set -e
 
 ### CONFIG ###
-PROJECT_DIR="/var/www/MERNEcommerce"
+PROJECT_DIR="/var/www/anwararicemill"
 BACKEND_DIR="$PROJECT_DIR/backend"
 UPLOADS_DIR="$BACKEND_DIR/uploads"
-PM2_APP_NAME="MERNEcommerce"
+PM2_APP_NAME="anwararicemill"
 
 BACKUP_DIR="/tmp/deploy_backend_backup_$(date +%s)"
 UPLOADS_BACKUP="$BACKUP_DIR/uploads"
