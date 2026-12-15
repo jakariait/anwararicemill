@@ -13,7 +13,7 @@ import useAuthUserStore from '../../store/AuthUserStore.js';
 // Custom Components
 import AddressForm from './AddressForm.jsx';
 import ShippingOptions from './ShippingOptions.jsx';
-import OrderReview from './OrderReview.jsx';
+import CheckoutAllProducts from './CheckoutAllProducts.jsx';
 import CouponSection from './CouponSection.jsx';
 import RewardPoints from './RewardPoints.jsx';
 import DeliveryMethod from './DeliveryMethod.jsx';
@@ -27,7 +27,7 @@ const Checkout = () => {
   const navigate = useNavigate();
 
   // Store values
-  const { cart, removeFromCart, updateQuantity, clearCart } = useCartStore();
+  const { cart, clearCart } = useCartStore();
   const { user } = useAuthUserStore();
 
   // Coupon & Reward
@@ -299,7 +299,8 @@ const Checkout = () => {
       }
     } catch (err) {
       showSnackbar(
-        err.response?.data?.message || 'Something went wrong. Please try again later.',
+        err.response?.data?.message ||
+          'Something went wrong. Please try again later.',
         'error',
       );
     } finally {
@@ -332,14 +333,9 @@ const Checkout = () => {
             />
           </div>
 
-          {/* Right Column - Order Review */}
+          {/* Right Column - All Products (order review) */}
           <div className="space-y-8">
-            <OrderReview
-              cart={cart}
-              removeFromCart={removeFromCart}
-              updateQuantity={updateQuantity}
-              formattedTotalAmount={formattedTotalAmount}
-            />
+            <CheckoutAllProducts />
 
             {/* Coupon Section */}
             <CouponSection

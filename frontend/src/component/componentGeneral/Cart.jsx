@@ -158,9 +158,32 @@ const Cart = ({ onCloseCartMenu }) => {
                     >
                       <FiMinus />
                     </button>
-                    <span className="min-w-[2rem] px-1 text-center text-sm font-semibold text-gray-900">
-                      {item.quantity}
-                    </span>
+                    <input
+                      key={item.quantity}
+                      type="number"
+                      min={1}
+                      inputMode="numeric"
+                      defaultValue={item.quantity}
+                      aria-label="Quantity"
+                      onFocus={(e) => e.target.select()}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') e.currentTarget.blur();
+                      }}
+                      onBlur={(e) => {
+                        const parsed = parseInt(e.target.value, 10);
+                        if (Number.isNaN(parsed)) {
+                          e.target.value = item.quantity;
+                        } else if (parsed !== item.quantity) {
+                          updateQuantity(
+                            item.productId,
+                            item.variant,
+                            Math.max(1, parsed),
+                            item.comboKey || '',
+                          );
+                        }
+                      }}
+                      className="w-12 bg-transparent px-1 py-1.5 text-center text-sm font-semibold tabular-nums text-gray-900 outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                    />
                     <button
                       className="px-2.5 py-1.5 text-gray-600 transition-colors hover:bg-gray-50 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
                       aria-label="Increase quantity"

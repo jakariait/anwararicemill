@@ -87,6 +87,14 @@ const VariantPriceQuantityList = ({
     });
   };
 
+  const handleQuantityInput = (key, value, stock) => {
+    const parsed = parseInt(value, 10);
+    if (Number.isNaN(parsed)) return;
+    let next = Math.max(1, parsed);
+    if (Number.isFinite(stock) && stock > 0) next = Math.min(next, stock);
+    setQuantities((prev) => ({ ...prev, [key]: next }));
+  };
+
   const handleAddToCart = async (variant, key, label) => {
     const quantity = quantities[key] ?? 1;
     await addToCart(product, quantity, variant, null);
@@ -156,12 +164,18 @@ const VariantPriceQuantityList = ({
                       >
                         <FiMinus className="size-3.5" aria-hidden="true" />
                       </button>
-                      <span
-                        className="min-w-8 px-1 text-center text-sm font-semibold tabular-nums text-[var(--primaryColor)]"
+                      <input
+                        type="number"
+                        min={1}
+                        inputMode="numeric"
+                        value={quantity}
+                        onChange={(e) =>
+                          handleQuantityInput(key, e.target.value, stock)
+                        }
+                        onFocus={(e) => e.target.select()}
                         aria-label={`Quantity for ${rowName}`}
-                      >
-                        {quantity}
-                      </span>
+                        className="w-10 bg-transparent px-1 text-center text-sm font-semibold tabular-nums text-[var(--primaryColor)] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      />
                       <button
                         type="button"
                         onClick={() => changeQuantity(key, 1, stock)}

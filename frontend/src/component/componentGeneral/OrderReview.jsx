@@ -76,9 +76,32 @@ const OrderReview = ({
                   >
                     <FiMinus />
                   </button>
-                  <span className={'px-3 py-1 bg-gray-200'}>
-                    {item.quantity}
-                  </span>
+                  <input
+                    key={item.quantity}
+                    type="number"
+                    min={1}
+                    inputMode="numeric"
+                    defaultValue={item.quantity}
+                    aria-label="Quantity"
+                    onFocus={(e) => e.target.select()}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') e.currentTarget.blur();
+                    }}
+                    onBlur={(e) => {
+                      const parsed = parseInt(e.target.value, 10);
+                      if (Number.isNaN(parsed)) {
+                        e.target.value = item.quantity;
+                      } else if (parsed !== item.quantity) {
+                        updateQuantity(
+                          item.productId,
+                          item.variant,
+                          Math.max(1, parsed),
+                          item.comboKey || '',
+                        );
+                      }
+                    }}
+                    className="w-12 bg-gray-200 px-1 py-1 text-center tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  />
                   <button
                     className="primaryBgColor accentTextColor px-2 py-2 rounded-r cursor-pointer"
                     onClick={() =>

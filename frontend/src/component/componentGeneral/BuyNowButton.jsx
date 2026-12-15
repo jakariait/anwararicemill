@@ -38,6 +38,16 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
     }
   };
 
+  const handleQuantityInput = (value) => {
+    const parsed = parseInt(value, 10);
+    if (Number.isNaN(parsed)) return;
+    let next = Math.max(1, parsed);
+    if (Number.isFinite(comboState.availableStock)) {
+      next = Math.min(next, Math.max(1, comboState.availableStock));
+    }
+    setQuantity(next);
+  };
+
   // Helper to get variant display name from attributes
   const getVariantDisplayName = (variant) => {
     if (!variant) return 'N/A';
@@ -204,7 +214,16 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
               >
                 <FiMinus />
               </button>
-              <span className="bg-[var(--ds-husk)] px-3 py-1">{quantity}</span>
+              <input
+                type="number"
+                min={1}
+                inputMode="numeric"
+                value={quantity}
+                onChange={(e) => handleQuantityInput(e.target.value)}
+                onFocus={(e) => e.target.select()}
+                aria-label="Quantity"
+                className="w-14 bg-[var(--ds-husk)] px-2 py-1 text-center tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              />
               <button
                 className="bg-[var(--primaryColor)] text-white px-2 py-2 rounded-r cursor-pointer"
                 onClick={() => handleQuantityChange('increase')}

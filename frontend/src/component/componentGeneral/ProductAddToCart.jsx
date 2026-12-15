@@ -570,6 +570,16 @@ const ProductAddToCart = ({ product }) => {
     }
   };
 
+  const handleQuantityInput = (value) => {
+    const parsed = parseInt(value, 10);
+    if (Number.isNaN(parsed)) return;
+    let next = Math.max(1, parsed);
+    if (Number.isFinite(comboAvailableStock)) {
+      next = Math.min(next, Math.max(1, comboAvailableStock));
+    }
+    setQuantity(next);
+  };
+
   const formatPrice = (price) => {
     if (isNaN(price)) return price;
     return price.toLocaleString();
@@ -995,9 +1005,20 @@ const ProductAddToCart = ({ product }) => {
           >
             <FiMinus />
           </button>
-          <span className="px-4 text-sm md:text-base font-semibold tabular-nums text-gray-900">
-            {quantity}
-          </span>
+          <input
+            type="number"
+            min={1}
+            inputMode="numeric"
+            value={quantity}
+            onChange={(e) => handleQuantityInput(e.target.value)}
+            onFocus={(e) => e.target.select()}
+            disabled={
+              product.variants?.length > 0 &&
+              (!selectedVariant || selectedVariant.stock === 0)
+            }
+            aria-label="Quantity"
+            className="w-14 bg-transparent px-2 py-2.5 text-center text-sm font-semibold tabular-nums text-gray-900 outline-none [appearance:textfield] md:py-3 md:text-base [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          />
           <button
             className="px-3 py-2.5 md:py-3 text-gray-600 hover:bg-[#F4FAF4] hover:text-[#2E7D31] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             onClick={() => handleQuantityChange('increase')}
