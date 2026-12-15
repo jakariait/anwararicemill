@@ -110,9 +110,6 @@ const useCartStore = create((set, get) => ({
 
       if (existingIndex !== -1) {
         updatedCart[existingIndex].quantity += quantity;
-        if (updatedCart[existingIndex].quantity > 5) {
-          updatedCart[existingIndex].quantity = 5;
-        }
       } else {
         updatedCart.push({
           productId: product.id,
@@ -176,7 +173,7 @@ const useCartStore = create((set, get) => ({
   },
 
   updateQuantity: async (productId, variant, quantity, comboKey = '') => {
-    const newQuantity = Math.min(quantity, 5);
+    const newQuantity = quantity;
     const token = localStorage.getItem('user_token');
     const flightKey = cartFlightKey(productId, variant, comboKey);
 

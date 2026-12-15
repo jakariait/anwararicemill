@@ -71,7 +71,6 @@ const getVariantLabel = (variant) =>
 
 const ProductAddToCart = ({ product }) => {
   const [quantity, setQuantity] = useState(1);
-  const MAX_QUANTITY = 5; // Set the limit for Cart Quantity
   const { addToCart } = useCartStore();
   const navigate = useNavigate();
   const apiUrl = import.meta.env.VITE_API_URL;
@@ -564,7 +563,7 @@ const ProductAddToCart = ({ product }) => {
   };
 
   const handleQuantityChange = (type) => {
-    if (type === 'increase' && quantity < MAX_QUANTITY) {
+    if (type === 'increase') {
       setQuantity((prev) => prev + 1);
     } else if (type === 'decrease' && quantity > 1) {
       setQuantity((prev) => prev - 1);
@@ -1004,7 +1003,6 @@ const ProductAddToCart = ({ product }) => {
             onClick={() => handleQuantityChange('increase')}
             disabled={
               (product.variants?.length > 0 && !selectedVariant) ||
-              quantity >= MAX_QUANTITY ||
               variantStockOut ||
               comboStockOut ||
               (Number.isFinite(comboAvailableStock) &&

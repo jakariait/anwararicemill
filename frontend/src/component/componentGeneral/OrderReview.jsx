@@ -89,7 +89,6 @@ const OrderReview = ({
                         item.comboKey || '',
                       )
                     }
-                    disabled={item.quantity >= 5}
                   >
                     <FaPlus />
                   </button>

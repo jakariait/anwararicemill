@@ -172,7 +172,6 @@ const Cart = ({ onCloseCartMenu }) => {
                           item.comboKey || '',
                         )
                       }
-                      disabled={item.quantity >= 5}
                     >
                       <FaPlus className="text-xs" />
                     </button>

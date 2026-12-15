@@ -174,7 +174,6 @@ const Cart = ({ onCloseCartMenu }) => {
                             item.quantity + 1,
                           )
                         }
-                        disabled={item.quantity >= 5}
                         aria-label="Increase quantity"
                       >
                         <FaPlus />

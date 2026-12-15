@@ -26,9 +26,6 @@ const addToCart = async (userId, item) => {
 
     if (index > -1) {
       cart.items[index].quantity += item.quantity;
-      if (cart.items[index].quantity > 5) {
-        cart.items[index].quantity = 5;
-      }
     } else {
       cart.items.push(item);
     }

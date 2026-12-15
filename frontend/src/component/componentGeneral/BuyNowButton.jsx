@@ -19,7 +19,6 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
   const comboRef = useRef(null);
   const { addToCart } = useCartStore();
   const navigate = useNavigate();
-  const MAX_QUANTITY = 5;
 
   const handleOpen = () => {
     setSelectedVariant(null);
@@ -32,7 +31,7 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
   };
 
   const handleQuantityChange = (type) => {
-    if (type === 'increase' && quantity < MAX_QUANTITY) {
+    if (type === 'increase') {
       setQuantity((prev) => prev + 1);
     } else if (type === 'decrease' && quantity > 1) {
       setQuantity((prev) => prev - 1);
@@ -210,7 +209,6 @@ const BuyNowButton = ({ product, isAddToCart = false }) => {
                 className="bg-[var(--primaryColor)] text-white px-2 py-2 rounded-r cursor-pointer"
                 onClick={() => handleQuantityChange('increase')}
                 disabled={
-                  quantity >= MAX_QUANTITY ||
                   variantStockOut ||
                   comboState.stockOut ||
                   (Number.isFinite(comboState.availableStock) &&
