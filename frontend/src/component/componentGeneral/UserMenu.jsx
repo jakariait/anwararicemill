@@ -89,7 +89,6 @@ const UserMenu = () => {
                 {user?.fullName || 'User'}
               </h2>
               <p className="text-sm mt-1">{user?.phone || user?.email}</p>
-              <p className="text-sm">Reward Points: {user?.rewardPoints}</p>
 
               <button
                 onClick={handleLogout}

@@ -79,7 +79,6 @@ const ProductForm = ({ isEdit: isEditMode }) => {
   const [rawHtmlDesc, setRawHtmlDesc] = useState('');
   const [useRawHtmlDesc, setUseRawHtmlDesc] = useState(false);
   const [productCode, setProductCode] = useState('');
-  const [rewardPoints, setRewardPoints] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [filteredSubCategories, setFilteredSubCategories] = useState([]);
   const [selectedSubCategory, setSelectedSubCategory] = useState('');
@@ -175,7 +174,6 @@ const ProductForm = ({ isEdit: isEditMode }) => {
     setShortDesc('');
     setLongDesc('');
     setProductCode('');
-    setRewardPoints('');
     setVideoUrl('');
     setMetaTitle('');
     setMetaDescription('');
@@ -268,7 +266,6 @@ const ProductForm = ({ isEdit: isEditMode }) => {
         setLongDesc(product.longDesc || '');
       }
       setProductCode(product.productCode || '');
-      setRewardPoints(product.rewardPoints || '');
       setVideoUrl(product.videoUrl || '');
       setMetaTitle(product.metaTitle || '');
       setMetaDescription(product.metaDescription || '');
@@ -836,12 +833,6 @@ const ProductForm = ({ isEdit: isEditMode }) => {
     setFinalStock(value);
   };
 
-  const handleRewardPointsChange = (e) => {
-    let value = parseInt(e.target.value, 10);
-    if (isNaN(value) || value < 0) value = 0;
-    setRewardPoints(value);
-  };
-
   const handlePurchasePriceChange = (e) => {
     let value = parseInt(e.target.value, 10);
     if (isNaN(value) || value < 0) value = 0;
@@ -900,7 +891,6 @@ const ProductForm = ({ isEdit: isEditMode }) => {
     formData.append('longDesc', useRawHtmlDesc ? rawHtmlDesc : longDesc);
     formData.append('longDescMode', useRawHtmlDesc ? 'html' : 'rich');
     formData.append('productCode', productCode);
-    formData.append('rewardPoints', rewardPoints);
     formData.append('videoUrl', videoUrl);
     formData.append('metaTitle', metaTitle);
     formData.append('metaDescription', metaDescription);
@@ -1352,16 +1342,6 @@ const ProductForm = ({ isEdit: isEditMode }) => {
                     onCheckedChange={setFreeShipping}
                   />
                   <Label htmlFor="freeShipping">Free Shipping</Label>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="rewardPoints">Reward Points</Label>
-                  <Input
-                    id="rewardPoints"
-                    type="number"
-                    value={rewardPoints}
-                    onChange={handleRewardPointsChange}
-                  />
                 </div>
 
                 <div className="space-y-2">

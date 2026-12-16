@@ -670,18 +670,11 @@ const ProductAddToCart = ({ product }) => {
       </div>
 
       {/* Info chips */}
-      {(product.productCode || product.rewardPoints) && (
+      {product.productCode && (
         <div className="flex flex-wrap gap-2">
-          {product.productCode && (
-            <span className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs md:text-sm text-gray-700">
-              <strong>Code:</strong> {product.productCode}
-            </span>
-          )}
-          {product.rewardPoints && (
-            <span className="rounded-lg bg-[#F4FAF4] border border-[#2E7D31]/15 px-3 py-1.5 text-xs md:text-sm text-[#2E7D31]">
-              Earn {product.rewardPoints} points
-            </span>
-          )}
+          <span className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs md:text-sm text-gray-700">
+            <strong>Code:</strong> {product.productCode}
+          </span>
         </div>
       )}
 

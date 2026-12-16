@@ -218,7 +218,6 @@ const OrderDetailsByNo = () => {
 
         <div className="flex flex-col gap-2 items-end">
           <p>Sub-total: Tk. {(order.subtotalAmount ?? 0).toFixed(2)}</p>
-          <p>Reward Points Used: {order.rewardPointsUsed || 0}</p>
           <p>VAT/TAX: Tk. {(order.vat ?? 0).toFixed(2)}</p>
           <p>
             Special Discount Amount: Tk.{' '}

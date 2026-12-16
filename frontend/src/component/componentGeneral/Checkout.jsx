@@ -13,7 +13,6 @@ import useAuthUserStore from '../../store/AuthUserStore.js';
 // Custom Components
 import AddressForm from './AddressForm.jsx';
 import CheckoutAllProducts from './CheckoutAllProducts.jsx';
-import RewardPoints from './RewardPoints.jsx';
 import OrderSummary from './OrderSummary.jsx';
 import CheckoutHeader from './CheckoutHeader.jsx';
 import AbandonedCartTracker from './AbandonedCartTracker.jsx';
@@ -25,9 +24,6 @@ const Checkout = () => {
   // Store values
   const { cart, clearCart } = useCartStore();
   const { user } = useAuthUserStore();
-
-  // Reward
-  const [rewardPointsUsed, setRewardPointsUsed] = useState(0);
 
   // Shipping state (no picker UI — default option is auto-selected below)
   const [selectedShipping, setSelectedShipping] = useState({
@@ -53,10 +49,6 @@ const Checkout = () => {
   // Handle data received from AddressForm
   const handleAddressChange = (data) => {
     setAddressData(data);
-  };
-
-  const handleRewardPointsChange = (value) => {
-    setRewardPointsUsed(value);
   };
 
   const [snackbar, setSnackbar] = useState({
@@ -131,11 +123,8 @@ const Checkout = () => {
     fetchDefaultShipping();
   }, [apiUrl]);
 
-  // Calculate total amount after reward points discount
-  const amountAfterDiscounts = totalAmount - rewardPointsUsed;
-
   // --- VAT Calculation (e.g., 5%) ---
-  const vatAmount = (amountAfterDiscounts * vatPercentage) / 100;
+  const vatAmount = (totalAmount * vatPercentage) / 100;
 
   useEffect(() => {
     const fetchVatAmount = async () => {
@@ -189,7 +178,7 @@ const Checkout = () => {
   }
 
   // --- Grand Total ---
-  const grandTotal = amountAfterDiscounts + vatAmount;
+  const grandTotal = totalAmount + vatAmount;
 
   const handleOrderSubmit = async (e) => {
     e.preventDefault();
@@ -364,21 +353,11 @@ const Checkout = () => {
               className="space-y-4 lg:sticky lg:top-24"
               aria-label="Place your order"
             >
-              {user && (
-                <RewardPoints
-                  availablePoints={user.rewardPoints}
-                  points={rewardPointsUsed}
-                  onPointsChange={handleRewardPointsChange}
-                />
-              )}
-
               <OrderSummary
                 totalItems={totalItems}
                 totalAmount={totalAmount}
-                rewardPointsUsed={rewardPointsUsed}
                 grandTotal={grandTotal}
                 formattedTotalAmount={formattedTotalAmount}
-                showRewardPoints={!!user}
                 vatAmount={vatAmount}
                 vatPercentage={vatPercentage}
                 totalWeightKg={totalWeightKg}

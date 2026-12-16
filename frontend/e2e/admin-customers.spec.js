@@ -53,7 +53,6 @@ const makeUser = (over = {}) => ({
   email: over.email ?? 'carol@example.com',
   phone: over.phone ?? '01900000000',
   address: over.address ?? 'Rajshahi',
-  rewardPoints: over.rewardPoints ?? 10,
   createdAt: over.createdAt || '2026-01-01T00:00:00.000Z',
   userImage: over.userImage === undefined ? null : over.userImage,
   accountDeletion:
@@ -71,7 +70,6 @@ const DEFAULT_USERS = [
     email: 'dave@example.com',
     phone: '01800000000',
     address: 'Barishal',
-    rewardPoints: 5,
     createdAt: '2026-03-01T00:00:00.000Z',
     userImage: 'd.jpg',
     accountDeletion: {

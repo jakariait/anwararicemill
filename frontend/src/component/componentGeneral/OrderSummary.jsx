@@ -3,10 +3,8 @@ import { Truck } from 'lucide-react';
 const OrderSummary = ({
   totalItems,
   totalAmount,
-  rewardPointsUsed,
   grandTotal,
   formattedTotalAmount,
-  showRewardPoints,
   vatAmount,
   vatPercentage,
   totalWeightKg,
@@ -32,18 +30,6 @@ const OrderSummary = ({
             Tk. {formattedTotalAmount(totalAmount)}
           </dd>
         </div>
-
-        {showRewardPoints && rewardPointsUsed > 0 && (
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-[var(--ds-ink-soft)]">
-              Reward points{' '}
-              <span className="tabular-nums">({rewardPointsUsed} pts)</span>
-            </dt>
-            <dd className="font-medium tabular-nums text-[var(--ds-green-ink)]">
-              − Tk. {formattedTotalAmount(rewardPointsUsed)}
-            </dd>
-          </div>
-        )}
 
         {vatPercentage > 0 && (
           <div className="flex items-baseline justify-between gap-3">

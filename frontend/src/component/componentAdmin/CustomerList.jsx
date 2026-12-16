@@ -225,9 +225,6 @@ const CustomerList = () => {
                 <TableHead>Email</TableHead>
                 <TableHead>Phone</TableHead>
                 <TableHead className="hidden md:table-cell">Address</TableHead>
-                <TableHead className="hidden md:table-cell">
-                  Reward Points
-                </TableHead>
                 <TableHead className="hidden md:table-cell">Joined</TableHead>
                 <TableHead>Account Deletion</TableHead>
                 <RequirePermission
@@ -283,9 +280,6 @@ const CustomerList = () => {
                     <TableCell>{cus.phone || 'N/A'}</TableCell>
                     <TableCell className="hidden md:table-cell">
                       {cus.address || 'N/A'}
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      {cus.rewardPoints}
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
                       {cus.createdAt

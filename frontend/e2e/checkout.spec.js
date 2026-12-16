@@ -61,7 +61,6 @@ const userProfileFixture = {
     email: 'test@test.com',
     phone: '01711111111',
     address: 'Test Address, Dhaka',
-    rewardPoints: 500,
   },
 };
 
@@ -230,27 +229,6 @@ test.describe('Checkout page', () => {
       timeout: 5000,
     });
     await expect(page.locator('text=-Tk. 100')).toBeVisible(); // discount amount
-  });
-
-  test('uses reward points when available', async ({ page }) => {
-    // Reward points section should be visible for logged-in user
-    await expect(page.locator('text=Use Reward Points')).toBeVisible();
-
-    // Expand accordion
-    await page.locator('text=Use Reward Points').click();
-
-    // Check available points displayed (appears twice, use first)
-    await expect(page.locator('text=500 Reward Points').first()).toBeVisible();
-
-    // Enter points to use
-    const pointsInput = page.locator('input[type="number"]').first();
-    await pointsInput.fill('100');
-
-    // Click apply - use the Apply button in the RewardPoints accordion (fullWidth button)
-    await page.locator('button:has-text("Apply")').last().click();
-
-    // Should update grand total (reward points shown)
-    await expect(page.locator('text=Reward Points Used')).toBeVisible();
   });
 
   test('validates required fields before placing COD order', async ({

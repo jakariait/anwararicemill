@@ -277,12 +277,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
       summaryRow('Sub-total', `Tk. ${formatMoney(order?.subtotalAmount)}`),
     ];
 
-    if ((order?.rewardPointsUsed ?? 0) > 0) {
-      summaryRows.push(
-        summaryRow('Reward points used', order?.rewardPointsUsed ?? 0),
-      );
-    }
-
     if ((order?.vat ?? 0) > 0) {
       summaryRows.push(
         summaryRow('VAT / tax', `Tk. ${formatMoney(order?.vat)}`),
@@ -927,12 +921,6 @@ const OrderInvoice = forwardRef(function OrderInvoice(
                 label="Sub-total"
                 value={`Tk. ${formatMoney(order?.subtotalAmount)}`}
               />
-              {(order?.rewardPointsUsed ?? 0) > 0 && (
-                <SummaryRow
-                  label="Reward Points Used"
-                  value={order?.rewardPointsUsed ?? 0}
-                />
-              )}
               {(order?.vat ?? 0) > 0 && (
                 <SummaryRow
                   label="VAT / Tax"
