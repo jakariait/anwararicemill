@@ -16,7 +16,7 @@ const hero = {
   before: 'মান, ঐতিহ্য ও ',
   highlight: 'আস্থার',
   after: ' মেলবন্ধন।',
-  cta: { to: '/contact-us', label: 'অর্ডার করুন' },
+  cta: { to: '/checkout', label: 'অর্ডার করুন' },
 };
 
 const navLinks = [
@@ -69,9 +69,7 @@ const Footer = () => {
   const { GeneralInfoList, GeneralInfoListLoading, GeneralInfoListError } =
     GeneralInfoStore();
   const homeProducts = useProductStore((state) => state.homeProducts);
-  const fetchHomeProducts = useProductStore(
-    (state) => state.fetchHomeProducts,
-  );
+  const fetchHomeProducts = useProductStore((state) => state.fetchHomeProducts);
 
   useEffect(() => {
     fetchHomeProducts();

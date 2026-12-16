@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaPlus } from 'react-icons/fa6';
 import { FiMinus } from 'react-icons/fi';
 import useCartStore from '../../store/useCartStore.js';
@@ -209,7 +210,12 @@ const CheckoutAllProducts = () => {
                   />
                 </div>
                 <h3 className="min-w-0 flex-1 text-base font-bold italic leading-snug text-[var(--primaryColor)]">
-                  {product.name}
+                  <Link
+                    to={`/product/${product.slug}`}
+                    className="hover:text-[var(--ds-green-ink)] transition-colors"
+                  >
+                    {product.name}
+                  </Link>
                 </h3>
                 {productPacks > 0 && (
                   <span className="shrink-0 rounded-full bg-[var(--ds-green-ink)] px-2.5 py-1 text-xs font-semibold tabular-nums text-white">
