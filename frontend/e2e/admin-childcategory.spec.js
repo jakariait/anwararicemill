@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { Buffer } from 'buffer';
 
 const URL = '/admin/childcategory';
@@ -15,9 +15,21 @@ const categories = [
 ];
 
 const subCategories = [
-  { _id: 'sub1', name: 'Smartphones', category: { _id: 'cat1', name: 'Electronics' } },
-  { _id: 'sub2', name: 'Laptops', category: { _id: 'cat1', name: 'Electronics' } },
-  { _id: 'sub3', name: 'T-Shirts', category: { _id: 'cat2', name: 'Clothing' } },
+  {
+    _id: 'sub1',
+    name: 'Smartphones',
+    category: { _id: 'cat1', name: 'Electronics' },
+  },
+  {
+    _id: 'sub2',
+    name: 'Laptops',
+    category: { _id: 'cat1', name: 'Electronics' },
+  },
+  {
+    _id: 'sub3',
+    name: 'T-Shirts',
+    category: { _id: 'cat2', name: 'Clothing' },
+  },
 ];
 
 const childCategories = [
@@ -143,7 +155,10 @@ function mockAdminApi({
           },
         });
       }
-      return route.fulfill({ status: 405, json: { message: 'method not allowed' } });
+      return route.fulfill({
+        status: 405,
+        json: { message: 'method not allowed' },
+      });
     });
 
     await page.route('**/api/child-category/**', (route) => {
@@ -162,9 +177,14 @@ function mockAdminApi({
       }
       if (method === 'DELETE') {
         currentChild = currentChild.filter((c) => c._id !== id);
-        return route.fulfill({ json: { message: 'Child category deleted successfully' } });
+        return route.fulfill({
+          json: { message: 'Child category deleted successfully' },
+        });
       }
-      return route.fulfill({ status: 405, json: { message: 'method not allowed' } });
+      return route.fulfill({
+        status: 405,
+        json: { message: 'method not allowed' },
+      });
     });
 
     await page.goto(URL, { waitUntil: 'networkidle' });
@@ -213,7 +233,9 @@ test.describe('ChildCategory - initial rendering', () => {
     await expect(page.locator('text=No').first()).toBeVisible();
   });
 
-  test('renders image when present and No Image when absent', async ({ page }) => {
+  test('renders image when present and No Image when absent', async ({
+    page,
+  }) => {
     await expect(page.locator('img[alt="Android Phones"]')).toBeVisible();
     await expect(page.locator('text=No Image')).toBeVisible();
   });
@@ -234,7 +256,9 @@ test.describe('ChildCategory - initial rendering', () => {
     }
   });
 
-  test('renders two action buttons per row (edit and delete)', async ({ page }) => {
+  test('renders two action buttons per row (edit and delete)', async ({
+    page,
+  }) => {
     await expect(page.locator('tbody button')).toHaveCount(6);
   });
 
@@ -281,12 +305,16 @@ test.describe('ChildCategory - search and filtering', () => {
   });
 
   test('shows empty state when search matches nothing', async ({ page }) => {
-    await page.getByPlaceholder('Search child categories...').fill('zzzznomatch');
+    await page
+      .getByPlaceholder('Search child categories...')
+      .fill('zzzznomatch');
     await expect(page.locator('text=No child categories found.')).toBeVisible();
   });
 
   test('clearing search restores full list', async ({ page }) => {
-    await page.getByPlaceholder('Search child categories...').fill('zzzznomatch');
+    await page
+      .getByPlaceholder('Search child categories...')
+      .fill('zzzznomatch');
     await expect(page.locator('text=No child categories found.')).toBeVisible();
     await page.getByPlaceholder('Search child categories...').fill('');
     await expect(page.locator('text=Android Phones')).toBeVisible();
@@ -298,13 +326,19 @@ test.describe('ChildCategory - search and filtering', () => {
 test.describe('ChildCategory - create (add) dialog', () => {
   mockAdminApi();
 
-  test('opens add dialog with correct title and description', async ({ page }) => {
+  test('opens add dialog with correct title and description', async ({
+    page,
+  }) => {
     await page.getByRole('button', { name: /Add Child Category/i }).click();
     await expect(page.locator('text=Add New Child Category')).toBeVisible();
-    await expect(page.locator('text=Create a new child category.')).toBeVisible();
+    await expect(
+      page.locator('text=Create a new child category.'),
+    ).toBeVisible();
   });
 
-  test('add dialog contains name input, selects, and image input', async ({ page }) => {
+  test('add dialog contains name input, selects, and image input', async ({
+    page,
+  }) => {
     await page.getByRole('button', { name: /Add Child Category/i }).click();
     await expect(page.getByPlaceholder('e.g. Smartphones')).toBeVisible();
     await expect(page.locator('input[type="file"]')).toBeVisible();
@@ -315,7 +349,9 @@ test.describe('ChildCategory - create (add) dialog', () => {
     await expect(page.locator('[data-slot="select-trigger"]')).toHaveCount(3);
   });
 
-  test('subcategory select is disabled until a category is chosen', async ({ page }) => {
+  test('subcategory select is disabled until a category is chosen', async ({
+    page,
+  }) => {
     await page.getByRole('button', { name: /Add Child Category/i }).click();
     const subTrigger = page.locator('[data-slot="select-trigger"]').nth(1);
     await expect(subTrigger).toBeDisabled();
@@ -331,7 +367,9 @@ test.describe('ChildCategory - create (add) dialog', () => {
     await expect(page.locator('text=Android Phones')).toBeVisible();
   });
 
-  test('submit with all fields empty shows required warning', async ({ page }) => {
+  test('submit with all fields empty shows required warning', async ({
+    page,
+  }) => {
     await page.getByRole('button', { name: /Add Child Category/i }).click();
     await page.getByRole('button', { name: /^Save$/i }).click();
     await expect(
@@ -416,13 +454,17 @@ test.describe('ChildCategory - create (add) dialog', () => {
     ).toBeVisible({ timeout: 10000 });
   });
 
-  test('subcategory options are filtered by selected category', async ({ page }) => {
+  test('subcategory options are filtered by selected category', async ({
+    page,
+  }) => {
     await page.getByRole('button', { name: /Add Child Category/i }).click();
     await page.locator('[data-slot="select-trigger"]').first().click();
     await page.getByRole('option', { name: 'Clothing' }).click();
     await page.locator('[data-slot="select-trigger"]').nth(1).click();
     await expect(page.getByRole('option', { name: 'T-Shirts' })).toBeVisible();
-    await expect(page.getByRole('option', { name: 'Smartphones' })).toBeHidden();
+    await expect(
+      page.getByRole('option', { name: 'Smartphones' }),
+    ).toBeHidden();
   });
 
   test('shows No subcategories available for a category with no subs', async ({
@@ -448,11 +490,15 @@ test.describe('ChildCategory - create (add) dialog', () => {
     await page.getByPlaceholder('e.g. Smartphones').fill('FailChild');
     await selectCategoryAndSub(page, 'Electronics', 'Smartphones');
     await page.getByRole('button', { name: /^Save$/i }).click();
-    await expect(page.locator('text=create boom')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=create boom')).toBeVisible({
+      timeout: 10000,
+    });
     await expect(page.locator('text=Add New Child Category')).toBeVisible();
   });
 
-  test('create network failure shows operation failed toast', async ({ page }) => {
+  test('create network failure shows operation failed toast', async ({
+    page,
+  }) => {
     await page.route('**/api/child-category', (route) => {
       if (route.request().method() === 'POST') {
         return route.abort();
@@ -529,7 +575,9 @@ test.describe('ChildCategory - create (add) dialog', () => {
 test.describe('ChildCategory - edit dialog', () => {
   mockAdminApi();
 
-  test('opens edit dialog prefilled with child category data', async ({ page }) => {
+  test('opens edit dialog prefilled with child category data', async ({
+    page,
+  }) => {
     await editRow(page, 'Android Phones').click();
     await expect(page.locator('text=Edit Child Category')).toBeVisible();
     await expect(
@@ -541,7 +589,9 @@ test.describe('ChildCategory - edit dialog', () => {
     await expect(page.locator('img[alt="Android Phones"]')).toBeVisible();
   });
 
-  test('edit dialog shows Active select and image preview', async ({ page }) => {
+  test('edit dialog shows Active select and image preview', async ({
+    page,
+  }) => {
     await editRow(page, 'Android Phones').click();
     await expect(page.getByRole('dialog').getByText('Active')).toBeVisible();
     await expect(page.locator('img[alt="Preview"]')).toBeVisible();
@@ -549,7 +599,9 @@ test.describe('ChildCategory - edit dialog', () => {
     await expect(page.locator('[data-slot="select-trigger"]')).toHaveCount(4);
   });
 
-  test('edit child category without image shows no preview', async ({ page }) => {
+  test('edit child category without image shows no preview', async ({
+    page,
+  }) => {
     await expect(page.locator('text=Windows Laptops')).toBeVisible();
     await expect(page.locator('text=No Image')).toBeVisible();
     await editRow(page, 'Windows Laptops').click();
@@ -557,7 +609,9 @@ test.describe('ChildCategory - edit dialog', () => {
     await expect(page.locator('img[alt="Preview"]')).toBeHidden();
   });
 
-  test('updating child category shows toast and closes dialog', async ({ page }) => {
+  test('updating child category shows toast and closes dialog', async ({
+    page,
+  }) => {
     await editRow(page, 'Android Phones').click();
     await page.getByPlaceholder('e.g. Smartphones').fill('Android Phones Pro');
     await page.getByRole('button', { name: /^Update$/i }).click();
@@ -584,7 +638,9 @@ test.describe('ChildCategory - edit dialog', () => {
     await page.getByRole('option', { name: 'Clothing' }).click();
     await page.locator('[data-slot="select-trigger"]').nth(1).click();
     await expect(page.getByRole('option', { name: 'T-Shirts' })).toBeVisible();
-    await expect(page.getByRole('option', { name: 'Smartphones' })).toBeHidden();
+    await expect(
+      page.getByRole('option', { name: 'Smartphones' }),
+    ).toBeHidden();
   });
 
   test('toggling Active to No and updating succeeds', async ({ page }) => {
@@ -609,11 +665,15 @@ test.describe('ChildCategory - edit dialog', () => {
     await editRow(page, 'Android Phones').click();
     await page.getByPlaceholder('e.g. Smartphones').fill('FailUpdate');
     await page.getByRole('button', { name: /^Update$/i }).click();
-    await expect(page.locator('text=update boom')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=update boom')).toBeVisible({
+      timeout: 10000,
+    });
     await expect(page.locator('text=Edit Child Category')).toBeVisible();
   });
 
-  test('update network failure shows operation failed toast', async ({ page }) => {
+  test('update network failure shows operation failed toast', async ({
+    page,
+  }) => {
     await page.route('**/api/child-category/**', (route) => {
       if (route.request().method() === 'PUT') {
         return route.abort();
@@ -650,7 +710,9 @@ test.describe('ChildCategory - delete', () => {
     await expect(page.locator('text=Android Phones')).toBeVisible();
   });
 
-  test('confirm delete removes child category and shows toast', async ({ page }) => {
+  test('confirm delete removes child category and shows toast', async ({
+    page,
+  }) => {
     await deleteRow(page, 'Android Phones').click();
     await page.getByRole('button', { name: /^Delete$/i }).click();
     await expect(
@@ -669,7 +731,9 @@ test.describe('ChildCategory - delete', () => {
     await expect(page.locator('text=Android Phones')).toBeHidden();
   });
 
-  test('delete server error shows failure toast and keeps row', async ({ page }) => {
+  test('delete server error shows failure toast and keeps row', async ({
+    page,
+  }) => {
     await page.route('**/api/child-category/**', (route) => {
       if (route.request().method() === 'DELETE') {
         return route.fulfill({ status: 404, json: { message: 'not found' } });
@@ -698,7 +762,9 @@ test.describe('ChildCategory - pagination', () => {
 
   mockAdminApi({ childCategoryList: manyChild });
 
-  test('shows pagination controls when more than one page', async ({ page }) => {
+  test('shows pagination controls when more than one page', async ({
+    page,
+  }) => {
     await expect(page.getByText('Page 1 of 2')).toBeVisible();
     const prev = page.locator('button:has(.lucide-chevron-left)');
     const next = page.locator('button:has(.lucide-chevron-right)');
@@ -865,7 +931,9 @@ test.describe('ChildCategory - authentication and authorization', () => {
     await expect(page).toHaveURL(/.*\/admin\/login/);
   });
 
-  test('without required permission shows permission message', async ({ page }) => {
+  test('without required permission shows permission message', async ({
+    page,
+  }) => {
     await page.addInitScript(
       (token) => localStorage.setItem('token', token),
       MOCK_JWT,
@@ -918,7 +986,9 @@ test.describe('ChildCategory - edge cases', () => {
     ).toBeVisible({ timeout: 10000 });
   });
 
-  test('rapid open/close of add dialog does not break state', async ({ page }) => {
+  test('rapid open/close of add dialog does not break state', async ({
+    page,
+  }) => {
     const addBtn = page.getByRole('button', { name: /Add Child Category/i });
     for (let i = 0; i < 3; i++) {
       await addBtn.click();
@@ -929,7 +999,9 @@ test.describe('ChildCategory - edge cases', () => {
     await expect(page.locator('text=Android Phones')).toBeVisible();
   });
 
-  test('null image field renders No Image without crashing', async ({ page }) => {
+  test('null image field renders No Image without crashing', async ({
+    page,
+  }) => {
     await expect(page.locator('text=Windows Laptops')).toBeVisible();
     await expect(page.locator('text=No Image')).toBeVisible();
   });

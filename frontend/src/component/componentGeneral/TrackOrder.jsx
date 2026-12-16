@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
 import OrderProgress from './OrderProgress';
 import {
-  Search,
-  Package,
-  MapPin,
-  Phone,
-  Mail,
-  Calendar,
-  Truck,
-  ArrowRight,
   AlertCircle,
+  Mail,
+  MapPin,
+  Package,
+  Phone,
+  Search,
+  Truck,
 } from 'lucide-react';
 import sanitizeHtml from '../../utils/sanitizeHtml.js';
 import http from '../../lib/http.js';

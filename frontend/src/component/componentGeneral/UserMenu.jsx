@@ -1,17 +1,17 @@
 import React, { useEffect } from 'react';
 import useAuthUserStore from '../../store/AuthUserStore';
 import ImageComponent from './ImageComponent.jsx';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import {
-  LogOut,
-  LayoutDashboard,
-  ShoppingCart,
-  UserCog,
-  Key,
   Heart,
-  Star,
   HelpCircle,
+  Key,
+  LayoutDashboard,
+  LogOut,
+  ShoppingCart,
+  Star,
+  UserCog,
 } from 'lucide-react';
 import Skeleton from 'react-loading-skeleton';
 

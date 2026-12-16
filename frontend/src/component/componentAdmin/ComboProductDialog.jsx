@@ -1,5 +1,12 @@
 import { useCallback, useImperativeHandle, useRef } from 'react';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import ComboProductSelector from '../componentGeneral/ComboProductSelector.jsx';
 import { getVariantDisplayName } from '@/utils/variantDisplay.js';
@@ -16,10 +23,14 @@ const ComboProductDialog = ({
 }) => {
   const comboSelectorRef = useRef(null);
 
-  useImperativeHandle(comboSelectorRef, () => ({
-    validate: () => comboSelectorRef.current?.validate?.() ?? false,
-    getPayload: () => comboSelectorRef.current?.getPayload?.() ?? [],
-  }), []);
+  useImperativeHandle(
+    comboSelectorRef,
+    () => ({
+      validate: () => comboSelectorRef.current?.validate?.() ?? false,
+      getPayload: () => comboSelectorRef.current?.getPayload?.() ?? [],
+    }),
+    [],
+  );
 
   const handleClose = useCallback(() => {
     onClose();
@@ -99,9 +110,7 @@ const ComboProductDialog = ({
           <Button
             type="button"
             onClick={onAddComboProduct}
-            disabled={
-              (comboProduct?.variants?.length > 0 && !comboVariant)
-            }
+            disabled={comboProduct?.variants?.length > 0 && !comboVariant}
             className="h-11 sm:h-9"
           >
             Add to Order

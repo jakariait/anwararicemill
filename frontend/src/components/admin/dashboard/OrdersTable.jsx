@@ -8,9 +8,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Eye, Edit3, Printer, MoreHorizontal } from 'lucide-react';
+import { Edit3, Eye, MoreHorizontal, Printer } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { formatMoney, statusChip, MOCK_RECENT_ORDERS } from './data';
+import { formatMoney, MOCK_RECENT_ORDERS, statusChip } from './data';
 
 const PAYMENT_BADGE = {
   paid: 'bg-emerald-50 text-emerald-700 border-emerald-100',
@@ -47,7 +47,9 @@ export function OrdersTable({
         <TableBody>
           {rows.map((order) => {
             const status = statusChip(order.status);
-            const payment = PAYMENT_BADGE[order.paymentStatus] || 'bg-muted text-muted-foreground';
+            const payment =
+              PAYMENT_BADGE[order.paymentStatus] ||
+              'bg-muted text-muted-foreground';
             return (
               <TableRow key={order.id}>
                 <TableCell className="font-medium">{order.id}</TableCell>
@@ -60,7 +62,8 @@ export function OrdersTable({
                 </TableCell>
                 <TableCell>
                   <Badge variant="outline" className={payment}>
-                    {order.paymentStatus.charAt(0).toUpperCase() + order.paymentStatus.slice(1)}
+                    {order.paymentStatus.charAt(0).toUpperCase() +
+                      order.paymentStatus.slice(1)}
                   </Badge>
                 </TableCell>
                 <TableCell>

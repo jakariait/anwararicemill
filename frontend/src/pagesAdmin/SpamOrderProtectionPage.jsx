@@ -3,7 +3,6 @@ import MobileNumberBlocklist from '../component/componentAdmin/MobileNumberBlock
 import useBreadcrumbStore from '#store/BreadcrumbStore.js';
 import React, { useEffect } from 'react';
 import RequirePermission from '#component/componentAdmin/RequirePermission.jsx';
-import AbandonedCartsContainer from '#component/componentAdmin/AbandonedCartsContainer.jsx';
 
 const SpamOrderProtectionPage = () => {
   const setBreadcrumb = useBreadcrumbStore((s) => s.setBreadcrumb);

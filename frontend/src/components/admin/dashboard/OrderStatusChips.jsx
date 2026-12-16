@@ -1,11 +1,7 @@
 import { cn } from '@/lib/utils';
 import { statusChip } from './data';
 
-export function OrderStatusChips({
-  counts,
-  onStatusChange,
-  className,
-}) {
+export function OrderStatusChips({ counts, onStatusChange, className }) {
   const statuses = [
     'pending',
     'processing',
@@ -37,7 +33,8 @@ export function OrderStatusChips({
               chip.color,
             )}
           >
-            {chip.label} <span className="ml-1 font-bold tabular-nums">{count}</span>
+            {chip.label}{' '}
+            <span className="ml-1 font-bold tabular-nums">{count}</span>
           </button>
         );
       })}

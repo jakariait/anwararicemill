@@ -4,7 +4,7 @@ import useAuthUserStore from '../../store/AuthUserStore.js';
 import axios from 'axios';
 import { Button } from '@/components/ui/button';
 import { CircularProgress } from '@/components/ui/circular-progress';
-import { Package, Eye, ShoppingBag } from 'lucide-react';
+import { Eye, Package, ShoppingBag } from 'lucide-react';
 
 const statusStyles = {
   pending: 'bg-amber-50 text-amber-700 ring-1 ring-amber-600/20',

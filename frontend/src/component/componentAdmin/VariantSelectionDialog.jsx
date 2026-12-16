@@ -1,6 +1,20 @@
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import ImageComponent from '../componentGeneral/ImageComponent.jsx';
 import { getVariantDisplayName } from '@/utils/variantDisplay.js';
 
@@ -16,9 +30,7 @@ const VariantSelectionDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>
-            Select Variant for {selectedProduct?.name}
-          </DialogTitle>
+          <DialogTitle>Select Variant for {selectedProduct?.name}</DialogTitle>
           <DialogDescription>
             Choose a variant to add to this order.
           </DialogDescription>

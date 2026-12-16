@@ -1,5 +1,18 @@
-import { AlertTriangle, AlertCircle, Landmark, RefreshCw, Clock } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  AlertCircle,
+  AlertTriangle,
+  Clock,
+  Landmark,
+  RefreshCw,
+} from 'lucide-react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -28,7 +41,9 @@ export function AlertsPanel({
       <CardHeader className="flex items-center justify-between space-y-0 pb-2">
         <div className="flex flex-col gap-0.5">
           <CardTitle className="text-sm font-medium">Alerts</CardTitle>
-          <CardDescription className="text-xs">Requires your attention</CardDescription>
+          <CardDescription className="text-xs">
+            Requires your attention
+          </CardDescription>
         </div>
         <Button size="xs" onClick={onResolve} className="text-xs">
           <RefreshCw className="size-3.5 mr-1" /> Resolve all
@@ -60,8 +75,13 @@ export function AlertsPanel({
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-1">
-                      <p className="text-sm font-medium text-foreground">{alert.title}</p>
-                      <Badge variant="outline" className="text-xs uppercase tracking-tighter">
+                      <p className="text-sm font-medium text-foreground">
+                        {alert.title}
+                      </p>
+                      <Badge
+                        variant="outline"
+                        className="text-xs uppercase tracking-tighter"
+                      >
                         {alert.type}
                       </Badge>
                     </div>
@@ -93,7 +113,9 @@ export function AlertsPanel({
             {alerts.length} active alerts
           </span>
           <div className="h-px w-4 flex-1 bg-border" />
-          <span className="text-xs text-muted-foreground">Last checked just now</span>
+          <span className="text-xs text-muted-foreground">
+            Last checked just now
+          </span>
         </div>
       </CardFooter>
     </Card>

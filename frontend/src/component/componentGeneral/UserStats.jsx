@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import {
-  FaShoppingBag,
   FaBox,
-  FaShoppingCart,
   FaMoneyBillWave,
+  FaShoppingBag,
+  FaShoppingCart,
 } from 'react-icons/fa';
 import useCartStore from '../../store/useCartStore.js';
 import useAuthUserStore from '../../store/AuthUserStore.js';

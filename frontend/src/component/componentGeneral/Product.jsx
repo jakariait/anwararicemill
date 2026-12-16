@@ -1,14 +1,7 @@
-import React, {
-  useEffect,
-  useState,
-  useCallback,
-  useMemo,
-  useRef,
-} from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useProductStore from '../../store/useProductStore.js';
 import useCategoryStore from '../../store/useCategoryStore.js';
-import axios from 'axios';
 import { Typography } from '@/components/ui/typography';
 import Skeleton from 'react-loading-skeleton';
 import { ChevronLeft, ChevronRight } from 'lucide-react';

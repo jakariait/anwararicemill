@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  ChevronDown,
   ChevronRight,
-  Menu,
   ExternalLink,
   LogOut,
-  ChevronDown,
+  Menu,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';

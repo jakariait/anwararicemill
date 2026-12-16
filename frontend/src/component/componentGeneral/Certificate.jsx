@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { BadgeCheck, Award, ZoomIn, Clock } from 'lucide-react';
+import { Award, BadgeCheck, Clock, ZoomIn } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
 } from '@/components/ui/dialog';
 import ImageComponent from './ImageComponent.jsx';
 import SectionHeading from './SectionHeading.jsx';

@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { TextField } from '@/components/ui/text-field';
 import { Button } from '@/components/ui/button';
 import { Paper } from '@/components/ui/paper';
 import { Typography } from '@/components/ui/typography';
 import { CircularProgress } from '@/components/ui/circular-progress';
-import { KeyRound, AlertCircle, CheckCircle2, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Eye, EyeOff, KeyRound } from 'lucide-react';
 
 const ChangePassword = ({ token }) => {
   const baseUrl = import.meta.env.VITE_API_URL;

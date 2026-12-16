@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import { MessageSquare, ExternalLink } from 'lucide-react';
+import { ExternalLink, MessageSquare } from 'lucide-react';
 import useAuthUserStore from '../../store/AuthUserStore.js';
 
 const apiUrl = import.meta.env.VITE_API_URL;

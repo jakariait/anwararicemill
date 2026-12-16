@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
 import { Input } from '@/components/ui/input';
@@ -23,20 +23,20 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import {
-  Plus,
-  Search,
-  Pencil,
-  Trash2,
-  Loader2,
   ChevronLeft,
   ChevronRight,
+  Loader2,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
 } from 'lucide-react';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';
 
@@ -102,7 +102,12 @@ const SubCategoryAllinone = () => {
   const handleOpenCreate = () => {
     setIsEdit(false);
     setEditId(null);
-    setFormData({ name: '', category: '', isActive: true, showOnHomePage: false });
+    setFormData({
+      name: '',
+      category: '',
+      isActive: true,
+      showOnHomePage: false,
+    });
     setImageFile(null);
     setImagePreview(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
@@ -139,22 +144,14 @@ const SubCategoryAllinone = () => {
         fd.append('image', imageFile);
       }
       if (isEdit) {
-        await axios.put(
-          `${apiUrl}/sub-category/${editId}`,
-          fd,
-          {
-            headers: { Authorization: `Bearer ${token}` },
-          },
-        );
+        await axios.put(`${apiUrl}/sub-category/${editId}`, fd, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
         toast.success('Subcategory updated successfully!');
       } else {
-        await axios.post(
-          `${apiUrl}/sub-category`,
-          fd,
-          {
-            headers: { Authorization: `Bearer ${token}` },
-          },
-        );
+        await axios.post(`${apiUrl}/sub-category`, fd, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
         toast.success('Subcategory added successfully!');
       }
       setDialogOpen(false);
@@ -416,68 +413,68 @@ const SubCategoryAllinone = () => {
                     </SelectItem>
                   ))}
                 </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Show on Home Page</label>
-                <Select
-                  value={String(formData.showOnHomePage)}
-                  onValueChange={(value) =>
-                    setFormData({
-                      ...formData,
-                      showOnHomePage: value === 'true',
-                    })
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="true">Yes</SelectItem>
-                    <SelectItem value="false">No</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium">
-                  Image <span className="text-muted-foreground">(optional)</span>
-                </label>
-                <div className="flex items-center gap-3">
-                  <Input
-                    type="file"
-                    accept="image/*"
-                    ref={fileInputRef}
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        setImageFile(file);
-                        setImagePreview(URL.createObjectURL(file));
-                      }
-                    }}
-                    className="flex-1"
-                  />
-                  {imagePreview && (
-                    <button
-                      type="button"
-                      className="text-xs text-destructive hover:underline"
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Show on Home Page</label>
+              <Select
+                value={String(formData.showOnHomePage)}
+                onValueChange={(value) =>
+                  setFormData({
+                    ...formData,
+                    showOnHomePage: value === 'true',
+                  })
+                }
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="true">Yes</SelectItem>
+                  <SelectItem value="false">No</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">
+                Image <span className="text-muted-foreground">(optional)</span>
+              </label>
+              <div className="flex items-center gap-3">
+                <Input
+                  type="file"
+                  accept="image/*"
+                  ref={fileInputRef}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setImageFile(file);
+                      setImagePreview(URL.createObjectURL(file));
+                    }
+                  }}
+                  className="flex-1"
+                />
+                {imagePreview && (
+                  <button
+                    type="button"
+                    className="text-xs text-destructive hover:underline"
                     onClick={() => {
                       setImageFile(null);
                       setImagePreview(null);
                       if (fileInputRef.current) fileInputRef.current.value = '';
                     }}
-                    >
-                      Remove
-                    </button>
-                  )}
-                </div>
-                {imagePreview && (
-                  <img
-                    src={imagePreview}
-                    alt="Preview"
-                    className="mt-1 h-32 w-32 object-contain rounded border"
-                  />
+                  >
+                    Remove
+                  </button>
                 )}
               </div>
+              {imagePreview && (
+                <img
+                  src={imagePreview}
+                  alt="Preview"
+                  className="mt-1 h-32 w-32 object-contain rounded border"
+                />
+              )}
+            </div>
             {isEdit && (
               <div className="space-y-2">
                 <label className="text-sm font-medium">Active</label>

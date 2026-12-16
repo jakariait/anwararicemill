@@ -68,13 +68,19 @@ export function ActivityFeed({
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-baseline gap-1 text-sm">
-                  <span className="font-medium text-foreground">{r.customer}</span>
-                  <span className="text-amber-500">{'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+                  <span className="font-medium text-foreground">
+                    {r.customer}
+                  </span>
+                  <span className="text-amber-500">
+                    {'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}
+                  </span>
                 </div>
                 <p className="text-xs text-muted-foreground line-clamp-1">
                   &quot;{r.text}&quot;
                 </p>
-                <p className="text-xs text-muted-foreground mt-0.5">{r.product}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {r.product}
+                </p>
               </div>
             </div>
           ))}

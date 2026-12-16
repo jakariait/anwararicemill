@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
 import { Input } from '@/components/ui/input';
@@ -8,22 +8,22 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import {
-  Plus,
-  Search,
-  Pencil,
-  Trash2,
-  Loader2,
   ChevronLeft,
   ChevronRight,
-  ImageIcon,
   Home,
+  ImageIcon,
+  Loader2,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
 } from 'lucide-react';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';
 import Skeleton from 'react-loading-skeleton';
@@ -56,7 +56,11 @@ const GalleryAdmin = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
   const [editId, setEditId] = useState(null);
-  const [formData, setFormData] = useState({ title: '', showOnHomePage: true, tags: '' });
+  const [formData, setFormData] = useState({
+    title: '',
+    showOnHomePage: true,
+    tags: '',
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [imagePreview, setImagePreview] = useState(null);
   const [existingImage, setExistingImage] = useState(null);
@@ -209,8 +213,12 @@ const GalleryAdmin = () => {
     return galleries.filter((g) => {
       const matchesSearch =
         g.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (g.tags || []).some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
-      const matchesHome = filterShowOnHome === 'all' || g.showOnHomePage === (filterShowOnHome === 'true');
+        (g.tags || []).some((t) =>
+          t.toLowerCase().includes(searchTerm.toLowerCase()),
+        );
+      const matchesHome =
+        filterShowOnHome === 'all' ||
+        g.showOnHomePage === (filterShowOnHome === 'true');
       const matchesTag = !filterTag || (g.tags || []).includes(filterTag);
       return matchesSearch && matchesHome && matchesTag;
     });
@@ -322,7 +330,9 @@ const GalleryAdmin = () => {
                           skeletonHeight={160}
                         />
                       ) : (
-                        <span className="text-xs text-muted-foreground">No Image</span>
+                        <span className="text-xs text-muted-foreground">
+                          No Image
+                        </span>
                       )}
 
                       <div className="absolute inset-x-0 top-0 flex flex-wrap justify-end gap-1 p-1.5 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
@@ -462,7 +472,10 @@ const GalleryAdmin = () => {
                   type="checkbox"
                   checked={formData.showOnHomePage}
                   onChange={(e) =>
-                    setFormData({ ...formData, showOnHomePage: e.target.checked })
+                    setFormData({
+                      ...formData,
+                      showOnHomePage: e.target.checked,
+                    })
                   }
                   className="rounded border-input h-4 w-4"
                 />
@@ -559,8 +572,8 @@ const GalleryAdmin = () => {
             <DialogTitle>Confirm Delete</DialogTitle>
             <DialogDescription>
               Are you sure you want to delete{' '}
-              <strong>{galleryToDelete?.title || 'this image'}</strong>? This action cannot
-              be undone.
+              <strong>{galleryToDelete?.title || 'this image'}</strong>? This
+              action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

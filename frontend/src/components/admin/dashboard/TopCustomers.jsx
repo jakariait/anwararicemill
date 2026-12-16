@@ -27,7 +27,9 @@ export function TopCustomers({
             ))}
           </div>
         ) : customers.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center py-4">No customer data</p>
+          <p className="text-sm text-muted-foreground text-center py-4">
+            No customer data
+          </p>
         ) : (
           <div className="space-y-2">
             {customers.map((c) => (

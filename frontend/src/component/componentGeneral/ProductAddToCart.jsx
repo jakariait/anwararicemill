@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FaPlus, FaArrowRight, FaXmark } from 'react-icons/fa6';
+import { FaArrowRight, FaPlus, FaXmark } from 'react-icons/fa6';
 import { FiMinus } from 'react-icons/fi';
 import { FaTruck } from 'react-icons/fa';
 

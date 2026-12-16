@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaUser, FaLock } from 'react-icons/fa';
+import { FaLock, FaUser } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router-dom';
 import { Snackbar } from '@/components/ui/snackbar';
 import { Alert } from '@/components/ui/alert';

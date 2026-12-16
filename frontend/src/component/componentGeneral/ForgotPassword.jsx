@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Snackbar } from '@/components/ui/snackbar';
 import { Alert as MuiAlert } from '@/components/ui/alert';
 import { CircularProgress } from '@/components/ui/circular-progress';
-import { Mail, Lock, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Lock, Mail } from 'lucide-react';
 
 const apiUrl = import.meta.env.VITE_API_URL;
 

@@ -1,7 +1,7 @@
-import { useState, memo, useRef, useCallback, useEffect } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaAngleDown } from 'react-icons/fa6';
-import { NAV_LINKS, MORE_LINKS } from './navLinks.js';
+import { MORE_LINKS, NAV_LINKS } from './navLinks.js';
 
 const MenuBar = () => {
   return (

@@ -34,7 +34,10 @@ const useChildCategoryStore = create((set) => ({
     try {
       const response = await axios.get(`${apiUrl}/child-category/${id}`);
       // Backend returns { message, childCategory }
-      set({ selectedChildCategory: response.data?.childCategory || null, loading: false });
+      set({
+        selectedChildCategory: response.data?.childCategory || null,
+        loading: false,
+      });
     } catch (error) {
       set({
         error:

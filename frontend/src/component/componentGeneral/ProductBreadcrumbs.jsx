@@ -1,12 +1,12 @@
 import {
   Breadcrumb,
-  BreadcrumbList,
   BreadcrumbItem,
   BreadcrumbLink,
-  BreadcrumbSeparator,
+  BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { Home, ChevronRight } from 'lucide-react';
+import { ChevronRight, Home } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 
 export default function ProductBreadcrumbs({ product }) {

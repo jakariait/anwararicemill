@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Trash2, Loader2, Pencil, UploadCloud, ImageIcon } from 'lucide-react';
+import { ImageIcon, Loader2, Pencil, Trash2, UploadCloud } from 'lucide-react';
 import ImageComponent from '../componentGeneral/ImageComponent.jsx';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
 import { Input } from '@/components/ui/input';
@@ -10,10 +10,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';

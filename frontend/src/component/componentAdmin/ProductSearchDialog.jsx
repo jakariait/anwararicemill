@@ -23,11 +23,7 @@ import {
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
-const ProductSearchDialog = ({
-  open,
-  onOpenChange,
-  onProductSelect,
-}) => {
+const ProductSearchDialog = ({ open, onOpenChange, onProductSelect }) => {
   const productSearchRequestId = useRef(0);
   const [productSearchQuery, setProductSearchQuery] = useState('');
   const [searchedProducts, setSearchedProducts] = useState([]);
@@ -178,8 +174,7 @@ const ProductSearchDialog = ({
                       {searchedProducts.map((product) => {
                         const hasVariants = product.variants?.length > 0;
                         const isCombo =
-                          product.isCombo &&
-                          product.comboProducts?.length > 0;
+                          product.isCombo && product.comboProducts?.length > 0;
                         const isUnavailable =
                           !hasVariants && product.finalStock < 1;
 

@@ -1,12 +1,9 @@
 import { Button } from '@/components/ui/button';
 import CustomerStatusBreakdown from './CustomerStatusBreakdown.jsx';
-import { Repeat2, History } from 'lucide-react';
+import { History, Repeat2 } from 'lucide-react';
 import { formatAmount } from '@/utils/formatAmount.js';
 
-const RepeatCustomerBanner = ({
-  order,
-  onViewHistory,
-}) => {
+const RepeatCustomerBanner = ({ order, onViewHistory }) => {
   if (!order || order.customerOrderCount <= 1) return null;
 
   return (
@@ -20,8 +17,7 @@ const RepeatCustomerBanner = ({
             Repeat customer
           </p>
           <p className="text-sm text-amber-800/80 dark:text-amber-200/70">
-            {order.shippingInfo?.fullName || 'This customer'} has
-            placed{' '}
+            {order.shippingInfo?.fullName || 'This customer'} has placed{' '}
             <span className="font-semibold tabular-nums">
               {order.customerOrderCount}
             </span>{' '}

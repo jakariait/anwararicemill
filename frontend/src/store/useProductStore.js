@@ -175,9 +175,13 @@ const useProductStore = create((set, get) => ({
 
     try {
       const token = useAuthAdminStore.getState().token;
-      await http.post(`${apiUrl}/products/${id}/duplicate`, {}, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await http.post(
+        `${apiUrl}/products/${id}/duplicate`,
+        {},
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
 
       set({ loading: false });
     } catch (error) {

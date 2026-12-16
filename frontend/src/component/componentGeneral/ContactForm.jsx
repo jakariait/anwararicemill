@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  Phone,
+  CheckCircle,
+  ChevronRight,
   Mail,
   MapPin,
-  ChevronRight,
+  Phone,
   Send,
-  CheckCircle,
   XCircle,
 } from 'lucide-react';
 import Skeleton from 'react-loading-skeleton';

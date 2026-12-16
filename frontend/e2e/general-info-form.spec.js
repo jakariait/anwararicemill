@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 // E2E tests run against the Vite dev server and mock ALL backend API calls,
 // so they are fully deterministic — no backend/DB/Redis required.

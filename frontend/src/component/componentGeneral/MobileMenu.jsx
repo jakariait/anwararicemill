@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
-import { NAV_LINKS, MORE_LINKS } from './navLinks.js';
+import { MORE_LINKS, NAV_LINKS } from './navLinks.js';
 
 const MobileMenu = () => {
   const [isMoreOpen, setIsMoreOpen] = useState(false);

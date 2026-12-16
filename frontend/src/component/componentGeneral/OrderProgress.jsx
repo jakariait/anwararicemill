@@ -1,4 +1,4 @@
-import { FaClock, FaCheckCircle, FaShippingFast, FaBox } from 'react-icons/fa';
+import { FaBox, FaCheckCircle, FaClock, FaShippingFast } from 'react-icons/fa';
 
 const OrderProgress = ({ status }) => {
   const steps = [

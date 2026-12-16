@@ -1,10 +1,10 @@
 import {
   BrowserRouter as Router,
-  Routes,
-  Route,
   Outlet,
+  Route,
+  Routes,
 } from 'react-router-dom';
-import { useEffect, lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import TagManager from 'react-gtm-module';
 
 import useColorStore from './store/ColorStore.js';
@@ -26,11 +26,14 @@ import AdminLoading from './component/skeleton/AdminLoading.jsx';
 
 import UserLayout from './component/componentGeneral/UserLayout.jsx';
 import CustomerFeedbackPage from '@/pagesAdmin/CustomerFeedbackPage.jsx';
+import TeamMembersPage from '@/pagesAdmin/TeamMembersPage.jsx';
 import BrandsPage from '@/pagesAdmin/BrandsPage.jsx';
 import BrandsPageUser from '@/pagesUser/BrandsPageUser.jsx';
 import AdminProductQuestionsPage from '#pagesAdmin/AdminProductQuestionsPage.jsx';
 import UserQuestionsPage from '#pagesUser/UserQuestionsPage.jsx';
 import GalleryPage from '#pagesUser/GalleryPage.jsx';
+import OurTeamPage from '#pagesUser/OurTeamPage.jsx';
+
 const LayoutAdmin = lazy(
   () => import('./component/componentAdmin/LayoutAdmin.jsx'),
 );
@@ -272,6 +275,7 @@ function App() {
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/brands" element={<BrandsPageUser />} />
             <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/our-team" element={<OurTeamPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Route>
@@ -388,6 +392,7 @@ function App() {
                 path="/admin/customer-feedback"
                 element={<CustomerFeedbackPage />}
               />
+              <Route path="/admin/team-members" element={<TeamMembersPage />} />
               <Route path="/admin/brands" element={<BrandsPage />} />
               <Route
                 path="/admin/certificates"

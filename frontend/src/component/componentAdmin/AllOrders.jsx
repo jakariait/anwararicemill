@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import useOrderStore from '../../store/useOrderStore.js';
@@ -32,10 +32,10 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import {
   Tooltip,
@@ -267,7 +267,8 @@ const AllOrders = ({
   const [sendingToCourier, setSendingToCourier] = useState(false);
   const [downloadingOrders, setDownloadingOrders] = useState(false);
   const [deletingOrder, setDeletingOrder] = useState(false);
-  const [customerOrdersDialogOpen, setCustomerOrdersDialogOpen] = useState(false);
+  const [customerOrdersDialogOpen, setCustomerOrdersDialogOpen] =
+    useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [productMap, setProductMap] = useState({});
   const productCacheRef = useRef(new Map());
@@ -1240,9 +1241,11 @@ const AllOrders = ({
                                         type="button"
                                         onClick={() => {
                                           setSelectedCustomer({
-                                            fullName: order.shippingInfo?.fullName,
+                                            fullName:
+                                              order.shippingInfo?.fullName,
                                             phone: order.shippingInfo?.mobileNo,
-                                            orderCount: order.customerOrderCount,
+                                            orderCount:
+                                              order.customerOrderCount,
                                           });
                                           setCustomerOrdersDialogOpen(true);
                                         }}
@@ -1490,7 +1493,8 @@ const AllOrders = ({
               className="text-sm tabular-nums text-muted-foreground"
               aria-live="polite"
             >
-              Showing {startEntry} to {endEntry} of {effectiveTotalOrders} entries
+              Showing {startEntry} to {endEntry} of {effectiveTotalOrders}{' '}
+              entries
               {searchQuery && ' (filtered)'}
             </p>
             <nav

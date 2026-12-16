@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { Buffer } from 'buffer';
 
 const URL = '/admin/subcategory';

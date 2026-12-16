@@ -1,17 +1,12 @@
 import {
   lazy,
   Suspense,
+  useCallback,
   useEffect,
   useRef,
   useState,
-  useCallback,
 } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-const Editor = lazy(() =>
-  import('primereact/editor').then((module) => ({
-    default: module.Editor,
-  })),
-);
+import { useNavigate, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -24,6 +19,12 @@ import { X } from 'lucide-react';
 import axios from 'axios';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
 import ImageComponent from '../componentGeneral/ImageComponent.jsx';
+
+const Editor = lazy(() =>
+  import('primereact/editor').then((module) => ({
+    default: module.Editor,
+  })),
+);
 
 const EditBlog = () => {
   const { id: blogId } = useParams();

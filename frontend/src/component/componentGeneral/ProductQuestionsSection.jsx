@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
-import { Send, MessageCircle, CornerDownRight, Search } from 'lucide-react';
+import { CornerDownRight, MessageCircle, Search, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import useAuthUserStore from '../../store/AuthUserStore.js';
 

@@ -14,14 +14,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import {
-  Eye,
-  ShoppingBag,
-  Search,
-  X,
   ChevronLeft,
   ChevronRight,
+  Eye,
   RefreshCw,
   RotateCcw,
+  Search,
+  ShoppingBag,
+  X,
 } from 'lucide-react';
 
 const PAGE_SIZE_OPTIONS = [5, 8, 10, 20, 50];

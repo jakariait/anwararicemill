@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
-import { Loader2, Trash2, Plus } from 'lucide-react';
+import { Loader2, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';
 
@@ -49,12 +49,12 @@ const MobileNumberBlocklist = () => {
       );
       setConfig((prev) => ({ ...prev, enabled: res.data.data.enabled }));
       toast.success(
-        `Mobile number blocklist ${res.data.data.enabled ? 'enabled' : 'disabled'} successfully.`
+        `Mobile number blocklist ${res.data.data.enabled ? 'enabled' : 'disabled'} successfully.`,
       );
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-          'Failed to update mobile blocklist status.'
+          'Failed to update mobile blocklist status.',
       );
       console.error(error);
     } finally {
@@ -83,7 +83,7 @@ const MobileNumberBlocklist = () => {
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-          'Failed to add mobile number to blocklist.'
+          'Failed to add mobile number to blocklist.',
       );
       console.error(error);
     } finally {
@@ -105,7 +105,7 @@ const MobileNumberBlocklist = () => {
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-          'Failed to remove mobile number from blocklist.'
+          'Failed to remove mobile number from blocklist.',
       );
       console.error(error);
     } finally {
@@ -134,9 +134,12 @@ const MobileNumberBlocklist = () => {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <div>
-              <Label className="font-medium">Enable Mobile Number Blocklist</Label>
+              <Label className="font-medium">
+                Enable Mobile Number Blocklist
+              </Label>
               <p className="text-xs text-muted-foreground">
-                When enabled, orders from blocked mobile numbers will be rejected.
+                When enabled, orders from blocked mobile numbers will be
+                rejected.
               </p>
             </div>
             <Switch

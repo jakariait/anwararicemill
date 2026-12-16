@@ -1,19 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import {
-  Phone,
-  Mail,
-  MapPin,
-  ChevronRight,
-  Send,
-  CheckCircle,
-  XCircle,
-} from 'lucide-react';
+import { CheckCircle, Mail, MapPin, Phone, Send, XCircle } from 'lucide-react';
 import Skeleton from 'react-loading-skeleton';
 import SocialMedia from '../component/componentGeneral/SocialMedia.jsx';
 import GeneralInfoStore from '../store/GeneralInfoStore.js';
-import ImageComponent from '../component/componentGeneral/ImageComponent.jsx';
 import axios from 'axios';
 import SectionHeading from '../component/componentGeneral/SectionHeading.jsx';
 

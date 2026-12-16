@@ -5,10 +5,10 @@ import useGeneralInfoStore from '../../store/GeneralInfoStore.js';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
-import { Plus, Trash2, ImagePlus } from 'lucide-react';
+import { ImagePlus, Plus, Trash2 } from 'lucide-react';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';
 
 const ImageUploadCard = ({ label, name, preview, existing, onFileChange }) => (
@@ -373,10 +373,15 @@ export default function GeneralInfoForm() {
                 id="WhatsAppNumberIsActive"
                 checked={formData.WhatsAppNumberIsActive}
                 onCheckedChange={(checked) =>
-                  setFormData((prev) => ({ ...prev, WhatsAppNumberIsActive: checked }))
+                  setFormData((prev) => ({
+                    ...prev,
+                    WhatsAppNumberIsActive: checked,
+                  }))
                 }
               />
-              <Label htmlFor="WhatsAppNumberIsActive">WhatsApp Number Active</Label>
+              <Label htmlFor="WhatsAppNumberIsActive">
+                WhatsApp Number Active
+              </Label>
             </div>
           </CardContent>
         </Card>

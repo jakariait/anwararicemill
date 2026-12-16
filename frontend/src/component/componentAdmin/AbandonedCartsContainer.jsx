@@ -17,21 +17,21 @@ import {
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import {
-  Search,
-  RotateCcw,
-  Trash2,
-  Pencil,
-  ShoppingCart,
   ChevronLeft,
   ChevronRight,
   Loader2,
+  Pencil,
+  RotateCcw,
+  Search,
+  ShoppingCart,
+  Trash2,
 } from 'lucide-react';
 import RequirePermission from './RequirePermission.jsx';
 

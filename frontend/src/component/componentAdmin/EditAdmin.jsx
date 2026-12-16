@@ -5,7 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import useAuthAdminStore from '../../store/AuthAdminStore';
 import PermissionsCheckboxGroup from './PermissionsCheckboxGroup.jsx';

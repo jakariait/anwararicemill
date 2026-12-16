@@ -1,18 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 import {
-  Trash2,
-  Loader2,
-  Pencil,
   BadgeCheck,
+  Boxes,
   Factory,
   FlaskConical,
-  Truck,
-  Boxes,
-  Package,
-  ShieldCheck,
   Leaf,
+  Loader2,
+  Package,
+  Pencil,
   Scale,
+  ShieldCheck,
+  Trash2,
+  Truck,
 } from 'lucide-react';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
 import { Input } from '@/components/ui/input';
@@ -29,10 +29,10 @@ import {
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';

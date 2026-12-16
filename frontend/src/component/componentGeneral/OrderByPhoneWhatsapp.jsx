@@ -1,4 +1,4 @@
-import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
+import { FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
 import { getWhatsAppLink } from '@/utils/brand';
 import useGeneralInfoStore from '@/store/GeneralInfoStore';
 

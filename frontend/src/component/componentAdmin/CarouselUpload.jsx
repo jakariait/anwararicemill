@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  UploadCloud,
-  Trash2,
-  Pencil,
-  Link2,
   ExternalLink,
   ImageIcon,
+  Link2,
+  Pencil,
+  Trash2,
+  UploadCloud,
 } from 'lucide-react';
 import ImageComponent from '../componentGeneral/ImageComponent.jsx';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
@@ -18,10 +18,10 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';
@@ -107,16 +107,12 @@ const CarouselUpload = () => {
 
     setUploading(true);
     try {
-      const response = await axios.post(
-        `${apiUrl}/createcarousel`,
-        formData,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-            Authorization: `Bearer ${token}`,
-          },
+      const response = await axios.post(`${apiUrl}/createcarousel`, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
       setImages((prev) => [...prev, response.data]);
       toast.success('Slider image added!');
       cancelPending();
@@ -327,14 +323,10 @@ const CarouselUpload = () => {
                   />
                 </div>
                 <p className="truncate text-xs text-muted-foreground">
-                  {pendingFile.name} ·{' '}
-                  {(pendingFile.size / 1024).toFixed(0)} KB
+                  {pendingFile.name} · {(pendingFile.size / 1024).toFixed(0)} KB
                 </p>
                 <div className="mt-auto flex gap-2">
-                  <Button
-                    onClick={confirmUpload}
-                    disabled={uploading}
-                  >
+                  <Button onClick={confirmUpload} disabled={uploading}>
                     {uploading ? 'Uploading...' : 'Upload Image'}
                   </Button>
                   <Button
@@ -402,10 +394,7 @@ const CarouselUpload = () => {
             <Button variant="outline" onClick={() => setDeleteTarget(null)}>
               Cancel
             </Button>
-            <Button
-              variant="destructive"
-              onClick={handleImageDelete}
-            >
+            <Button variant="destructive" onClick={handleImageDelete}>
               Delete
             </Button>
           </DialogFooter>

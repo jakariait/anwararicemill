@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import {
-  Search,
+  ArrowRight,
   Bell,
-  Settings as SettingsIcon,
-  Sun,
+  ChevronDown,
   Moon,
   Plus,
-  ArrowRight,
-  ChevronDown,
+  Search,
+  Settings as SettingsIcon,
+  Sun,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,7 +18,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import { PERIODS } from './data';
 
 export function Topbar({
@@ -95,9 +99,15 @@ export function Topbar({
               size="icon-xs"
               onClick={onThemeToggle}
               variant="outline"
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={
+                isDark ? 'Switch to light mode' : 'Switch to dark mode'
+              }
             >
-              {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+              {isDark ? (
+                <Sun className="size-4" />
+              ) : (
+                <Moon className="size-4" />
+              )}
             </Button>
             <Popover>
               <PopoverTrigger asChild>
@@ -126,7 +136,10 @@ export function Topbar({
                     'Low stock: Denim Jacket (L)',
                     'Payment failed: order #10478',
                   ].map((n, i) => (
-                    <div key={i} className="flex items-start gap-2 px-3 py-2 text-sm cursor-pointer hover:bg-accent rounded-lg">
+                    <div
+                      key={i}
+                      className="flex items-start gap-2 px-3 py-2 text-sm cursor-pointer hover:bg-accent rounded-lg"
+                    >
                       <Bell className="size-3.5 mt-0.5 text-muted-foreground" />
                       <p className="leading-tight">{n}</p>
                     </div>
@@ -152,7 +165,9 @@ export function Topbar({
               <PopoverContent className="w-48 p-0" align="end">
                 <div className="px-3 py-2 border-b">
                   <p className="text-sm font-semibold">{userName}</p>
-                  <p className="text-xs text-muted-foreground">store@shop.com</p>
+                  <p className="text-xs text-muted-foreground">
+                    store@shop.com
+                  </p>
                 </div>
                 <div className="p-2 space-y-1">
                   <div className="flex items-center gap-2 px-3 py-2 text-sm cursor-pointer hover:bg-accent rounded-lg">

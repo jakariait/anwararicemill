@@ -8,10 +8,10 @@ import { CircularProgress } from '@/components/ui/circular-progress';
 import {
   Table,
   TableBody,
-  TableRow,
   TableCell,
-  TableHead,
   TableContainer,
+  TableHead,
+  TableRow,
 } from '@/components/ui/table';
 
 const OrderDetailsByNo = () => {

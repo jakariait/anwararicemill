@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 const URL = '/admin/about-us';
 const MOCK_JWT =

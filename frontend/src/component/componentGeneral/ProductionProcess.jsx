@@ -213,7 +213,7 @@
 // }
 
 import { useEffect, useRef, useState } from 'react';
-import { Wheat, Filter, Cog, Layers, PackageCheck } from 'lucide-react';
+import { Cog, Filter, Layers, PackageCheck, Wheat } from 'lucide-react';
 
 const steps = [
   {

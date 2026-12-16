@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { TextField } from '@/components/ui/text-field';
 import { Button } from '@/components/ui/button';
@@ -6,11 +6,11 @@ import { Paper } from '@/components/ui/paper';
 import { Typography } from '@/components/ui/typography';
 import { CircularProgress } from '@/components/ui/circular-progress';
 import {
+  AlertCircle,
+  CheckCircle2,
   Trash2 as DeleteIcon,
   Upload,
   User,
-  CheckCircle2,
-  AlertCircle,
 } from 'lucide-react';
 
 const UpdateUserForm = ({ token }) => {

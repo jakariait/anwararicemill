@@ -13,21 +13,21 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import {
-  Edit,
-  Trash2,
   ChevronLeft,
   ChevronRight,
-  Plus,
+  Edit,
   Loader2,
+  Plus,
+  Trash2,
 } from 'lucide-react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AuthAdminStore from '../../store/AuthAdminStore.js';
 import { SectionHeader } from '#component/componentAdmin/SectionHeader.jsx';
 

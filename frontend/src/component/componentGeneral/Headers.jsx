@@ -1,7 +1,7 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { FiMenu, FiX, FiPhone, FiChevronDown } from 'react-icons/fi';
-import { CiShoppingCart, CiHeart, CiSearch } from 'react-icons/ci';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { FiChevronDown, FiMenu, FiPhone, FiX } from 'react-icons/fi';
+import { CiHeart, CiSearch, CiShoppingCart } from 'react-icons/ci';
 import { IoPersonOutline } from 'react-icons/io5';
 import { IoIosLogOut } from 'react-icons/io';
 import Skeleton from 'react-loading-skeleton';

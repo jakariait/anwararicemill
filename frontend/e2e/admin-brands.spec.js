@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { Buffer } from 'buffer';
 
 const URL = '/admin/brands';
@@ -78,7 +78,10 @@ function mockAdminApi({ brandList = brands } = {}) {
           },
         });
       }
-      return route.fulfill({ status: 405, json: { message: 'method not allowed' } });
+      return route.fulfill({
+        status: 405,
+        json: { message: 'method not allowed' },
+      });
     });
 
     await page.route('**/api/brands/**', (route) => {
@@ -102,7 +105,10 @@ function mockAdminApi({ brandList = brands } = {}) {
           json: { success: true, message: 'Brand deleted successfully' },
         });
       }
-      return route.fulfill({ status: 405, json: { message: 'method not allowed' } });
+      return route.fulfill({
+        status: 405,
+        json: { message: 'method not allowed' },
+      });
     });
 
     await page.goto(URL, { waitUntil: 'networkidle' });
@@ -198,7 +204,9 @@ test.describe('Brands - search and filtering', () => {
 test.describe('Brands - create (add) dialog', () => {
   mockAdminApi();
 
-  test('opens add dialog with correct title and description', async ({ page }) => {
+  test('opens add dialog with correct title and description', async ({
+    page,
+  }) => {
     await page.getByRole('button', { name: /Add Brand/i }).click();
     await expect(page.locator('text=Add New Brand')).toBeVisible();
     await expect(page.locator('text=Create a new brand.')).toBeVisible();
@@ -213,7 +221,9 @@ test.describe('Brands - create (add) dialog', () => {
     await expect(page.locator('input[type="file"]')).toBeVisible();
   });
 
-  test('inline required message shows while name is empty', async ({ page }) => {
+  test('inline required message shows while name is empty', async ({
+    page,
+  }) => {
     await page.getByRole('button', { name: /Add Brand/i }).click();
     await expect(page.locator('text=Brand name is required')).toBeVisible();
   });
@@ -245,9 +255,9 @@ test.describe('Brands - create (add) dialog', () => {
     await page.getByRole('button', { name: /Add Brand/i }).click();
     await page.getByPlaceholder('e.g. Samsung').fill('Sony');
     await page.getByRole('button', { name: /^Save$/i }).click();
-    await expect(
-      page.locator('text=Brand added successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand added successfully!')).toBeVisible({
+      timeout: 10000,
+    });
     await expect(page.locator('text=Add New Brand')).toBeHidden();
   });
 
@@ -265,9 +275,9 @@ test.describe('Brands - create (add) dialog', () => {
     await page.getByRole('button', { name: /Remove/i }).click();
     await expect(page.locator('img[alt="Preview"]')).toBeHidden();
     await page.getByRole('button', { name: /^Save$/i }).click();
-    await expect(
-      page.locator('text=Brand added successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand added successfully!')).toBeVisible({
+      timeout: 10000,
+    });
   });
 
   test('create with Top Brand checked succeeds', async ({ page }) => {
@@ -275,9 +285,9 @@ test.describe('Brands - create (add) dialog', () => {
     await page.getByPlaceholder('e.g. Samsung').fill('TopOne');
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: /^Save$/i }).click();
-    await expect(
-      page.locator('text=Brand added successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand added successfully!')).toBeVisible({
+      timeout: 10000,
+    });
   });
 
   test('create server error shows error toast and keeps dialog open', async ({
@@ -292,11 +302,15 @@ test.describe('Brands - create (add) dialog', () => {
     await page.getByRole('button', { name: /Add Brand/i }).click();
     await page.getByPlaceholder('e.g. Samsung').fill('FailBrand');
     await page.getByRole('button', { name: /^Save$/i }).click();
-    await expect(page.locator('text=create boom')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=create boom')).toBeVisible({
+      timeout: 10000,
+    });
     await expect(page.locator('text=Add New Brand')).toBeVisible();
   });
 
-  test('create network failure shows operation failed toast', async ({ page }) => {
+  test('create network failure shows operation failed toast', async ({
+    page,
+  }) => {
     await page.route('**/api/brands', (route) => {
       if (route.request().method() === 'POST') {
         return route.abort();
@@ -327,9 +341,9 @@ test.describe('Brands - create (add) dialog', () => {
     await page.getByPlaceholder('e.g. Samsung').fill('PayloadBrand');
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: /^Save$/i }).click();
-    await expect(
-      page.locator('text=Brand added successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand added successfully!')).toBeVisible({
+      timeout: 10000,
+    });
     expect(captured.length).toBeGreaterThan(0);
     const body = String(captured[captured.length - 1] || '');
     expect(body).toContain('PayloadBrand');
@@ -358,9 +372,9 @@ test.describe('Brands - create (add) dialog', () => {
     await page.getByPlaceholder('e.g. Samsung').fill('SlowSave');
     await page.getByRole('button', { name: /^Save$/i }).click();
     await expect(page.getByRole('button', { name: /Saving/i })).toBeVisible();
-    await expect(
-      page.locator('text=Brand added successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand added successfully!')).toBeVisible({
+      timeout: 10000,
+    });
   });
 });
 
@@ -375,7 +389,9 @@ test.describe('Brands - edit dialog', () => {
     await expect(page.locator('img[alt="Samsung"]')).toBeVisible();
   });
 
-  test('edit dialog shows logo preview when brand has a logo', async ({ page }) => {
+  test('edit dialog shows logo preview when brand has a logo', async ({
+    page,
+  }) => {
     await editCard(page, 'Samsung').click();
     await expect(page.locator('img[alt="Preview"]')).toBeVisible();
   });
@@ -392,9 +408,9 @@ test.describe('Brands - edit dialog', () => {
     await editCard(page, 'Samsung').click();
     await page.getByPlaceholder('e.g. Samsung').fill('Samsung Pro');
     await page.getByRole('button', { name: /^Update$/i }).click();
-    await expect(
-      page.locator('text=Brand updated successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand updated successfully!')).toBeVisible({
+      timeout: 10000,
+    });
     await expect(page.locator('text=Edit Brand')).toBeHidden();
   });
 
@@ -411,9 +427,9 @@ test.describe('Brands - edit dialog', () => {
     await editCard(page, 'Apple').click();
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: /^Update$/i }).click();
-    await expect(
-      page.locator('text=Brand updated successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand updated successfully!')).toBeVisible({
+      timeout: 10000,
+    });
   });
 
   test('removing logo in edit hides the preview', async ({ page }) => {
@@ -435,11 +451,15 @@ test.describe('Brands - edit dialog', () => {
     await editCard(page, 'Samsung').click();
     await page.getByPlaceholder('e.g. Samsung').fill('FailUpdate');
     await page.getByRole('button', { name: /^Update$/i }).click();
-    await expect(page.locator('text=update boom')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=update boom')).toBeVisible({
+      timeout: 10000,
+    });
     await expect(page.locator('text=Edit Brand')).toBeVisible();
   });
 
-  test('update network failure shows operation failed toast', async ({ page }) => {
+  test('update network failure shows operation failed toast', async ({
+    page,
+  }) => {
     await page.route('**/api/brands/**', (route) => {
       if (route.request().method() === 'PUT') {
         return route.abort();
@@ -460,9 +480,7 @@ test.describe('Brands - delete', () => {
   test('opens delete confirmation dialog with brand name', async ({ page }) => {
     await deleteCard(page, 'Samsung').click();
     await expect(page.locator('text=Confirm Delete')).toBeVisible();
-    await expect(
-      page.getByRole('dialog').getByText('Samsung'),
-    ).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('Samsung')).toBeVisible();
     await expect(page.getByRole('button', { name: /^Cancel$/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /^Delete$/i })).toBeVisible();
   });
@@ -477,18 +495,18 @@ test.describe('Brands - delete', () => {
   test('confirm delete removes brand and shows toast', async ({ page }) => {
     await deleteCard(page, 'Samsung').click();
     await page.getByRole('button', { name: /^Delete$/i }).click();
-    await expect(
-      page.locator('text=Brand deleted successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand deleted successfully!')).toBeVisible({
+      timeout: 10000,
+    });
     await expect(page.locator('text=Samsung')).toBeHidden();
   });
 
   test('delete persists after page reload', async ({ page }) => {
     await deleteCard(page, 'Samsung').click();
     await page.getByRole('button', { name: /^Delete$/i }).click();
-    await expect(
-      page.locator('text=Brand deleted successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand deleted successfully!')).toBeVisible({
+      timeout: 10000,
+    });
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.locator('text=Samsung')).toBeHidden();
   });
@@ -504,9 +522,9 @@ test.describe('Brands - delete', () => {
     });
     await deleteCard(page, 'Samsung').click();
     await page.getByRole('button', { name: /^Delete$/i }).click();
-    await expect(
-      page.locator('text=Failed to delete brand.'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Failed to delete brand.')).toBeVisible({
+      timeout: 10000,
+    });
     await expect(page.locator('text=Samsung')).toBeVisible();
   });
 });
@@ -521,7 +539,9 @@ test.describe('Brands - pagination', () => {
 
   mockAdminApi({ brandList: manyBrands });
 
-  test('shows pagination controls when more than one page', async ({ page }) => {
+  test('shows pagination controls when more than one page', async ({
+    page,
+  }) => {
     await expect(page.getByText('Showing')).toBeVisible();
     await expect(page.getByText('20 of 25 brands')).toBeVisible();
     await expect(page.getByText('1 / 2')).toBeVisible();
@@ -692,20 +712,18 @@ test.describe('Brands - edge cases', () => {
     await page.getByRole('button', { name: /Add Brand/i }).click();
     await page.getByPlaceholder('e.g. Samsung').fill('A'.repeat(200));
     await page.getByRole('button', { name: /^Save$/i }).click();
-    await expect(
-      page.locator('text=Brand added successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand added successfully!')).toBeVisible({
+      timeout: 10000,
+    });
   });
 
   test('special characters in name are accepted', async ({ page }) => {
     await page.getByRole('button', { name: /Add Brand/i }).click();
-    await page
-      .getByPlaceholder('e.g. Samsung')
-      .fill('A&B (2026) #@! <Ltd>');
+    await page.getByPlaceholder('e.g. Samsung').fill('A&B (2026) #@! <Ltd>');
     await page.getByRole('button', { name: /^Save$/i }).click();
-    await expect(
-      page.locator('text=Brand added successfully!'),
-    ).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Brand added successfully!')).toBeVisible({
+      timeout: 10000,
+    });
   });
 
   test('rapid open/close of add dialog does not break state', async ({
@@ -726,7 +744,9 @@ test.describe('Brands - edge cases', () => {
     await expect(page.locator('text=No Logo')).toBeVisible();
   });
 
-  test('brand without logo and not top renders plain card', async ({ page }) => {
+  test('brand without logo and not top renders plain card', async ({
+    page,
+  }) => {
     await expect(card(page, 'Apple').getByText('Top')).toBeHidden();
     await expect(card(page, 'Apple').getByText('No Logo')).toBeVisible();
   });

@@ -23,20 +23,20 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import {
-  Plus,
-  Search,
-  Pencil,
-  Trash2,
-  Loader2,
   ChevronLeft,
   ChevronRight,
+  Loader2,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
 } from 'lucide-react';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';
 
@@ -269,7 +269,9 @@ const AdminCategoryAllinone = () => {
                         </TableCell>
                         <TableCell className="text-center">
                           <Badge
-                            variant={cat.showOnHomePage ? 'default' : 'secondary'}
+                            variant={
+                              cat.showOnHomePage ? 'default' : 'secondary'
+                            }
                           >
                             {cat.showOnHomePage ? 'Yes' : 'No'}
                           </Badge>
@@ -291,7 +293,7 @@ const AdminCategoryAllinone = () => {
                             >
                               <Trash2 className="size-3.5" />
                             </Button>
-            </div>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))
@@ -407,7 +409,8 @@ const AdminCategoryAllinone = () => {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">
-                  Image <span className="text-muted-foreground">(optional)</span>
+                  Image{' '}
+                  <span className="text-muted-foreground">(optional)</span>
                 </label>
                 <div className="flex items-center gap-3">
                   <Input
@@ -427,11 +430,12 @@ const AdminCategoryAllinone = () => {
                     <button
                       type="button"
                       className="text-xs text-destructive hover:underline"
-                    onClick={() => {
-                      setImageFile(null);
-                      setImagePreview(null);
-                      if (fileInputRef.current) fileInputRef.current.value = '';
-                    }}
+                      onClick={() => {
+                        setImageFile(null);
+                        setImagePreview(null);
+                        if (fileInputRef.current)
+                          fileInputRef.current.value = '';
+                      }}
                     >
                       Remove
                     </button>

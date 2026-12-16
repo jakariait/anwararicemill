@@ -87,9 +87,7 @@ const useFlagStore = create((set) => ({
       const updated = response.data?.data;
       if (updated) {
         set((state) => ({
-          flags: state.flags.map((flag) =>
-            flag._id === id ? updated : flag,
-          ),
+          flags: state.flags.map((flag) => (flag._id === id ? updated : flag)),
           loading: false,
         }));
       } else {

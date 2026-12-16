@@ -1,22 +1,23 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  LayoutGrid,
-  Menu,
-  X,
-  ShoppingCart,
-  Package,
-  Users,
-  Box,
-  CreditCard,
-  BarChart3,
-  Megaphone,
-  MessageSquareQuote,
-  Settings,
-  LogOut,
-  ChevronDown,
   Award,
+  BarChart3,
+  Box,
+  ChevronDown,
+  CreditCard,
   Images,
+  LayoutGrid,
+  LogOut,
+  Megaphone,
+  Menu,
+  MessageSquareQuote,
+  Package,
+  Settings,
+  ShoppingCart,
+  Users,
+  User,
+  X,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Drawer } from '@/components/ui/drawer';
@@ -49,6 +50,11 @@ const NAV_ITEMS = [
     label: 'Customers',
     icon: Users,
     path: '/admin/customers',
+  },
+  {
+    label: 'Team Members',
+    icon: User,
+    path: '/admin/team-members',
   },
   {
     label: 'Inventory',

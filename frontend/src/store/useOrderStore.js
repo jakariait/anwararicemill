@@ -106,19 +106,19 @@ const useOrderStore = create((set, get) => ({
       if (res.data.success) {
         const { orders, totalOrders, totalPages, currentPage } = res.data;
 
-      if (status) {
-        set((state) => ({
-          orderListByStatus: {
-            ...state.orderListByStatus,
-            [status]: orders || [],
-          },
-          totalByStatus: {
-            ...state.totalByStatus,
-            [status]: totalOrders || 0,
-          },
-          orderListLoading: false,
-        }));
-      } else {
+        if (status) {
+          set((state) => ({
+            orderListByStatus: {
+              ...state.orderListByStatus,
+              [status]: orders || [],
+            },
+            totalByStatus: {
+              ...state.totalByStatus,
+              [status]: totalOrders || 0,
+            },
+            orderListLoading: false,
+          }));
+        } else {
           set({
             allOrders: orders || [],
             totalOrders: totalOrders || 0,

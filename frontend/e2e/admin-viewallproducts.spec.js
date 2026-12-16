@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 const URL = '/admin/manage-products';
 
@@ -131,7 +131,10 @@ function mockAdminApi({ productList = products } = {}) {
           json: { success: true, message: 'duplicated' },
         });
       }
-      return route.fulfill({ status: 405, json: { message: 'method not allowed' } });
+      return route.fulfill({
+        status: 405,
+        json: { message: 'method not allowed' },
+      });
     });
 
     await page.goto(URL, { waitUntil: 'networkidle' });
@@ -186,18 +189,28 @@ test.describe('ViewAllProducts - initial rendering', () => {
   });
 
   test('renders variant price range and count', async ({ page }) => {
-    await expect(row(page, 'Wireless Mouse').locator('text=৳500')).toBeVisible();
-    await expect(row(page, 'Wireless Mouse').locator('text=2 var.')).toBeVisible();
+    await expect(
+      row(page, 'Wireless Mouse').locator('text=৳500'),
+    ).toBeVisible();
+    await expect(
+      row(page, 'Wireless Mouse').locator('text=2 var.'),
+    ).toBeVisible();
   });
 
-  test('renders single price with discount strike-through', async ({ page }) => {
+  test('renders single price with discount strike-through', async ({
+    page,
+  }) => {
     await expect(row(page, 'Keyboard').locator('text=৳1500')).toBeVisible();
     await expect(row(page, 'Keyboard').locator('text=৳200')).toBeVisible();
   });
 
   test('renders stock status', async ({ page }) => {
-    await expect(row(page, 'Wireless Mouse').locator('text=12 in stock')).toBeVisible();
-    await expect(row(page, 'Keyboard').locator('text=Out of stock')).toBeVisible();
+    await expect(
+      row(page, 'Wireless Mouse').locator('text=12 in stock'),
+    ).toBeVisible();
+    await expect(
+      row(page, 'Keyboard').locator('text=Out of stock'),
+    ).toBeVisible();
   });
 
   test('renders flags and No Flag fallback', async ({ page }) => {
@@ -206,7 +219,9 @@ test.describe('ViewAllProducts - initial rendering', () => {
   });
 
   test('renders active/inactive status badges', async ({ page }) => {
-    await expect(row(page, 'Wireless Mouse').locator('text=Active')).toBeVisible();
+    await expect(
+      row(page, 'Wireless Mouse').locator('text=Active'),
+    ).toBeVisible();
     await expect(row(page, 'Keyboard').locator('text=Inactive')).toBeVisible();
   });
 
@@ -238,7 +253,9 @@ test.describe('ViewAllProducts - search', () => {
     await expect(page).not.toHaveURL(/search=/);
   });
 
-  test('pressing Enter commits search to URL and refetches', async ({ page }) => {
+  test('pressing Enter commits search to URL and refetches', async ({
+    page,
+  }) => {
     const input = page.getByPlaceholder('Search products...');
     await input.fill('wireless');
     const reqPromise = page.waitForRequest(
@@ -468,7 +485,9 @@ test.describe('ViewAllProducts - loading and error states', () => {
       route.fulfill({ status: 500, json: { message: 'fetch boom' } }),
     );
     await page.goto(URL, { waitUntil: 'networkidle' });
-    await expect(page.locator('text=fetch boom')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=fetch boom')).toBeVisible({
+      timeout: 10000,
+    });
   });
 });
 
@@ -522,8 +541,12 @@ test.describe('ViewAllProducts - authentication and authorization', () => {
 test.describe('ViewAllProducts - edge cases', () => {
   mockAdminApi();
 
-  test('null thumbnail renders Image not found placeholder', async ({ page }) => {
-    await expect(row(page, 'Keyboard').locator('text=Image not found')).toBeVisible();
+  test('null thumbnail renders Image not found placeholder', async ({
+    page,
+  }) => {
+    await expect(
+      row(page, 'Keyboard').locator('text=Image not found'),
+    ).toBeVisible();
   });
 
   test('long product name is rendered', async ({ page }) => {

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
-import { Send, Star, Check, AlertCircle, MessageSquare } from 'lucide-react';
+import { AlertCircle, Check, MessageSquare, Send, Star } from 'lucide-react';
 import useAuthUserStore from '../../store/AuthUserStore.js';
 
 const RATING_LABELS = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];

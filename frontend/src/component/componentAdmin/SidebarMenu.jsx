@@ -1,36 +1,35 @@
 import {
+  Award,
+  BadgeCheck,
   Boxes,
+  ChevronDown,
   ClipboardList,
   CreditCard,
   FileText,
   HelpCircle,
   Home,
+  Images,
   Info,
   LayoutGrid,
   List,
   LogOut,
   Mail,
+  MessageSquareQuote,
   Newspaper,
   Settings,
   ShieldCheck,
   ShoppingBag,
   SlidersHorizontal,
+  Star,
   Tags,
   UserRound,
-  MessageSquareQuote,
-  Award,
-  BadgeCheck,
-  Star,
-  Images,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
-import { useNavigate } from 'react-router-dom';
 import useProductStore from '../../store/useProductStore.js';
 import useOrderStore from '../../store/useOrderStore.js';
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import RequirePermission from './RequirePermission.jsx';
-import { ChevronDown } from 'lucide-react';
 
 // Single source of truth for the size of every menu icon
 const ICON_CLASS = 'size-4';
@@ -265,6 +264,18 @@ const MENU_CONFIG = [
         icon: MessageSquareQuote,
         path: '/admin/customer-feedback',
         permission: 'customer_feedback',
+      },
+    ],
+  },
+  {
+    section: 'teamMembers',
+    items: [
+      {
+        type: 'link',
+        label: 'Team Members',
+        icon: UserRound,
+        path: '/admin/team-members',
+        permission: 'team_members',
       },
     ],
   },

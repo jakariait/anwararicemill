@@ -1,14 +1,11 @@
-import { useRef, useState, useEffect, lazy, useCallback, useMemo } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import useCategoryStore from '../../store/useCategoryStore.js';
 import useSubCategoryStore from '../../store/useSubCategoryStore.js';
 import useChildCategoryStore from '../../store/useChildCategoryStore.js';
 import useFlagStore from '../../store/useFlagStore.js';
 import useProductOptionStore from '../../store/useProductOptionStore.js';
 import useProductStore from '../../store/useProductStore.js';
-const Editor = lazy(() =>
-  import('primereact/editor').then((module) => ({ default: module.Editor })),
-);
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -40,20 +37,24 @@ import {
 } from '@/components/ui/popover';
 import { toast } from 'sonner';
 import {
-  Trash2,
-  Plus,
-  Upload,
-  X,
+  Check,
+  ChevronDown,
   Image,
   Loader2,
-  ChevronDown,
   Pencil,
-  Check,
+  Plus,
+  Trash2,
+  Upload,
+  X,
 } from 'lucide-react';
 import http from '../../lib/http.js';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
 import { toId } from '../../utils/toId.js';
 import { SectionHeader } from '#component/componentAdmin/SectionHeader.jsx';
+
+const Editor = lazy(() =>
+  import('primereact/editor').then((module) => ({ default: module.Editor })),
+);
 
 const ProductForm = ({ isEdit: isEditMode }) => {
   const { slug } = useParams();

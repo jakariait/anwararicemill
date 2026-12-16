@@ -1,10 +1,5 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import AuthAdminStore from '../../store/AuthAdminStore.js';
-const Editor = lazy(() =>
-  import('primereact/editor').then((module) => ({
-    default: module.Editor,
-  })),
-);
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,9 +7,15 @@ import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import { toast } from 'sonner';
-import { X, Upload } from 'lucide-react';
+import { Upload, X } from 'lucide-react';
 import axios from 'axios';
 import { SectionHeader } from '#component/componentAdmin/SectionHeader.jsx';
+
+const Editor = lazy(() =>
+  import('primereact/editor').then((module) => ({
+    default: module.Editor,
+  })),
+);
 
 const AddBlog = () => {
   const apiUrl = import.meta.env.VITE_API_URL;

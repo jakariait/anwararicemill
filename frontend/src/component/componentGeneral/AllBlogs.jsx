@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import ImageComponent from '../componentGeneral/ImageComponent.jsx';
-import { useSearchParams, useNavigate } from 'react-router-dom'; // for SPA routing
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom'; // for SPA routing
 
 const AllBlogs = () => {
   const [blogs, setBlogs] = useState([]);

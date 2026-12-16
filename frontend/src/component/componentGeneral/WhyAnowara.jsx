@@ -1,4 +1,4 @@
-import { Check, Sparkles, Cog, Layers } from 'lucide-react';
+import { Check, Cog, Layers, Sparkles } from 'lucide-react';
 import GeneralInfoStore from '../../store/GeneralInfoStore';
 import ImageComponent from './ImageComponent.jsx';
 

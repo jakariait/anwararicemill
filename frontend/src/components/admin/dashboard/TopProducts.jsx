@@ -12,13 +12,18 @@ export function TopProducts({
   return (
     <Card className={cn('border', className)}>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium">Top-Selling Products</CardTitle>
+        <CardTitle className="text-sm font-medium">
+          Top-Selling Products
+        </CardTitle>
       </CardHeader>
       <CardContent className="pb-2 pt-0">
         {loading ? (
           <SkeletonList count={5} />
         ) : products.length === 0 ? (
-          <EmptyState icon={<ImageIcon className="size-6" />} text="No products yet" />
+          <EmptyState
+            icon={<ImageIcon className="size-6" />}
+            text="No products yet"
+          />
         ) : (
           <div className="space-y-3">
             {products.map((p) => (
@@ -32,7 +37,10 @@ export function TopProducts({
                     alt={p.name}
                     className="size-12 rounded-lg object-cover"
                   />
-                  <Badge variant="secondary" className="absolute -bottom-1 -right-1 text-[10px]">
+                  <Badge
+                    variant="secondary"
+                    className="absolute -bottom-1 -right-1 text-[10px]"
+                  >
                     {p.units} sold
                   </Badge>
                 </div>

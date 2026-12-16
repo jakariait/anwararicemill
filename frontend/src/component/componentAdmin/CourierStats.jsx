@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import {
+  FaBoxOpen,
+  FaChartPie,
   FaCheckCircle,
   FaTimesCircle,
-  FaChartPie,
-  FaBoxOpen,
 } from 'react-icons/fa';
 
 const CourierStats = ({ phone }) => {

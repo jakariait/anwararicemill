@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import {
-  ImageIcon,
-  ZoomIn,
   ChevronLeft,
   ChevronRight,
+  ImageIcon,
   Tag,
+  ZoomIn,
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import ImageComponent from './ImageComponent.jsx';

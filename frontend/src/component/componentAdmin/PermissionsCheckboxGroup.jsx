@@ -49,6 +49,7 @@ const PermissionsCheckboxGroup = ({
     { value: 'spam-order-protection', label: 'Spam Order Protection' },
     { value: 'products-reviews', label: 'Products Reviews' },
     { value: 'product_questions', label: 'Product Questions' },
+    { value: 'team_members', label: 'Team Members' },
   ];
 
   const handleChange = (value) => {

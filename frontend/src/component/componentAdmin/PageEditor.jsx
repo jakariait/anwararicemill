@@ -1,15 +1,16 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-const Editor = lazy(() =>
-  import('primereact/editor').then((module) => ({
-    default: module.Editor,
-  })),
-);
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { toast } from 'sonner';
 import useAuthAdminStore from '../../store/AuthAdminStore.js';
 import { SectionHeader } from '#component/componentAdmin/SectionHeader.jsx';
+
+const Editor = lazy(() =>
+  import('primereact/editor').then((module) => ({
+    default: module.Editor,
+  })),
+);
 
 const PageEditor = ({ title, endpoint }) => {
   const [content, setContent] = useState('');

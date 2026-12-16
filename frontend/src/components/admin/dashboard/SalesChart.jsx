@@ -1,22 +1,29 @@
 import { useState } from 'react';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
   Area,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Line,
+  LineChart,
+  Tooltip,
   XAxis,
   YAxis,
-  CartesianGrid,
-  Tooltip,
 } from 'recharts';
 import { cn } from '@/lib/utils';
 import {
-  MOCK_CATEGORY_SALES,
-  MOCK_CHANNELS,
   formatMoney,
   formatNumber,
+  MOCK_CATEGORY_SALES,
+  MOCK_CHANNELS,
 } from './data';
 
 export function SalesChart({ className }) {
@@ -30,13 +37,23 @@ export function SalesChart({ className }) {
         <div className="flex items-center gap-2 text-xs font-medium">
           <button
             onClick={() => setMode('revenue')}
-            className={cn('px-2 py-1 rounded-md transition-colors', mode === 'revenue' ? 'bg-indigo-100 text-indigo-700' : 'text-muted-foreground hover:bg-accent')}
+            className={cn(
+              'px-2 py-1 rounded-md transition-colors',
+              mode === 'revenue'
+                ? 'bg-indigo-100 text-indigo-700'
+                : 'text-muted-foreground hover:bg-accent',
+            )}
           >
             Revenue
           </button>
           <button
             onClick={() => setMode('orders')}
-            className={cn('px-2 py-1 rounded-md transition-colors', mode === 'orders' ? 'bg-indigo-100 text-indigo-700' : 'text-muted-foreground hover:bg-accent')}
+            className={cn(
+              'px-2 py-1 rounded-md transition-colors',
+              mode === 'orders'
+                ? 'bg-indigo-100 text-indigo-700'
+                : 'text-muted-foreground hover:bg-accent',
+            )}
           >
             Orders
           </button>
@@ -50,8 +67,19 @@ export function SalesChart({ className }) {
               <XAxis dataKey="name" tick={{ fontSize: 11 }} stroke="#94a3b8" />
               <YAxis hide tickCount={4} />
               <Tooltip />
-              <Line type="monotone" dataKey="revenue" stroke="#4f46e5" strokeWidth={2} dot={false} />
-              <Area type="monotone" dataKey="revenue" fill="#4f46e5" fillOpacity={0.1} />
+              <Line
+                type="monotone"
+                dataKey="revenue"
+                stroke="#4f46e5"
+                strokeWidth={2}
+                dot={false}
+              />
+              <Area
+                type="monotone"
+                dataKey="revenue"
+                fill="#4f46e5"
+                fillOpacity={0.1}
+              />
             </LineChart>
           ) : (
             <BarChart>
@@ -67,7 +95,9 @@ export function SalesChart({ className }) {
       <CardFooter>
         {mode === 'revenue' ? (
           <div className="text-right text-xs text-muted-foreground">
-            {formatMoney(48000 + 62000 + 54000 + 71000 + 89000 + 105000 + 94000)}
+            {formatMoney(
+              48000 + 62000 + 54000 + 71000 + 89000 + 105000 + 94000,
+            )}
           </div>
         ) : (
           <div className="text-right text-xs text-muted-foreground">
@@ -97,9 +127,18 @@ export function CategoryDonut({ className }) {
             viewBox="0 0 42 42"
             className="text-[color:var(--border)]"
           >
-            <circle cx="21" cy="21" r="15.915" fill="none" stroke="#e2e8f0" strokeWidth="4" />
+            <circle
+              cx="21"
+              cy="21"
+              r="15.915"
+              fill="none"
+              stroke="#e2e8f0"
+              strokeWidth="4"
+            />
             {data.map((item, i) => {
-              const cumPrev = data.slice(0, i).reduce((sum, d) => sum + d.value, 0);
+              const cumPrev = data
+                .slice(0, i)
+                .reduce((sum, d) => sum + d.value, 0);
               const startAngle = (cumPrev / total) * 360;
               const sweepAngle = (item.value / total) * 360;
               const endAngle = startAngle + sweepAngle;
@@ -120,9 +159,7 @@ export function CategoryDonut({ className }) {
             })}
           </svg>
           <div className="text-center">
-            <div className="text-xs font-semibold">
-              {formatMoney(total)}
-            </div>
+            <div className="text-xs font-semibold">{formatMoney(total)}</div>
             <div className="text-xs text-muted-foreground">category sales</div>
           </div>
         </div>
@@ -131,7 +168,10 @@ export function CategoryDonut({ className }) {
         <div className="grid grid-cols-3 gap-2">
           {data.map((item, i) => (
             <div key={item.name} className="flex items-center gap-1.5 text-xs">
-              <span className="size-2 rounded-full" style={{ backgroundColor: colors[i % colors.length] }} />
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: colors[i % colors.length] }}
+              />
               <span className="truncate w-16">{item.name}</span>
               <span className="ml-auto text-muted-foreground">
                 {Math.round((item.value / total) * 100)}%
@@ -151,7 +191,12 @@ export function ChannelBar({ data = MOCK_CHANNELS, className }) {
         <CardTitle className="text-sm font-medium">Sales by Channel</CardTitle>
       </CardHeader>
       <CardContent className="pb-2 pt-0 h-[200px]">
-        <BarChart width={400} height={160} data={data} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
+        <BarChart
+          width={400}
+          height={160}
+          data={data}
+          margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
+        >
           <XAxis dataKey="name" tick={{ fontSize: 11 }} stroke="#94a3b8" />
           <YAxis hide />
           <Tooltip />
@@ -164,7 +209,9 @@ export function ChannelBar({ data = MOCK_CHANNELS, className }) {
             <div key={item.name} className="flex items-center gap-1.5">
               <span className="size-1.5 rounded-full bg-indigo-500" />
               <span className="truncate w-[70px]">{item.name}</span>
-              <span className="ml-auto text-muted-foreground">{item.value}%</span>
+              <span className="ml-auto text-muted-foreground">
+                {item.value}%
+              </span>
             </div>
           ))}
         </div>

@@ -34,9 +34,7 @@ const CheckoutHeader = ({ user }) => {
       {/* Login/Register prompt */}
       {!user && (
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-dashed border-[var(--secondaryColor)]/40 bg-white/70 px-4 py-3 text-sm text-[var(--ds-ink-soft)]">
-          <p>
-            Have an account? Log in to use your saved address.
-          </p>
+          <p>Have an account? Log in to use your saved address.</p>
           <span className="flex shrink-0 gap-2 sm:ml-auto">
             <Link to="/login" className="ds-btn ds-btn-primary px-4 py-1.5">
               Log in

@@ -1,13 +1,13 @@
 import {
-  FaUser,
-  FaLock,
-  FaEyeSlash,
-  FaEye,
   FaEnvelope,
+  FaEye,
+  FaEyeSlash,
   FaHome,
+  FaLock,
   FaPhone,
+  FaRegEdit,
+  FaUser,
 } from 'react-icons/fa';
-import { FaRegEdit } from 'react-icons/fa';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuthUserStore from '../../store/AuthUserStore.js';

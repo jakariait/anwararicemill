@@ -2,12 +2,7 @@ import { Button } from '@/components/ui/button';
 import RequirePermission from './RequirePermission.jsx';
 import { Pencil, Printer, X } from 'lucide-react';
 
-const OrderActionButtons = ({
-  isEditMode,
-  saving,
-  onEditToggle,
-  onPrint,
-}) => {
+const OrderActionButtons = ({ isEditMode, saving, onEditToggle, onPrint }) => {
   return (
     <div className="flex w-full items-center gap-2 sm:w-auto sm:shrink-0">
       <RequirePermission permission="edit_orders">

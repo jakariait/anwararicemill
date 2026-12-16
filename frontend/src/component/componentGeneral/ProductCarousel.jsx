@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Slider from 'react-slick';
 import { Link } from 'react-router-dom';
 import CarouselStore from '../../store/CarouselStore.js';

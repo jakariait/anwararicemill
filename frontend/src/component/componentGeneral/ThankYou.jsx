@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import {
-  PackageCheck,
-  MapPin,
-  Phone,
-  Mail,
-  Package,
-  Calendar,
-  Truck,
   ArrowRight,
+  Calendar,
+  Mail,
+  MapPin,
+  Package,
+  PackageCheck,
+  Phone,
+  Truck,
 } from 'lucide-react';
 import axios from 'axios';
 import generalInfoStore from '../../store/GeneralInfoStore.js';

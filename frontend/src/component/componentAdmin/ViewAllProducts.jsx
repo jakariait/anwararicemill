@@ -3,9 +3,9 @@ import useProductStore from '../../store/useProductStore.js';
 import ImageComponent from '../componentGeneral/ImageComponent.jsx';
 import {
   Link,
+  useLocation,
   useNavigate,
   useSearchParams,
-  useLocation,
 } from 'react-router-dom';
 import RequirePermission from './RequirePermission.jsx';
 import { Input } from '@/components/ui/input';
@@ -31,10 +31,10 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import {
   Tooltip,
@@ -43,14 +43,14 @@ import {
 } from '@/components/ui/tooltip';
 import { toast } from 'sonner';
 import {
-  Search,
-  X,
-  Eye,
-  Pencil,
-  Copy,
-  Trash2,
   ChevronLeft,
   ChevronRight,
+  Copy,
+  Eye,
+  Pencil,
+  Search,
+  Trash2,
+  X,
 } from 'lucide-react';
 import { SectionHeader } from '@/component/componentAdmin/SectionHeader.jsx';
 

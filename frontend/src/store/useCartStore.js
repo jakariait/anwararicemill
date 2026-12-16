@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import axios from 'axios';
+
 const apiUrl = import.meta.env.VITE_API_URL;
 
 const loadCart = () => {
@@ -185,8 +186,8 @@ const useCartStore = create((set, get) => ({
     set((state) => {
       const updatedCart = state.cart.map((item) =>
         item.productId === productId &&
-          item.variant === variant &&
-          (item.comboKey || '') === comboKey
+        item.variant === variant &&
+        (item.comboKey || '') === comboKey
           ? { ...item, quantity: newQuantity }
           : item,
       );

@@ -46,6 +46,7 @@ const brandController = require('../controllers/brandController');
 const certificatesController = require('../controllers/certificatesController');
 const productQuestionController = require('../controllers/productQuestionController');
 const galleryController = require('../controllers/galleryController');
+const teamMemberController = require('../controllers/teamMemberController');
 
 const { handleCourierCheck, getDynamicCourierStatus } = require('../controllers/courierController');
 const cacheMiddleware = require('../middlewares/redisCacheMiddleware');
@@ -122,7 +123,8 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-const upload = multer({ storage, fileFilter }).fields([
+const multerUpload = multer({ storage, fileFilter });
+const upload = multerUpload.fields([
   {
     name: 'PrimaryLogo',
     maxCount: 1,
@@ -176,6 +178,8 @@ const upload = multer({ storage, fileFilter }).fields([
     maxCount: 1,
   },
 ]);
+
+const uploadSingle = multerUpload.single('image');
 
 //   Routes for General Information
 router.get('/getGeneralInfo', generalInfoController.getGeneralInfo);
@@ -1048,6 +1052,41 @@ router.delete(
   adminProtect,
   checkPermission('gallery'),
   galleryController.deleteGallery
+);
+
+// Routes for Team Members
+router.get('/team-members', teamMemberController.getActiveTeamMembers);
+router.get(
+  '/team-members/all',
+  adminProtect,
+  checkPermission('team_members'),
+  teamMemberController.getTeamMembers
+);
+router.post(
+  '/team-members',
+  uploadSingle,
+  adminProtect,
+  checkPermission('team_members'),
+  teamMemberController.createTeamMember
+);
+router.get(
+  '/team-members/:id',
+  adminProtect,
+  checkPermission('team_members'),
+  teamMemberController.getTeamMemberById
+);
+router.put(
+  '/team-members/:id',
+  uploadSingle,
+  adminProtect,
+  checkPermission('team_members'),
+  teamMemberController.updateTeamMember
+);
+router.delete(
+  '/team-members/:id',
+  adminProtect,
+  checkPermission('team_members'),
+  teamMemberController.deleteTeamMember
 );
 
 // Product Reviews

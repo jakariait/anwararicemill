@@ -1,10 +1,10 @@
 import React, {
+  lazy,
+  Suspense,
   useEffect,
   useMemo,
   useRef,
   useState,
-  lazy,
-  Suspense,
 } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import axios from 'axios';
@@ -13,12 +13,7 @@ import GeneralInfoStore from '../../store/GeneralInfoStore.js';
 import useCartStore from '../../store/useCartStore.js';
 import Skeleton from 'react-loading-skeleton';
 import LazySocialShareButtons from './LazySocialShareButtons.jsx';
-import {
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-} from '@/components/ui/accordion';
-import { ChevronDown as ExpandMoreIcon, Truck } from 'lucide-react';
+import { Truck } from 'lucide-react';
 import ProductGallery from './ProductGallery.jsx';
 import ProductAddToCart from './ProductAddToCart.jsx';
 import ProductReviews from './ProductReviews.jsx';
@@ -26,6 +21,7 @@ import ProductBreadcrumbs from './ProductBreadcrumbs.jsx';
 import ProductDetailsSkeleton from '../skeleton/ProductDetailsSkeleton.jsx';
 import sanitizeHtml from '../../utils/sanitizeHtml.js';
 import ProductQuestionsSection from '#component/componentGeneral/ProductQuestionsSection.jsx';
+
 const SimilarProducts = lazy(() => import('./SimilarProducts.jsx'));
 const YouTubeEmbed = lazy(() => import('./YouTubeEmbed.jsx'));
 const RecentlyViewedProducts = lazy(

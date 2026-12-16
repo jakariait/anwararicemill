@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import useNewsletterStore from '../../store/useNewsletterStore.js';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,13 +15,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import { Search, Trash2, Download } from 'lucide-react';
+import { Download, Search, Trash2 } from 'lucide-react';
 import { CSVLink } from 'react-csv';
 import { SectionHeader } from '#component/componentAdmin/SectionHeader.jsx';
 
