@@ -686,6 +686,7 @@ const Product = () => {
               showVariantPrice={true}
               showVariantQuantity={true}
               showVariantAddToCart={true}
+              showBuyNow={true}
             />
           )}
 

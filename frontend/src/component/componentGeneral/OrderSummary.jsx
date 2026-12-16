@@ -24,7 +24,7 @@ const OrderSummary = ({
       <dl className="mt-3 space-y-2 text-sm">
         <div className="flex items-baseline justify-between gap-3">
           <dt className="text-[var(--ds-ink-soft)]">
-            Rice ({totalItems} {totalItems === 1 ? 'pack' : 'packs'})
+            Rice ({totalItems} {totalItems === 1 ? 'sack' : 'sacks'})
           </dt>
           <dd className="font-medium tabular-nums text-[var(--primaryColor)]">
             Tk. {formattedTotalAmount(totalAmount)}

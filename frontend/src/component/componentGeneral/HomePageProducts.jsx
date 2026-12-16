@@ -73,6 +73,7 @@ const HomePageProducts = ({
           showVariantPrice={showVariantPrice}
           showVariantQuantity={showVariantQuantity}
           showVariantAddToCart={showVariantAddToCart}
+          showBuyNow={false}
         />
       </div>
     </section>

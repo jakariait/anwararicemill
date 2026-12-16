@@ -373,6 +373,15 @@ const Headers = () => {
                 )}
               </button>
 
+              {/* Order Now button — direct to checkout */}
+              <Link
+                to="/checkout"
+                className="bg-[var(--ds-green-ink)] text-white h-10 items-center gap-2 rounded-full px-4 py-2 font-semibold transition-opacity hover:opacity-90 flex"
+                aria-label="Order now"
+              >
+                Order Now
+              </Link>
+
               {user ? (
                 <div ref={accountRef} className="relative">
                   <button

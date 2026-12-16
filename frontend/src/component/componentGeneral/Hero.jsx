@@ -122,7 +122,7 @@ export default function Hero() {
             {t.sub}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/shop" className="ds-btn ds-btn-primary">
+            <Link to="/checkout" className="ds-btn ds-btn-primary">
               {t.order}
             </Link>
             <Link to="/shop" className="ds-btn ds-btn-outline">

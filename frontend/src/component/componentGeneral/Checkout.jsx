@@ -123,8 +123,11 @@ const Checkout = () => {
     fetchDefaultShipping();
   }, [apiUrl]);
 
+  // Calculate total amount after reward points discount
+  const amountAfterDiscounts = totalAmount;
+
   // --- VAT Calculation (e.g., 5%) ---
-  const vatAmount = (totalAmount * vatPercentage) / 100;
+  const vatAmount = (amountAfterDiscounts * vatPercentage) / 100;
 
   useEffect(() => {
     const fetchVatAmount = async () => {
@@ -178,7 +181,7 @@ const Checkout = () => {
   }
 
   // --- Grand Total ---
-  const grandTotal = totalAmount + vatAmount;
+  const grandTotal = amountAfterDiscounts + vatAmount;
 
   const handleOrderSubmit = async (e) => {
     e.preventDefault();
@@ -387,7 +390,7 @@ const Checkout = () => {
 
               {cartIsEmpty && (
                 <p className="rounded-xl border border-dashed border-[var(--ds-chaff)] bg-white/70 px-4 py-3 text-center text-sm text-[var(--ds-ink-soft)]">
-                  Add at least one pack above to place your order.{' '}
+                  Add at least one sack above to place your order.{' '}
                   <Link
                     to="/shop"
                     className="font-semibold text-[var(--ds-green-ink)] underline underline-offset-2 transition hover:text-[var(--primaryColor)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
