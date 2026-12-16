@@ -132,6 +132,9 @@
   --ds-rice: #ffffff; /* page / card background — rice grain purity */
   --ds-husk: #f1f5f2; /* pale husk grey-green — muted section background */
   --ds-chaff: #dbe4df; /* pale husk-grey — borders and dividers */
+  --ds-field: #2e5a2e; /* deep rice paddy green — headlines & primary accents */
+  --ds-paddy: #c8963e; /* golden paddy husk — sparing emphasis */
+  --ds-husk-deep: #5c4a3a; /* jute sack / rice husk brown — grounding, secondary text */
   --ds-jute: #b5892d; /* jute sack gold — sparing decorative accent (ratings) */
   --ds-ink-soft: color-mix(
     in srgb,
