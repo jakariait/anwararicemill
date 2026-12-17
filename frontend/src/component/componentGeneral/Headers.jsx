@@ -262,7 +262,7 @@ const Headers = () => {
           isHomePage ? '-mb-[76px]' : ''
         } ${blended ? 'bg-transparent' : 'brandGradientBg '}`}
       >
-        <div className="ds-container  px-3 sm:px-4">
+        <div className="xl:container xl:mx-auto  px-3 sm:px-4">
           <div className="flex items-center gap-1 py-2 sm:gap-2">
             <Link
               to="/"

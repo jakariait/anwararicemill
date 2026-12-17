@@ -42,6 +42,7 @@ const Checkout = () => {
 
   // Shipping Details Handler
   const addressRef = useRef(null);
+  const cartTargetRef = useRef(null);
   const [addressData, setAddressData] = useState({});
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [isProcessingOrder, setIsProcessingOrder] = useState(false);
@@ -343,7 +344,7 @@ const Checkout = () => {
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6">
             {/* Main column: products first, then delivery address */}
             <div className="min-w-0 space-y-5">
-              <CheckoutAllProducts />
+              <CheckoutAllProducts cartTargetRef={cartTargetRef} />
               <AddressForm
                 ref={addressRef}
                 user={user}
@@ -367,6 +368,7 @@ const Checkout = () => {
               />
 
               <button
+                ref={cartTargetRef}
                 type="submit"
                 className={`ds-btn ds-btn-primary w-full px-4 py-3 text-base ${
                   canPlaceOrder

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPlus } from 'react-icons/fa6';
 import { FiMinus } from 'react-icons/fi';
+import { motion } from 'framer-motion';
 import useCartStore from '../../store/useCartStore.js';
 import useProductStore from '../../store/useProductStore.js';
 import ImageComponent from './ImageComponent.jsx';
@@ -37,12 +38,13 @@ const BULK_PRESETS = [5, 10, 20];
 // and the quantity already in the cart. Changing a quantity syncs to the
 // cart automatically (add / update / remove), so the order can be adjusted
 // here without visiting the product page.
-const CheckoutAllProducts = () => {
+const CheckoutAllProducts = ({ cartTargetRef }) => {
   const { cart, addToCart, updateQuantity, removeFromCart } = useCartStore();
   const homeProducts = useProductStore((state) => state.homeProducts);
   const loading = useProductStore((state) => state.homeProductsLoading);
   const fetchHomeProducts = useProductStore((state) => state.fetchHomeProducts);
   const [quantities, setQuantities] = useState({});
+  const [flyToCart, setFlyToCart] = useState(null);
 
   useEffect(() => {
     fetchHomeProducts();
@@ -366,30 +368,58 @@ const CheckoutAllProducts = () => {
                             </button>
                           </div>
 
-                          {quantity === 0 ? (
-                            <div className="flex shrink-0 items-center gap-1.5">
-                              {BULK_PRESETS.map((preset) => (
-                                <button
-                                  key={preset}
-                                  type="button"
-                                  onClick={() =>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {BULK_PRESETS.map((preset) => (
+                              <button
+                                key={preset}
+                                type="button"
+                                  onClick={(e) => {
+                                    const current =
+                                      quantities[key] ??
+                                      getCartItem(product, variant)?.quantity ??
+                                      0;
+                                    const btnRect =
+                                      e.currentTarget.getBoundingClientRect();
+                                    let toX = 0;
+                                    let toY = 0;
+                                    if (cartTargetRef.current) {
+                                      const cartRect =
+                                        cartTargetRef.current.getBoundingClientRect();
+                                      toX =
+                                        cartRect.left +
+                                        cartRect.width / 2 -
+                                        (btnRect.left + btnRect.width / 2);
+                                      toY =
+                                        cartRect.top +
+                                        cartRect.height / 2 -
+                                        (btnRect.top + btnRect.height / 2);
+                                    }
+                                    setFlyToCart({
+                                      fromX: btnRect.left,
+                                      fromY: btnRect.top,
+                                      toX,
+                                      toY,
+                                      label: `+${preset}`,
+                                    });
                                     setDirectQuantity(
                                       product,
                                       variant,
                                       key,
-                                      preset,
+                                      current + preset,
                                       stock,
-                                    )
-                                  }
-                                  aria-label={`Add ${preset} packs of ${rowName}`}
-                                  className="rounded-full border border-[var(--secondaryColor)]/40 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-[var(--ds-green-ink)] transition hover:bg-[var(--secondaryColor)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
-                                >
-                                  +{preset}
-                                </button>
-                              ))}
-                            </div>
-                          ) : (
-                            <p className="hidden w-28 shrink-0 text-right sm:block">
+                                    );
+                                    setTimeout(
+                                      () => setFlyToCart(null),
+                                      700,
+                                    );
+                                  }}
+                                aria-label={`Add ${preset} packs of ${rowName}`}
+                                className="rounded-full border border-[var(--secondaryColor)]/40 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-[var(--ds-green-ink)] transition hover:bg-[var(--secondaryColor)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
+                              >
+                                +{preset}
+                              </button>
+                            ))}
+                            <p className="hidden w-28 shrink-0 text-right sm:block ml-2">
                               <span className="block text-xs text-[var(--ds-ink-soft)]">
                                 Total
                               </span>
@@ -397,7 +427,7 @@ const CheckoutAllProducts = () => {
                                 Tk. {formatPrice(unitPrice * quantity)}
                               </span>
                             </p>
-                          )}
+                          </div>
                         </>
                       )}
                     </li>
@@ -408,6 +438,26 @@ const CheckoutAllProducts = () => {
           );
         })}
       </div>
+
+      {flyToCart && (
+        <motion.div
+          initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+          animate={{
+            x: flyToCart.toX,
+            y: flyToCart.toY,
+            scale: 0,
+            opacity: 0,
+          }}
+          transition={{ duration: 0.6, ease: 'easeInOut' }}
+          className="fixed z-50 pointer-events-none rounded-full bg-[var(--ds-green-ink)] text-white text-[10px] font-bold px-2 py-1 shadow-lg"
+          style={{
+            left: flyToCart.fromX,
+            top: flyToCart.fromY,
+          }}
+        >
+          {flyToCart.label}
+        </motion.div>
+      )}
     </section>
   );
 };

@@ -23,7 +23,6 @@ const navLinks = [
   { to: '/', label: 'হোম' },
   { to: '/about', label: 'আমাদের সম্পর্কে' },
   { to: '/shop', label: 'আমাদের পণ্য' },
-  { to: '/production', label: 'উৎপাদন' },
   { to: '/gallery', label: 'গ্যালারি' },
   { to: '/contact-us', label: 'যোগাযোগ' },
 ];
@@ -90,7 +89,7 @@ const Footer = () => {
   if (GeneralInfoListLoading) {
     return (
       <Shell>
-        <div className="ds-container py-16">
+        <div className="xl:container xl:mx-auto py-16">
           <Skeleton height={56} width="55%" />
           <div className="mt-16 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">

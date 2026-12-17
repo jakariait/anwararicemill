@@ -159,10 +159,7 @@
 @layer components {
   /* Canonical page gutter — every band (header, section, footer) shares it */
   .ds-container {
-    width: 100%;
-    margin-inline: auto;
-    max-width: 80rem;
-    padding-inline: 1rem;
+    @apply w-full xl:container xl:mx-auto px-4;
   }
   @media (min-width: 640px) {
     .ds-container {
