@@ -248,7 +248,10 @@ const steps = [
   },
 ];
 
-export default function ProductionProcess() {
+export default function ProductionProcess({
+  id = 'production-process',
+  ariaLabelledby = 'production-process-heading',
+} = {}) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -272,6 +275,8 @@ export default function ProductionProcess() {
   return (
     <section
       ref={ref}
+      id={id}
+      aria-labelledby={ariaLabelledby}
       className="relative overflow-hidden brandGradientBg px-6 py-16 font-['Hind_Siliguri',sans-serif] sm:px-10 lg:px-[76px] lg:py-24"
     >
       {/* Soft background glows */}

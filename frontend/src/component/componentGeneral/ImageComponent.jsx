@@ -9,6 +9,7 @@ const ImageComponent = ({
   width,
   height,
   fetchpriority,
+  skeletonClassName,
 }) => {
   const [imageSrc, setImageSrc] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -37,7 +38,12 @@ const ImageComponent = ({
       className="relative h-full"
       style={{ minHeight: isLoading ? skeletonHeight || 100 : undefined }}
     >
-      {isLoading && <Skeleton height="100%" width="100%" />}
+      {isLoading && skeletonClassName && (
+        <div className={`absolute inset-0 ${skeletonClassName}`}>
+          <Skeleton height="100%" width="100%" />
+        </div>
+      )}
+      {isLoading && !skeletonClassName && <Skeleton height="100%" width="100%" />}
       {hasError && !isLoading && (
         <div
           className={`flex items-center justify-center bg-gray-100 text-gray-400 text-sm ${className}`}

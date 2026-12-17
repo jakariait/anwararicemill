@@ -67,6 +67,7 @@
     "globals": "^15.14.0",
     "prettier": "^3.9.4",
     "sass-embedded": "^1.85.1",
+    "tailwindcss": "^4.3.5",
     "vite": "^6.3.5"
   },
   "imports": {

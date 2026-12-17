@@ -5,12 +5,12 @@ import Skeleton from 'react-loading-skeleton';
 import { Link } from 'react-router-dom';
 
 const HomePageProducts = ({
-  showEyeIcon = true,
-  showWishlistButton = true,
   showVariants = true,
   showVariantPrice = true,
   showVariantQuantity = true,
   showVariantAddToCart = true,
+  id = 'all-products',
+  ariaLabelledby = 'all-products',
 }) => {
   const homeProducts = useProductStore((state) => state.homeProducts);
   const loading = useProductStore((state) => state.homeProductsLoading);
@@ -48,7 +48,8 @@ const HomePageProducts = ({
 
   return (
     <section
-      aria-labelledby="all-products"
+      aria-labelledby={ariaLabelledby}
+      id={id}
       className="brandGradientBg py-10 sm:py-14"
     >
       <div className="ds-container">

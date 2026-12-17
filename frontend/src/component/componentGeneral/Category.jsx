@@ -4,7 +4,10 @@ import ImageComponent from './ImageComponent.jsx';
 import SectionHeading from './SectionHeading.jsx';
 import useCategoryStore from '../../store/useCategoryStore.js';
 
-const Category = () => {
+const Category = ({
+  id = 'category',
+  ariaLabelledby = 'category-heading',
+} = {}) => {
   const { categories, loading } = useCategoryStore();
 
   useEffect(() => {
@@ -17,7 +20,11 @@ const Category = () => {
   if (loading || !homeCategories.length) return null;
 
   return (
-    <section className="py-10 sm:py-14 brandGradientBg">
+    <section
+      id={id}
+      aria-labelledby={ariaLabelledby}
+      className="py-10 sm:py-14 brandGradientBg"
+    >
       <div className="ds-container">
         <SectionHeading
           id="category-heading"

@@ -204,7 +204,7 @@ const AddBlog = () => {
             </Card>
           </div>
 
-          <div className="col-span-4 space-y-6">
+          <div className="col-span-4  space-y-6">
             <Card className="shadow-md border-0">
               <CardContent className="p-6 space-y-4">
                 <div className="space-y-2">

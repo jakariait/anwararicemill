@@ -585,8 +585,9 @@
 //   );
 // }
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Pause, Play } from 'lucide-react';
 import useProductStore from '../../store/useProductStore.js';
 import ImageComponent from './ImageComponent.jsx';
 
@@ -642,11 +643,16 @@ function ProductImage({ product, className }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({
+  id = 'hero',
+  ariaLabelledby = 'hero-heading',
+} = {}) {
   const products = useProductStore((s) => s.products);
   const error = useProductStore((s) => s.error);
   const fetchProducts = useProductStore((s) => s.fetchProducts);
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const timerRef = useRef(null);
   const t = T;
 
   useEffect(() => {
@@ -664,13 +670,15 @@ export default function Hero() {
 
   // Auto-advance; clicking an item changes `active` and restarts the timer.
   useEffect(() => {
-    if (count <= 1) return undefined;
-    const id = setTimeout(
+    if (count <= 1 || paused) return undefined;
+    timerRef.current = window.setTimeout(
       () => setActive((a) => wrap(a + 1, count)),
       AUTOPLAY_MS,
     );
-    return () => clearTimeout(id);
-  }, [active, count]);
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, [active, count, paused]);
 
   const desc = v ? stripHtml(v.shortDesc) : '';
 
@@ -689,7 +697,10 @@ export default function Hero() {
 
   return (
     <section
-      id="top"
+      id={id}
+      aria-labelledby={ariaLabelledby}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
       className="relative isolate brandGradientBg overflow-hidden bg-[var(--ds-rice,#faf6ec)] text-[var(--primaryColor)]"
     >
       <style>{`
@@ -803,6 +814,19 @@ export default function Hero() {
             >
               {t.browse}
             </Link>
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? 'Resume carousel' : 'Pause carousel'}
+              aria-pressed={paused}
+              className="ml-3 size-8 rounded-full border border-[var(--ds-chaff)] bg-white text-[var(--primaryColor)] shadow-sm transition hover:bg-[var(--ds-chaff)]"
+            >
+              {paused ? (
+                <Play className="size-4 ml-0.5" />
+              ) : (
+                <Pause className="size-4" />
+              )}
+            </button>
           </div>
 
           {/* Active product mini card */}

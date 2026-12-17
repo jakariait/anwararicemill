@@ -63,6 +63,10 @@ const Headers = () => {
 
   const isHomePage = location.pathname === '/';
 
+  // Matches the loaded header's background logic so the loading state doesn't
+  // shift color when it swaps in (green gradient → transparent on home page).
+  const blended = isHomePage && !isScrolled && !isSearchOpen;
+
   const closeMenu = useCallback((returnFocus = true) => {
     setIsMenuOpen(false);
     if (returnFocus) hamburgerRef.current?.focus();
@@ -209,13 +213,14 @@ const Headers = () => {
     if (event.target.closest('a')) closeMenu(false);
   };
 
-  const renderLogo = (imgClassName) =>
+  const renderLogo = (imgClassName, skeletonClassName = 'bg-transparent') =>
     GeneralInfoList?.PrimaryLogo ? (
       <ImageComponent
         imageName={GeneralInfoList.PrimaryLogo}
         className={imgClassName}
         altName={companyName}
         skeletonHeight={44}
+        skeletonClassName={skeletonClassName}
       />
     ) : (
       <span className="text-[var(--primaryColor)] max-w-[190px] truncate text-lg font-bold tracking-tight sm:text-xl">
@@ -226,7 +231,7 @@ const Headers = () => {
   if (GeneralInfoListLoading) {
     return (
       <div
-        className={isHomePage ? 'brandGradientBg -mb-[76px]' : 'bg-white'}
+        className={`sticky top-0 z-40 brandGradientBg transition-colors duration-300 ${isHomePage ? '-mb-[76px]' : ''} ${blended ? 'bg-transparent' : isHomePage ? 'brandGradientBg' : 'bg-white'}`}
         aria-busy="true"
         aria-label="Loading header"
       >
@@ -248,8 +253,6 @@ const Headers = () => {
     totalQuantity > 0
       ? `Cart, ${totalQuantity} ${totalQuantity === 1 ? 'item' : 'items'}, total Tk. ${totalAmount.toLocaleString()}`
       : 'Cart, empty';
-
-  const blended = isHomePage && !isScrolled && !isSearchOpen;
 
   return (
     <>

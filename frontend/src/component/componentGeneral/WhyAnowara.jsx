@@ -34,14 +34,18 @@ const reasons = [
   },
 ];
 
-const WhyAnowara = () => {
+const WhyAnowara = ({
+  id = 'why-anowara',
+  ariaLabelledby = 'why-anowara-heading',
+} = {}) => {
   const { GeneralInfoList } = GeneralInfoStore();
   const primaryLogo = GeneralInfoList?.PrimaryLogo;
   const companyName = GeneralInfoList?.CompanyName || BRAND;
 
   return (
     <section
-      aria-labelledby="why-anowara-heading"
+      id={id}
+      aria-labelledby={ariaLabelledby}
       className="brandGradientBg py-10 sm:py-14"
     >
       <style>{`
@@ -96,12 +100,10 @@ const WhyAnowara = () => {
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center text-center">
-                  <span
-                    className="block text-4xl sm:text-5xl"
+                  <Sparkles
+                    className="text-4xl sm:text-5xl"
                     aria-hidden="true"
-                  >
-                    🌸
-                  </span>
+                  />
                   <p className="mt-2 text-lg font-bold leading-tight text-[var(--primaryColor)] sm:text-xl">
                     {BRAND}
                   </p>
