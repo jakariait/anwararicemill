@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { NAV_LINKS } from './navLinks.js';
 
 const MobileMenu = () => {
-
   return (
     <div className="lg:hidden">
       <nav aria-label="Primary" className="p-1">

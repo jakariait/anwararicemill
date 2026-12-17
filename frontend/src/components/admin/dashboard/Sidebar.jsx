@@ -15,8 +15,8 @@ import {
   Package,
   Settings,
   ShoppingCart,
-  Users,
   User,
+  Users,
   X,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';

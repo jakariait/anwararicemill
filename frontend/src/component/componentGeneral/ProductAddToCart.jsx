@@ -5,7 +5,6 @@ import { FaTruck } from 'react-icons/fa';
 
 import { useNavigate } from 'react-router-dom';
 import useCartStore from '../../store/useCartStore.js';
-import WishlistButton from './WishlistButton.jsx';
 import OrderByPhoneWhatsapp from './OrderByPhoneWhatsapp.jsx';
 import ProductBrand from '@/component/componentGeneral/ProductBrand.jsx';
 

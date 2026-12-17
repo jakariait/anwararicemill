@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { Home, ChevronRight, User } from 'lucide-react';
+import { ChevronRight, Home, User } from 'lucide-react';
 import ImageComponent from './ImageComponent.jsx';
 
 const apiUrl = import.meta.env.VITE_API_URL;

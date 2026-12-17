@@ -373,46 +373,43 @@ const CheckoutAllProducts = ({ cartTargetRef }) => {
                               <button
                                 key={preset}
                                 type="button"
-                                  onClick={(e) => {
-                                    const current =
-                                      quantities[key] ??
-                                      getCartItem(product, variant)?.quantity ??
-                                      0;
-                                    const btnRect =
-                                      e.currentTarget.getBoundingClientRect();
-                                    let toX = 0;
-                                    let toY = 0;
-                                    if (cartTargetRef.current) {
-                                      const cartRect =
-                                        cartTargetRef.current.getBoundingClientRect();
-                                      toX =
-                                        cartRect.left +
-                                        cartRect.width / 2 -
-                                        (btnRect.left + btnRect.width / 2);
-                                      toY =
-                                        cartRect.top +
-                                        cartRect.height / 2 -
-                                        (btnRect.top + btnRect.height / 2);
-                                    }
-                                    setFlyToCart({
-                                      fromX: btnRect.left,
-                                      fromY: btnRect.top,
-                                      toX,
-                                      toY,
-                                      label: `+${preset}`,
-                                    });
-                                    setDirectQuantity(
-                                      product,
-                                      variant,
-                                      key,
-                                      current + preset,
-                                      stock,
-                                    );
-                                    setTimeout(
-                                      () => setFlyToCart(null),
-                                      700,
-                                    );
-                                  }}
+                                onClick={(e) => {
+                                  const current =
+                                    quantities[key] ??
+                                    getCartItem(product, variant)?.quantity ??
+                                    0;
+                                  const btnRect =
+                                    e.currentTarget.getBoundingClientRect();
+                                  let toX = 0;
+                                  let toY = 0;
+                                  if (cartTargetRef.current) {
+                                    const cartRect =
+                                      cartTargetRef.current.getBoundingClientRect();
+                                    toX =
+                                      cartRect.left +
+                                      cartRect.width / 2 -
+                                      (btnRect.left + btnRect.width / 2);
+                                    toY =
+                                      cartRect.top +
+                                      cartRect.height / 2 -
+                                      (btnRect.top + btnRect.height / 2);
+                                  }
+                                  setFlyToCart({
+                                    fromX: btnRect.left,
+                                    fromY: btnRect.top,
+                                    toX,
+                                    toY,
+                                    label: `+${preset}`,
+                                  });
+                                  setDirectQuantity(
+                                    product,
+                                    variant,
+                                    key,
+                                    current + preset,
+                                    stock,
+                                  );
+                                  setTimeout(() => setFlyToCart(null), 700);
+                                }}
                                 aria-label={`Add ${preset} packs of ${rowName}`}
                                 className="rounded-full border border-[var(--secondaryColor)]/40 bg-white px-2.5 py-1.5 text-xs font-semibold tabular-nums text-[var(--ds-green-ink)] transition hover:bg-[var(--secondaryColor)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primaryColor)]"
                               >
