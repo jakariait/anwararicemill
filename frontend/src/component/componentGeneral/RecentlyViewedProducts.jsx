@@ -27,7 +27,7 @@ const RecentlyViewedProducts = ({ currentProductId, products = [] }) => {
         products={recentProducts}
         productPage={true}
         showEyeIcon={false}
-        showWishlistButton={true}
+        showWishlistButton={false}
         showVariants={true}
         showVariantPrice={true}
         showVariantQuantity={true}

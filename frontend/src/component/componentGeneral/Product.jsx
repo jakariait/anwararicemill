@@ -155,7 +155,7 @@ const Product = () => {
             <ProductList
               products={products}
               showEyeIcon={false}
-              showWishlistButton={true}
+              showWishlistButton={false}
               showVariants={true}
               showVariantPrice={true}
               showVariantQuantity={true}

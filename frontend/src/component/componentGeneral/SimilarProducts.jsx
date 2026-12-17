@@ -49,7 +49,7 @@ const SimilarProducts = ({ categoryId, productId }) => {
         <ProductList
           products={similarProducts}
           showEyeIcon={false}
-          showWishlistButton={true}
+          showWishlistButton={false}
           showVariants={true}
           showVariantPrice={true}
           showVariantQuantity={true}

@@ -1,14 +1,7 @@
 export const NAV_LINKS = [
+  { name: 'Home', path: '/' },
   { name: 'About Us', path: '/about' },
   { name: 'Products', path: '/shop' },
-  { name: 'Our Team', path: '/about' },
-  { name: 'Blog', path: '/blog' },
+  { name: 'Our Team', path: '/our-team' },
   { name: 'Gallery', path: '/gallery' },
-];
-
-export const MORE_LINKS = [
-  { name: 'Machinery', path: '/gallery' },
-  { name: 'Blog', path: '/blog' },
-  { name: 'FAQ', path: '/faqs' },
-  { name: 'Contact', path: '/contact-us' },
 ];

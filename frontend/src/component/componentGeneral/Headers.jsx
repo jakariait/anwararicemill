@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FiChevronDown, FiMenu, FiPhone, FiX } from 'react-icons/fi';
-import { CiHeart, CiSearch, CiShoppingCart } from 'react-icons/ci';
+import { CiSearch, CiShoppingCart } from 'react-icons/ci';
 import { IoPersonOutline } from 'react-icons/io5';
 import { IoIosLogOut } from 'react-icons/io';
 import Skeleton from 'react-loading-skeleton';
@@ -9,7 +9,6 @@ import Skeleton from 'react-loading-skeleton';
 import GeneralInfoStore from '../../store/GeneralInfoStore';
 import useCartStore from '../../store/useCartStore';
 import useAuthUserStore from '../../store/AuthUserStore';
-import useWishlistStore from '../../store/useWishlistStore';
 
 import ImageComponent from './ImageComponent';
 import MenuBar from './MenuBar';
@@ -26,7 +25,6 @@ const Headers = () => {
   const { GeneralInfoList, GeneralInfoListLoading } = GeneralInfoStore();
   const { cart } = useCartStore();
   const { user, logout } = useAuthUserStore();
-  const { wishlist } = useWishlistStore();
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -318,31 +316,6 @@ const Headers = () => {
                 </a>
               )}
 
-              <Link
-                to="/user/wishlist"
-                className={`hidden h-10 items-center gap-1.5 rounded-full px-2.5 text-[var(--primaryColor)] transition-colors hover:bg-[var(--ds-husk)] lg:flex ${focusRing}`}
-                aria-label={
-                  wishlist.length > 0
-                    ? `Wishlist, ${wishlist.length} saved items`
-                    : 'Wishlist'
-                }
-              >
-                <span className="relative flex">
-                  <CiHeart className="h-6 w-6" aria-hidden="true" />
-                  {wishlist.length > 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="bg-[var(--primaryColor)] text-white absolute -right-2 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold"
-                    >
-                      {wishlist.length}
-                    </span>
-                  )}
-                </span>
-                <span className="hidden text-sm font-medium xl:block">
-                  Wishlist
-                </span>
-              </Link>
-
               {/* Cart, shown as a weigh slip: dashed tear-off edge, live total on wide screens */}
               <button
                 ref={cartButtonRef}
@@ -479,7 +452,7 @@ const Headers = () => {
                 </Link>
               )}
 
-              {/* Hamburger at the far right on mobile; its drawer holds search, wishlist and login */}
+              {/* Hamburger at the far right on mobile; its drawer holds search and login */}
               <button
                 ref={hamburgerRef}
                 type="button"
@@ -563,28 +536,6 @@ const Headers = () => {
           </div>
 
           <div className="flex-1 overflow-y-auto">
-            <div className="px-4 pt-3">
-              <Link
-                to="/user/wishlist"
-                className={`flex items-center gap-3 rounded-xl border border-[var(--ds-chaff)] px-4 py-3 text-sm font-medium text-[var(--primaryColor)] transition-colors hover:bg-[var(--ds-husk)] ${focusRing}`}
-                aria-label={
-                  wishlist.length > 0
-                    ? `Wishlist, ${wishlist.length} saved items`
-                    : 'Wishlist'
-                }
-              >
-                <CiHeart className="h-6 w-6 shrink-0" aria-hidden="true" />
-                Wishlist
-                {wishlist.length > 0 && (
-                  <span
-                    aria-hidden="true"
-                    className="bg-[var(--primaryColor)] text-white ml-auto flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-semibold"
-                  >
-                    {wishlist.length}
-                  </span>
-                )}
-              </Link>
-            </div>
             <MobileMenu />
           </div>
 

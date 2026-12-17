@@ -1,7 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaAngleDown } from 'react-icons/fa6';
-import { MORE_LINKS, NAV_LINKS } from './navLinks.js';
+import { NAV_LINKS } from './navLinks.js';
 
 const MenuBar = () => {
   return (
@@ -17,16 +16,6 @@ const MenuBar = () => {
             }
           />
         ))}
-
-        <MenuItem
-          label={
-            <div className="flex items-center gap-1 whitespace-nowrap cursor-pointer">
-              More <FaAngleDown />
-            </div>
-          }
-        >
-          <SubMenu items={MORE_LINKS} />
-        </MenuItem>
       </ul>
     </nav>
   );
@@ -110,24 +99,6 @@ const MenuItem = memo(function MenuItem({ label, children }) {
         {children}
       </div>
     </li>
-  );
-});
-
-// ✅ Optimized SubMenu Component using Links instead of navigate
-const SubMenu = memo(function SubMenu({ items }) {
-  return (
-    <ul className="text-gray-800">
-      {items?.map((item) => (
-        <li key={item.name} className="px-1 py-0.5">
-          <Link
-            to={item.path}
-            className="block w-full rounded-lg px-3 py-2 text-left text-[15px] transition-colors duration-150 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primaryColor)]"
-          >
-            {item.name}
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 });
 

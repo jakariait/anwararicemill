@@ -68,7 +68,7 @@ const HomePageProducts = ({
         <ProductList
           products={products}
           showEyeIcon={false}
-          showWishlistButton={showWishlistButton}
+          showWishlistButton={false}
           showVariants={showVariants}
           showVariantPrice={showVariantPrice}
           showVariantQuantity={showVariantQuantity}

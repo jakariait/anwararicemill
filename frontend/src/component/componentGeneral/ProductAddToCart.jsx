@@ -1042,12 +1042,6 @@ const ProductAddToCart = ({ product }) => {
             ADD TO CART
           </button>
         )}
-        <WishlistButton
-          product={product}
-          className={
-            'primaryBgColor accentTextColor rounded-xl px-3 py-2.5 shrink-0'
-          }
-        />
       </div>
 
       {/* Order Now */}
