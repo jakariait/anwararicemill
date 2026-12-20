@@ -28,7 +28,7 @@
     "hpp": "^0.2.3",
     "jsonwebtoken": "^9.0.2",
     "mongodb": "^7.0.0",
-    "mongoose": "^8.10.1",
+    "mongoose": "^9.13.6",
     "multer": "^2.0.1",
     "nodemailer": "^10.0.12",
     "redis": "^5.10.0",

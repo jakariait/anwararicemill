@@ -5,27 +5,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eadbb9a7-211d-4d5f-ae57-8aa3e2631d6e" name="Changes" comment="15 March 2025">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/MERNEcommerce.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jsonSchemas.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/prettier.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/component/componentAdmin/AddBlog.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/component/componentAdmin/AddBlog.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/component/componentGeneral/Category.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/component/componentGeneral/Category.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/component/componentGeneral/Headers.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/component/componentGeneral/Headers.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/component/componentGeneral/Hero.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/component/componentGeneral/Hero.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/component/componentGeneral/HomePageProducts.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/component/componentGeneral/HomePageProducts.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/component/componentGeneral/ProductionProcess.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/component/componentGeneral/ProductionProcess.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/component/componentGeneral/WhyAnowara.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/component/componentGeneral/WhyAnowara.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/pagesUser/HomePage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/pagesUser/HomePage.jsx" afterDir="false" />
-    </list>
+    <list default="true" id="eadbb9a7-211d-4d5f-ae57-8aa3e2631d6e" name="Changes" comment="15 March 2025" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
